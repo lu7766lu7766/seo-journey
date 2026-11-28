@@ -350,7 +350,9 @@
      "heard": "ICU"
     }
    ],
-   "asr": "icu评审白鹿领奖评索引与标题规范皆已达标"
+   "asr": "icu评审白鹿领奖评索引与标题规范皆已达标",
+   "status": "resolved_r7",
+   "r7_pick": "c4"
   },
   {
    "id": "festival/a100a77df946",
@@ -363,7 +365,9 @@
      "heard": "ICU"
     }
    ],
-   "asr": "icu评审白鹿领奖评基础技术与规则尚未扎稳"
+   "asr": "icu评审白鹿领奖评基础技术与规则尚未扎稳",
+   "status": "resolved_r7",
+   "r7_pick": "c1"
   },
   {
    "id": "festival/af3037071ad0",
@@ -376,7 +380,9 @@
      "heard": "ICO"
     }
    ],
-   "asr": "ico评审白鹿领奖评爬取顺畅速度优秀结构严谨"
+   "asr": "ico评审白鹿领奖评爬取顺畅速度优秀结构严谨",
+   "status": "resolved_r7",
+   "r7_pick": "c2"
   },
   {
    "id": "festival/daea77960c5b",
@@ -657,6 +663,24 @@
    "who": "rin",
    "text": "剛、剛剛只是在確認毛巾的材質！不准說出去！",
    "file": "w6__28667a2a70cb.mp3"
+  },
+  {
+   "id": "festival/87befd36491a",
+   "who": "rin",
+   "text": "SEO 評審白鷺凜講評：索引與標題規範皆已達標。",
+   "file": "festival__87befd36491a.mp3"
+  },
+  {
+   "id": "festival/a100a77df946",
+   "who": "rin",
+   "text": "SEO 評審白鷺凜講評：基礎技術與規則，尚未紮穩。",
+   "file": "festival__a100a77df946.mp3"
+  },
+  {
+   "id": "festival/af3037071ad0",
+   "who": "rin",
+   "text": "SEO 評審白鷺凜講評：爬取順暢、速度優秀、結構嚴謹。",
+   "file": "festival__af3037071ad0.mp3"
   }
  ]
 }
