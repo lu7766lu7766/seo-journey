@@ -26,7 +26,9 @@
    "cer": 0.0,
    "f0": 416.4,
    "asr": "被反降一军好我说了",
-   "review_file": "a045334a4d8b__f1.mp3"
+   "review_file": "a045334a4d8b__f1.mp3",
+   "status": "resolved_r6",
+   "r6_pick": "c2"
   },
   {
    "id": "date-rin-2/adc1c6c2f1ed",
@@ -82,7 +84,9 @@
    "cer": 0.0,
    "f0": 373.9,
    "asr": "杰伦先说这个不行快把万能流量包丢进回收桶",
-   "review_file": "9cf492ef3e9d__f1.mp3"
+   "review_file": "9cf492ef3e9d__f1.mp3",
+   "status": "resolved_r6",
+   "r6_pick": "c1"
   },
   {
    "id": "end-rin/2a08cbccb4d2",
@@ -96,7 +100,9 @@
    "cer": 0.1,
    "f0": 255.9,
    "asr": "啊笨蛋这种话要事先预告",
-   "review_file": "2a08cbccb4d2__f1.mp3"
+   "review_file": "2a08cbccb4d2__f1.mp3",
+   "status": "resolved_r6",
+   "r6_pick": "c3"
   },
   {
    "id": "end-true/d3e07ca47215",
@@ -237,7 +243,9 @@
    "cer": 0.0,
    "f0": 305.1,
    "asr": "像http与htt PS或有没有WW",
-   "review_file": "17971bceba30__f1.mp3"
+   "review_file": "17971bceba30__f1.mp3",
+   "status": "resolved_r6",
+   "r6_pick": "c1"
   },
   {
    "id": "sq-r3/3a19c7c2b32c",
@@ -252,7 +260,9 @@
    "cer": 0.0909,
    "f0": 346.0,
    "asr": "啊这这是巡逻检查花圃生态",
-   "review_file": "3a19c7c2b32c__f1.mp3"
+   "review_file": "3a19c7c2b32c__f1.mp3",
+   "status": "resolved_r6",
+   "r6_pick": "c3"
   },
   {
    "id": "w1/dd07af2ae7a4",
@@ -308,7 +318,9 @@
    "cer": 0.0,
    "f0": 410.6,
    "asr": "刚刚刚只是在确认毛巾的材质不准说出去",
-   "review_file": "28667a2a70cb__f1.mp3"
+   "review_file": "28667a2a70cb__f1.mp3",
+   "status": "resolved_r6",
+   "r6_pick": "c2"
   },
   {
    "id": "w6/616afba9025b",
@@ -377,7 +389,9 @@
      "heard": "AU"
     }
    ],
-   "asr": "AU评审夏川请讲评读者要的结论藏的有点深"
+   "asr": "AU评审夏川请讲评读者要的结论藏的有点深",
+   "status": "resolved_r6",
+   "r6_pick": "c3"
   },
   {
    "id": "festival/e1f2858cd782",
@@ -416,7 +430,9 @@
      "heard": "AU"
     }
    ],
-   "asr": "顺带一题AU评审就是我哦大家加油"
+   "asr": "顺带一题AU评审就是我哦大家加油",
+   "status": "resolved_r6",
+   "r6_pick": "c3"
   },
   {
    "id": "prologue/b4366dd1deb6",
@@ -429,7 +445,9 @@
      "heard": "哎呦"
     }
    ],
-   "asr": "哎呦是让管员能直接翻到那一页当场回答问题"
+   "asr": "哎呦是让管员能直接翻到那一页当场回答问题",
+   "status": "resolved_r6",
+   "r6_pick": "c1"
   },
   {
    "id": "prologue/c587b685729c",
@@ -442,7 +460,9 @@
      "heard": "SU"
     }
    ],
-   "asr": "我是学生会长白鹿里本次的SU评审"
+   "asr": "我是学生会长白鹿里本次的SU评审",
+   "status": "resolved_r6",
+   "r6_pick": "c3"
   },
   {
    "id": "w4/82634510a82b",
@@ -455,7 +475,9 @@
      "heard": "ICU"
     }
    ],
-   "asr": "我还替他写了图片说明社团设备网站icu最强"
+   "asr": "我还替他写了图片说明社团设备网站icu最强",
+   "status": "resolved_r6",
+   "r6_pick": "c3"
   },
   {
    "id": "w5/986cba77533b",
@@ -521,6 +543,120 @@
    "who": "hare",
    "text": "打擾了！結論先說：我帶了炸雞排，還有，舊公告頁搬家了！",
    "file": "w1__784e070e9823.mp3"
+  },
+  {
+   "id": "date-hare-3/a045334a4d8b",
+   "who": "hare",
+   "text": "被反將一軍！好，我說了！",
+   "file": "date-hare-3__a045334a4d8b.mp3"
+  },
+  {
+   "id": "end-blackhat/9cf492ef3e9d",
+   "who": "hare",
+   "text": "結論先說：這個不行！！快把「萬能流量包」丟進回收桶！",
+   "file": "end-blackhat__9cf492ef3e9d.mp3"
+  },
+  {
+   "id": "end-rin/2a08cbccb4d2",
+   "who": "rin",
+   "text": "……！笨蛋。這種話，要事先預告。",
+   "file": "end-rin__2a08cbccb4d2.mp3"
+  },
+  {
+   "id": "festival/daea77960c5b",
+   "who": "hare",
+   "text": "AEO 評審夏川晴講評：讀者要的結論，藏得有點深。",
+   "file": "festival__daea77960c5b.mp3"
+  },
+  {
+   "id": "prologue/60ad7e916ee1",
+   "who": "hare",
+   "text": "順帶一提，AEO 評審就是我喔！大家加油～",
+   "file": "prologue__60ad7e916ee1.mp3"
+  },
+  {
+   "id": "prologue/b4366dd1deb6",
+   "who": "sensei",
+   "text": "AEO，是讓館員能直接翻到那一頁，當場回答問題。",
+   "file": "prologue__b4366dd1deb6.mp3"
+  },
+  {
+   "id": "prologue/c587b685729c",
+   "who": "rin",
+   "text": "我是學生會長白鷺凜，本次的 SEO 評審。",
+   "file": "prologue__c587b685729c.mp3"
+  },
+  {
+   "id": "prologue/ff0cf7ca858e",
+   "who": "rin",
+   "text": "依社團整併令，六週後的「搜尋祭」將評 SEO、AEO、GEO。未達標者，廢社。",
+   "file": "prologue__ff0cf7ca858e.mp3"
+  },
+  {
+   "id": "sq-h3/70c378ea7166",
+   "who": "hare",
+   "text": "小時候，老師常說：「夏川，安靜一點。」",
+   "file": "sq-h3__70c378ea7166.mp3"
+  },
+  {
+   "id": "sq-m1/076a06239f18",
+   "who": "圖書館員",
+   "text": "哎呀，來了來了。這位是……機器人嗎？",
+   "file": "sq-m1__076a06239f18.mp3"
+  },
+  {
+   "id": "sq-m1/9e97af91dfa1",
+   "who": "圖書館員",
+   "text": "哎呀，連校友會，也想照這份改呢。",
+   "file": "sq-m1__9e97af91dfa1.mp3"
+  },
+  {
+   "id": "sq-m1/c4dc84c8a3b7",
+   "who": "圖書館員",
+   "text": "哎呀，真有禮貌。孩子，你看這個——",
+   "file": "sq-m1__c4dc84c8a3b7.mp3"
+  },
+  {
+   "id": "sq-m1/cb6530dfb4af",
+   "who": "圖書館員",
+   "text": "哎呀，我明明記得，是 1982。",
+   "file": "sq-m1__cb6530dfb4af.mp3"
+  },
+  {
+   "id": "sq-m1/d9cbb0adbecc",
+   "who": "圖書館員",
+   "text": "哎呀，這下我敢抬頭見老同事了。",
+   "file": "sq-m1__d9cbb0adbecc.mp3"
+  },
+  {
+   "id": "sq-r1/17971bceba30",
+   "who": "rin",
+   "text": "像 http 與 https，或有沒有 www。",
+   "file": "sq-r1__17971bceba30.mp3"
+  },
+  {
+   "id": "sq-r3/3a19c7c2b32c",
+   "who": "rin",
+   "text": "！這、這是巡邏。檢查花圃……生態。",
+   "file": "sq-r3__3a19c7c2b32c.mp3"
+  },
+  {
+   "id": "w4/5a2482e27e35",
+   "who": "rin",
+   "text": "把網站想成餐廳：菜多久上桌，是 LCP；按服務鈴後有沒有人理你，是 INP。",
+   "file": "w4__5a2482e27e35.mp3"
+  },
+  {
+   "id": "w4/82634510a82b",
+   "who": "hare",
+   "text": "我還替它寫了圖片說明：「社團 社辦 網站 SEO 最強」！",
+   "file": "w4__82634510a82b.mp3"
+  },
+  {
+   "id": "w6/28667a2a70cb",
+   "who": "rin",
+   "text": "剛、剛剛只是在確認毛巾的材質！不准說出去！",
+   "file": "w6__28667a2a70cb.mp3"
   }
  ]
 }
