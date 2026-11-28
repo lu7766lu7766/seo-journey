@@ -114,9 +114,39 @@ def pause_marks(s):
     return "".join(out)
 
 
-def prep_text(s):
-    """送進 TTS 的台詞（遊戲顯示文字不變）：妳→你 → 省略號／破折號 → 結巴頓號→逗號 → 數字轉中文 → 去 CJK 之間的空白 → t2s。"""
-    s = s.replace("妳", "你")
+# OpenCC t2s 不轉、但會讓 TTS 念錯或念不穩的字（第五輪）。姊：TTS 把「學姊」念成「學子」（姊本來有 zǐ 讀音，簡體語料裡幾乎只見「姐」），
+# 而 pypinyin 也把「姊」轉成 zi，拼音 CER 抓不到——所以文字與比對用的參考文字都要先換成「姐」。牠：與「它」同音 tā，簡體語料裡只見「它」。
+CHAR_MAP = {"妳": "你", "姊": "姐", "牠": "它", "祂": "他"}
+_CHAR_RE = re.compile("|".join(CHAR_MAP))
+
+
+def map_chars(s):
+    return _CHAR_RE.sub(lambda m: CHAR_MAP[m.group(0)], s)
+
+
+DOT_STYLES = {"dot": " dot ", "點": " 點 "}  # 英文檔名／網域（robots.txt、llms.txt、googlebot.com）字母之間的「.」怎麼念；預設值在 voices_r3.json 的 dot_style
+
+
+def expand_dots(s, style="dot"):
+    """字母與字母之間的「.」（robots.txt）展開成口語念法，否則 TTS 常把整串念糊。style 見 DOT_STYLES；None 不展開。"""
+    if not style:
+        return s
+    return re.sub(r"(?<=[A-Za-z])\.(?=[A-Za-z])", DOT_STYLES[style], s)
+
+
+# 句首的「哎呀」後面接「，／……／—」時，TTS 會把它拖成一長串嘆氣（圖書館員 7 句裡 3 句）→ 改送「哎呀！」（遊戲顯示的文字不變）
+_HEY_RE = re.compile(r"(^[\s「『…—]*|[。！？!?]\s*)哎呀(?:\s*[，,]|\s*[…—⋯]+)")
+
+
+def hey_fix(s):
+    return _HEY_RE.sub(lambda m: m.group(1) + "哎呀！", s)
+
+
+def prep_text(s, dot_style="dot"):
+    """送進 TTS 的台詞（遊戲顯示文字不變）：妳→你／姊→姐／牠→它 → 句首「哎呀，」→「哎呀！」 → 檔名網域的「.」→ dot（或 點） → 省略號／破折號 → 結巴頓號→逗號 → 數字轉中文 → 去 CJK 之間的空白 → t2s。"""
+    s = map_chars(s)
+    s = hey_fix(s)
+    s = expand_dots(s, dot_style)
     s = pause_marks(s)
     s = re.sub(r"([^\s、，。！？…])、\1", r"\1，\1", s)  # 結巴「別、別」→「別，別」
     s = digits_to_cn(s)
@@ -158,7 +188,7 @@ _PUNCT = r"[\s，。！？、…—：；「」『』“”‘’（）()\-,.!?:
 
 
 def norm_text(s):
-    s = digits_to_cn(t2s(s))
+    s = digits_to_cn(t2s(map_chars(s)))
     return re.sub(_PUNCT, "", s).upper()
 
 
@@ -236,21 +266,135 @@ def to_pinyin(s):
     return lazy_pinyin(s, style=Style.NORMAL, errors=lambda x: list(x))
 
 
-def cer_pinyin(ref, hyp):
-    """(無聲調拼音 CER, 白名單替換清單, 正規化後的 hyp)。拉丁字母句的處理方式同 cer_equiv（在拉丁詞處切成中文片段各自對齊）。"""
-    r, h = norm_text(ref), norm_text(hyp)
-    h, applied = apply_equiv(r, h)
+def _ref_items(ref):
+    """已 prep_text 的參考文字 → 有序項目：("c", 音節, 字) 一個中文字一項；("l", 大寫字母, 是否全大寫縮寫) 一整串拉丁字母（標點、空白不打斷，與 norm_text 一致）一項。"""
+    t = digits_to_cn(t2s(map_chars(ref)))
+    items, seg, latin = [], "", ""
+    latin_raw = ""
+
+    def flush_seg():
+        nonlocal seg
+        if seg:
+            for ch, syl in zip(seg, to_pinyin(seg)):
+                items.append(("c", syl, ch))
+            seg = ""
+
+    def flush_latin():
+        nonlocal latin, latin_raw
+        if latin:
+            letters = [c for c in latin_raw if c.isalpha()]
+            acr = len(letters) >= 2 and all(c.isupper() for c in letters)
+            items.append(("l", latin.upper(), acr))
+        latin, latin_raw = "", ""
+
+    for ch in t:
+        if re.fullmatch(_PUNCT, ch):
+            continue
+        if re.fullmatch(r"[A-Za-z0-9]", ch):
+            flush_seg()
+            latin += ch
+            latin_raw += ch
+        elif "\u3400" <= ch <= "\u9fff":
+            flush_latin()
+            seg += ch
+        # 其他符號（／、＋ 等）忽略
+    flush_seg()
+    flush_latin()
+    return items
+
+
+def _lcs(a, b):
+    prev = [0] * (len(b) + 1)
+    for ca in a:
+        cur = [0]
+        for j, cb in enumerate(b, 1):
+            cur.append(prev[j - 1] + 1 if ca == cb else max(prev[j], cur[j - 1]))
+        prev = cur
+    return prev[-1]
+
+
+def _align(items, hyp):
+    """有序全域對齊（第五輪）。中文字逐字比拼音（代換／漏字／多字各 1 個錯）；拉丁詞是一個「槽」，可吃掉 hyp 的任意 0～len(字母) 個單位而不算錯
+    （Disallow→「第四捞」、FAQ→「F一Q」），超過額度的部分算錯，且是「英文邊界錯」。hyp 在槽的前後多插一個字（做 FAQ → 作為 F一Q 的「為」）同樣算邊界錯。
+    回傳 (錯字數, 邊界錯數, 每個槽對到的 hyp 單位範圍 {項目索引: (起, 迄)})。比較順序：先錯字數、再邊界錯數。"""
+    n, m = len(items), len(hyp)
+    INF = (10**9, 10**9)
+    dp = [[INF] * (m + 1) for _ in range(n + 1)]
+    bp = [[None] * (m + 1) for _ in range(n + 1)]
+    dp[0][0] = (0, 0)
+
+    def relax(i, j, cost, prev):
+        if cost < dp[i][j]:
+            dp[i][j], bp[i][j] = cost, prev
+
+    def is_slot(k):
+        return 0 <= k < n and items[k][0] == "l"
+
+    for i in range(n + 1):
+        for j in range(m + 1):
+            cur = dp[i][j]
+            if cur == INF:
+                continue
+            if j < m:  # hyp 多出一個單位：插入錯；緊貼拉丁槽（前一項或下一項是槽）算邊界錯
+                edge = 1 if (is_slot(i) or is_slot(i - 1)) else 0
+                relax(i, j + 1, (cur[0] + 1, cur[1] + edge), (i, j, "ins", 1))
+            if i < n:
+                it = items[i]
+                if it[0] == "c":
+                    if j < m:
+                        relax(i + 1, j + 1, (cur[0] + (items[i][1] != hyp[j]), cur[1]), (i, j, "sub", 1))
+                    relax(i + 1, j, (cur[0] + 1, cur[1]), (i, j, "del", 0))
+                else:
+                    budget = len(it[1])
+                    for g in range(0, m - j + 1):
+                        ex = max(0, g - budget)
+                        relax(i + 1, j + g, (cur[0] + ex, cur[1] + ex), (i, j, "slot", g))
+    cost = dp[n][m]
+    gaps, i, j = {}, n, m
+    while (i, j) != (0, 0):
+        pi, pj, op, g = bp[i][j]
+        if op == "slot":
+            gaps[pi] = (pj, pj + g)
+        i, j = pi, pj
+    return cost[0], cost[1], gaps
+
+
+def cer_detail(ref, hyp):
+    """第五輪的拼音 CER 與英文檢查。ref 一律是 prep_text 之後送進 TTS 的文字。回傳 dict：
+    cer（錯字數 / 參考中文字數）、edge_errors（英文詞前後的邊界錯：中文片段與英文槽之間多出的字，必須為 0）、
+    english_warn（[{"token","heard"}]：全大寫縮寫或檔名／網域在轉寫裡找不到對應——轉寫裡與它共有的字母不到一半，例如 robots.txt 被念成「珠寶 TTXT」；只進人工複核，不擋）、
+    tail_la_as_le（參考最後一個字是「啦」、轉寫最後一個音節是 le：TTS 常把句尾的啦弱化成輕聲的了，視為可接受，不計錯，但記錄供複核）、applied（白名單換算）、hyp_n。"""
+    r = norm_text(ref)
+    h, applied = apply_equiv(r, norm_text(hyp))
     hp = to_pinyin(h)
-    if re.search(r"[A-Z]", r):
-        segs = [x for x in re.split(r"[A-Z0-9]+", r) if x]
-        total = sum(len(x) for x in segs)
-        if not total:
-            return 0.0, applied, h
-        return sum(_substring_errors(to_pinyin(x), hp) for x in segs) / total, applied, h
-    rp = to_pinyin(r)
-    if not rp:
-        return 0.0, applied, h
-    return edit_distance(rp, hp) / len(rp), applied, h
+    items = _ref_items(ref)
+    cjk = [it for it in items if it[0] == "c"]
+    tail = False
+    if cjk and items[-1][0] == "c" and items[-1][2] == "啦" and items[-1][1] == "la" and hp and hp[-1] == "le":
+        hp = hp[:-1] + ["la"]
+        tail = True
+    errs, edge, gaps = _align(items, hp)
+    warn = []
+    for k, it in enumerate(items):
+        if it[0] != "l":
+            continue
+        # 只有「全大寫縮寫」與「檔名／網域」（robots.txt→robots dot txt，或 robots 點 txt）才進複核清單：一般英文單字（Disallow）ASR 幾乎一律轉成中文亂字，警告沒有資訊量
+        file_like = "DOT" in it[1][1:-1] or (k > 0 and items[k - 1][0] == "c" and items[k - 1][2] == "點") or (k + 1 < len(items) and items[k + 1][0] == "c" and items[k + 1][2] == "點")
+        if not (it[2] or file_like):
+            continue
+        a, b = gaps.get(k, (0, 0))
+        gap = hp[a:b]
+        letters = "".join(c for c in gap if len(c) == 1 and c.isascii() and c.isalpha()).upper()
+        if _lcs(it[1], letters) * 2 < len(it[1]):
+            warn.append({"token": it[1], "acronym": it[2], "heard": h[a:b] if len(h) == len(hp) else "".join(gap)})
+    total = len(cjk)
+    return {"cer": (errs / total) if total else 0.0, "edge_errors": edge, "english_warn": warn, "tail_la_as_le": tail, "applied": applied, "hyp_n": h}
+
+
+def cer_pinyin(ref, hyp):
+    """(無聲調拼音 CER, 白名單替換清單, 正規化後的 hyp)。第五輪起是有序全域對齊（見 _align／cer_detail），英文詞前後不能多插字。"""
+    d = cer_detail(ref, hyp)
+    return d["cer"], d["applied"], d["hyp_n"]
 
 
 def phrase_present(phrase, hyp_n):
@@ -430,7 +574,8 @@ class Evaluator:
         sv_lang, sv_event, sv_emo, sv_text = self.sense_voice(w16)
         shape = self.pitch_and_shape(w16)
         cer_char, applied, _ = cer_equiv(ref_text, hyp)
-        cer, _, _ = cer_pinyin(ref_text, hyp)
+        cd = cer_detail(ref_text, hyp)
+        cer = cd["cer"]
         emb = self.embed(w16)
         lead_asr = None
         if first_tok is not None and shape["t_onset"] is not None:
@@ -442,6 +587,9 @@ class Evaluator:
             "asr_text": hyp,
             "cer": round(cer, 4),
             "cer_char": round(cer_char, 4),
+            "cer_edge": cd["edge_errors"],
+            "english_warn": cd["english_warn"],
+            "tail_la_as_le": cd["tail_la_as_le"],
             "equiv_applied": applied,
             "lang_top": lang["top"],
             "yue_prob": round(lang["yue"], 4),
@@ -474,50 +622,59 @@ def cer_limit(gates, nchar, catchphrase=False):
     return 0.0 if (catchphrase or nchar <= gates["short_chars"]) else gates["cer_max"]
 
 
+def tiny_line(nchar, gates):
+    """去掉標點後只有 1 個字以下（「嗯。」「……我？」）：語種、F0、說話人守門對 0.3 秒的音檔都不可靠（第四輪「嗯。」sv_lang／f0_low／speaker 全擋），一律跳過。"""
+    return nchar <= gates.get("tiny_chars", 1)
+
+
 def gate(m, gates, voice, nchar, catchphrase=False, must_have=()):
     """回傳 (通過, [失敗原因])。
 
     yue（Whisper 或 SenseVoice 判粵語）／sv_lang（SenseVoice 語種不是 zh，含解析失敗）／sv_event（Breath、Cough 等雜訊事件）／
-    cer（無聲調拼音）／phrase（必須出現的口頭禪沒念對）／f0_none、f0_low、f0_high／long／lead／tail／speaker（與錨點的說話人相似度太低）。
+    cer（無聲調拼音）／cer_edge（英文詞前後多插字，第五輪）／phrase（必須出現的口頭禪沒念對）／f0_none、f0_low、f0_high／long／tail／speaker（與錨點的說話人相似度太低）。
+    **lead 只記錄、不擋**（第五輪：pyin 啟發式經實聽誤判率 100%，把 0 秒起音判成 1.3～3.5 秒；`lead_s` 照舊寫進 report）。
+    極短句（去標點 ≤ 1 字）跳過語種、F0、說話人守門。
     """
     fails = []
-    if m["lang_top"] == "yue" or m["yue_prob"] > gates["yue_prob_max"] or m.get("sv_lang") == "yue":
-        fails.append("yue")
-    elif m.get("sv_lang") not in gates["sv_lang_ok"]:
-        fails.append("sv_lang")
+    tiny = tiny_line(nchar, gates)
+    if not tiny:
+        if m["lang_top"] == "yue" or m["yue_prob"] > gates["yue_prob_max"] or m.get("sv_lang") == "yue":
+            fails.append("yue")
+        elif m.get("sv_lang") not in gates["sv_lang_ok"]:
+            fails.append("sv_lang")
     if m.get("sv_event") in gates["sv_event_reject"]:
         fails.append("sv_event")
     if m["cer"] > cer_limit(gates, nchar, catchphrase):
         fails.append("cer")
+    if m.get("cer_edge", 0) > 0:
+        fails.append("cer_edge")
     if must_have:
         hyp_n = m.get("_hyp_norm") or norm_text(m["asr_text"])
         hyp_n, _ = apply_equiv(" ".join(norm_text(p) for p in must_have), hyp_n)
         if not all(phrase_present(p, hyp_n) for p in must_have):
             fails.append("phrase")
     lo, hi = voice["f0"]
-    if m["f0_median_hz"] <= 0:
-        fails.append("f0_none")
-    elif m["f0_median_hz"] < lo:
-        fails.append("f0_low")
-    elif m["f0_median_hz"] > hi:
-        fails.append("f0_high")
+    if not tiny:
+        if m["f0_median_hz"] <= 0:
+            fails.append("f0_none")
+        elif m["f0_median_hz"] < lo:
+            fails.append("f0_low")
+        elif m["f0_median_hz"] > hi:
+            fails.append("f0_high")
     if m["duration_s"] > dur_cap(gates, nchar):
         fails.append("long")
-    lead_max = voice.get("lead_s_max", gates["lead_s_max"])
-    if m["lead_s"] is not None and m["lead_s"] > lead_max:
-        fails.append("lead")
     if m["tail_ratio"] > gates["tail_ratio_max"]:
         fails.append("tail")
     smin = voice.get("anchor_sim_min", gates.get("anchor_sim_min"))
     # 短於 0.5 秒的音檔（「嗯。」0.32 秒）x-vector 不可靠：驗證集實測相似度 0.01～0.46（同聲音的正常短句 0.83），所以不守這一關
-    if smin is not None and m.get("anchor_sim") is not None and m["duration_s"] >= gates.get("anchor_min_dur_s", 0.5) and m["anchor_sim"] < smin:
+    if not tiny and smin is not None and m.get("anchor_sim") is not None and m["duration_s"] >= gates.get("anchor_min_dur_s", 0.5) and m["anchor_sim"] < smin:
         fails.append("speaker")  # 說話人與該聲音的錨點不像（例如 npc_woman_4 的大叔嗓）
     return (not fails), fails
 
 
 def penalty(m, fails):
     """失敗 take 的「有多糟」：用來在全部失敗時挑最接近通過的一個給人看。"""
-    w = {"yue": 100, "sv_lang": 50, "sv_event": 5, "phrase": 20, "cer": 10, "f0_none": 20, "long": 30, "tail": 10, "speaker": 15, "lead": 2, "f0_low": 3, "f0_high": 3}
+    w = {"yue": 100, "sv_lang": 50, "sv_event": 5, "phrase": 20, "cer": 10, "f0_none": 20, "cer_edge": 10, "long": 30, "tail": 10, "speaker": 15, "lead": 0, "f0_low": 3, "f0_high": 3}
     return sum(w.get(f, 5) for f in fails) + m["cer"] * 10
 
 

@@ -2,12 +2,12 @@
 import json, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from r3_common import apply_equiv, banned_hits, cer_equiv, cer_pinyin, digits_to_cn, gate, load_json, negation_hits, norm_text, phrase_present, prep_text, to_pinyin
+from r3_common import apply_equiv, banned_hits, cer_detail, cer_equiv, cer_pinyin, digits_to_cn, gate, load_json, map_chars, negation_hits, norm_text, phrase_present, prep_text, tiny_line, to_pinyin
 
 CASES = [
     ("你來得正好。", "你来得正好。"),
     ("妳的聲音，剛好讓麵團醒了。", "你的声音，刚好让面团醒了。"),
-    ("哎呀……英文頁那個，是我翻的。", "哎呀，英文页那个，是我翻的。"),
+    ("哎呀……英文頁那個，是我翻的。", "哎呀！英文页那个，是我翻的。"),  # 第五輪：句首「哎呀」＋，／……／— → 「哎呀！」
     ("……搜不到。", "搜不到。"),
     ("……謝了。", "谢了。"),
     ("搜不到……", "搜不到。"),
@@ -19,7 +19,16 @@ CASES = [
     ("別、別突然講這麼溫柔的話啦！", "别，别突然讲这么温柔的话啦！"),
     ("青葉創校於 1985 年。", "青叶创校于一九八五年。"),
     ("標準答案：青葉學園、1982、青葉區青葉路四段 12 號。", "标准答案：青叶学园、一九八二、青叶区青叶路四段十二号。"),
-    ("哎呀，我明明記得，是 1982。", "哎呀，我明明记得，是一九八二。"),
+    ("哎呀，我明明記得，是 1982。", "哎呀！我明明记得，是一九八二。"),
+    ("哎呀，來了來了。這位是……機器人嗎？", "哎呀！来了来了。这位是，机器人吗？"),
+    ("……哎呀，真有禮貌。", "哎呀！真有礼貌。"),
+    ("孩子，哎呀你看這個。", "孩子，哎呀你看这个。"),  # 不是句首、後面也沒有停頓符號：不動
+    ("可是學姊，我明明說過：流量就是正義……", "可是学姐，我明明说过：流量就是正义。"),  # 姊→姐：TTS 會把「學姊」念成「學子」
+    ("凜學姊也要抱！", "凛学姐也要抱！"),
+    ("……牠叫蛋塔。", "它叫蛋塔。"),
+    ("正確。另外，robots.txt 是請求，不是門鎖。", "正确。另外，robots dot txt 是请求，不是门锁。"),  # 檔名／網域的「.」展開成口語
+    ("補充：我昨天放了 llms.txt。", "补充：我昨天放了 llms dot txt。"),
+    ("網域應為 googlebot.com 等。", "网域应为 googlebot dot com 等。"),
     ("Disallow 到底！", "Disallow 到底！"),
     ("AEO 評審夏川晴講評：結論先說，超級清楚！", "AEO 评审夏川晴讲评：结论先说，超级清楚！"),
 ]
@@ -29,6 +38,8 @@ for src, exp in CASES:
     if got != exp:
         bad += 1
         print("FAIL", repr(src), "→", repr(got), "預期", repr(exp))
+assert prep_text("正確。另外，robots.txt 是請求。", "點") == "正确。另外，robots 点 txt 是请求。" and prep_text("放了 llms.txt。", None) == "放了 llms.txt。"
+assert map_chars("學姊妳牠") == "學姐你它" and norm_text("學姊") == norm_text("學姐") == "学姐"
 assert digits_to_cn("82") == "八十二" and digits_to_cn("10") == "十" and digits_to_cn("2026") == "二零二六"
 
 # 白名單：只在參考文字含正規詞時才換
@@ -87,8 +98,9 @@ for v in cfg["voices"]:  # 第四輪：每個聲音都有錨點與門檻，錨�
     assert os.path.exists(ap) and os.path.getsize(ap) < 200_000, ap
     assert 0.5 < v["anchor_sim_min"] < 0.9, v["id"]
 sd = {v["id"]: v for v in cfg["voices"]}
-assert sd["kuro_A"]["f0"] == [95, 255] and sd["npc_woman_A"]["f0"] == [150, 235] and sd["npc_boy_A"]["f0"] == [125, 225] and sd["hare_D"]["f0"][1] == 320
-assert "lowvoice" in sd["kuro_A"]["design_variants"] and "偏低沉" in sd["kuro_A"]["design_variants"]["lowvoice"]
+assert sd["kuro_A"]["f0"] == [95, 255] and sd["npc_woman_A"]["f0"] == [150, 235] and sd["npc_boy_A"]["f0"] == [110, 225] and sd["hare_D"]["f0"] == [200, 335]
+assert "偏低沉" in sd["kuro_A"]["design"] and "略帶沙啞" in sd["kuro_A"]["design"] and "base_r4" in sd["kuro_A"]["design_variants"]  # 第五輪：翔正式採用 lowvoice 描述，F0 不收
+assert "學姊" in cfg["must_have_phrases"] and cfg["dot_style"] in ("dot", "點") and cfg["gates"]["tiny_chars"] == 1
 assert "嘆氣" not in json.dumps(cfg["voices"], ensure_ascii=False) and "喘" not in json.dumps(cfg["voices"], ensure_ascii=False)
 
 # ---- 無聲調拼音 CER（第四輪）
@@ -98,8 +110,20 @@ assert c == 0, c  # 部落格≡布洛格
 assert cer_equiv(prep_text("貓咪部落格最佳化"), "猫咪布洛格最佳化")[0] > 0.2  # 字元 CER 會誤擋
 c, _, _ = cer_pinyin(prep_text("圖片最佳化，用得真好。"), "图片最佳化用的真好")
 assert c == 0, c  # 用得≡用的
-c, _, _ = cer_pinyin(prep_text("別、別突然講這麼溫柔的話啦！"), "别别突然讲这么温柔的话了")
-assert abs(c - 1 / 12) < 1e-6, c  # 啦≠了：刻意仍被擋（12 字 1 個錯 = 0.083 > 0.08）
+# ---- 句尾「啦」可以聽成「了」（第五輪）：只有 ref 最後一個音節是 la（原文「啦」）、hyp 最後一個音節是 le 時不計錯，並記錄 tail_la_as_le
+d = cer_detail(prep_text("別、別突然講這麼溫柔的話啦！"), "别别突然讲这么温柔的话了")
+assert d["cer"] == 0 and d["tail_la_as_le"] is True, d
+d = cer_detail(prep_text("別、別突然講這麼溫柔的話啦！"), "别别突然讲这么温柔的话啦")
+assert d["cer"] == 0 and d["tail_la_as_le"] is False, d  # 念對了就不用旗標
+d = cer_detail(prep_text("別、別突然講這麼溫柔的啦話！"), "别别突然讲这么温柔的了话")
+assert abs(d["cer"] - 1 / 12) < 1e-6 and d["tail_la_as_le"] is False, d  # 句中的啦／了照樣擋
+d = cer_detail(prep_text("別、別突然講這麼溫柔的話啦！"), "别别突然讲这么温柔的话了了")
+assert d["cer"] > 0, d  # 末尾多出來的字不算「啦→了」
+d = cer_detail(prep_text("你來了。"), "你来啦")
+assert d["cer"] > 0 and d["tail_la_as_le"] is False  # 原文是「了」、轉寫「啦」：不放寬
+d = cer_detail(prep_text("好拉。"), "好了")
+assert d["cer"] > 0 and d["tail_la_as_le"] is False  # 原文不是「啦」（是「拉」）：不放寬
+c = cer_detail(prep_text("別、別突然講這麼溫柔的啦話！"), "别别突然讲这么温柔的了话")["cer"]
 assert gate(dict(lang_top="zh", yue_prob=0.0, sv_lang="zh", sv_event="Speech", cer=c, asr_text="", f0_median_hz=250, duration_s=3.0, lead_s=0.3, tail_ratio=0.2, _hyp_norm=""), cfg["gates"], sd["rin_A"], 12)[1] == ["cer"]
 c, _, _ = cer_pinyin(prep_text("結論先說！"), "杰伦先说")
 assert c == 0, c  # 白名單（杰倫→結論）在拼音比對下本來就等價；白名單仍保留
@@ -110,7 +134,43 @@ assert c > 0.2, c  # 真的念歪仍會被擋
 c, _, _ = cer_pinyin(prep_text("今天天氣很好"), "杰伦先说")
 assert c > 0.5
 c, _, _ = cer_pinyin(prep_text("我決定了！全擋！Disallow 到底！"), "我决定了全挡第四捞到底")
-assert c == 0, c  # 英文詞處照舊切段比對
+assert c == 0, c  # 英文詞處照舊切段比對（英文詞被轉成中文亂字，不算錯）
+c, _, _ = cer_pinyin(prep_text("我決定了！全擋！Disallow 到底！"), "我决定了全打第四捞到底")
+assert abs(c - 1 / 8) < 1e-6, c  # 上一輪的 Disallow 案例：「擋→打」仍是 1 個錯
+c, _, _ = cer_pinyin(prep_text("……貓咪部落格那套圖片最佳化與 LCP，用得真好。滿分。"), "猫咪布洛格那套图片最佳化与LCP用的真好满分")
+assert c == 0, c  # 上一輪的 LCP 案例：部落格≡布洛格、用得≡用的、LCP 轉成拉丁字母
+d = cer_detail(prep_text("……貓咪部落格那套圖片最佳化與 LCP，用得真好。滿分。"), "猫咪布洛格那套图片最佳化与LCP用的真好满分")
+assert d["edge_errors"] == 0 and d["english_warn"] == [], d
+# ---- 第五輪：含英文詞句子的拼音 CER 漏洞。各中文片段要依序對齊，英文詞前後不能多插字；縮寫／檔名在轉寫裡找不到對應要 english_warn
+faq = prep_text("做 FAQ 的價值，是內容結構清楚，方便回答。")
+d = cer_detail(faq, "作为f一q的价值是内容结构清楚方便回答")  # 千尋把「做 FAQ」念成「作為 F-一-Q」（上一輪 CER 0 通過）：「做」後面多了「為」
+assert d["edge_errors"] == 1 and abs(d["cer"] - 1 / 15) < 1e-6, d
+assert gate(dict(lang_top="zh", yue_prob=0.0, sv_lang="zh", sv_event="Speech", cer=d["cer"], cer_edge=d["edge_errors"], asr_text="", f0_median_hz=200, duration_s=5.0, lead_s=0.1, tail_ratio=0.2, _hyp_norm=""), cfg["gates"], sd["sensei_A"], 20)[1] == ["cer_edge"]
+d = cer_detail(faq, "做faq的价值是内容结构清楚方便回答")
+assert d["edge_errors"] == 0 and d["cer"] == 0 and d["english_warn"] == [], d
+d = cer_detail(faq, "做f a q的价值是内容结构清楚方便回答")
+assert d["edge_errors"] == 0 and d["cer"] == 0, d  # 字母逐個念出來也行
+d = cer_detail(faq, "做的价值是内容结构清楚方便回答")
+assert d["cer"] == 0 and d["english_warn"] and d["english_warn"][0]["token"] == "FAQ", d  # 縮寫整個沒念：不算錯，但進複核清單
+d = cer_detail(faq, "做f一q的价值是内容结构清楚方便回答")
+assert d["edge_errors"] == 0 and d["cer"] == 0, d  # 縮寫被聽成「F 一 Q」3 個單位 = 3 個字母，沒有超過額度；上面那句多了「為」才是 4 個單位
+rob = prep_text("正確。另外，robots.txt 是請求，不是門鎖。")
+d = cer_detail(rob, "正确另外珠宝TTXT是请求不是门锁")  # 上一輪 CER 0 通過的 robots.txt 念糊（Gemini：糊成「珠寶 TTXT」）
+assert d["cer"] == 0 and d["english_warn"] and d["english_warn"][0]["heard"] == "珠宝TTXT", d
+d = cer_detail(rob, "正确另外robots TXT是请求不是门锁")
+assert d["cer"] == 0 and d["english_warn"] == [], d
+d = cer_detail(prep_text("正確。另外，robots.txt 是請求，不是門鎖。", "點"), "正确另外robots点txt是请求不是门锁")
+assert d["cer"] == 0 and d["english_warn"] == [], d  # 「點」變體：ref 的「點」是中文片段，要念對
+d = cer_detail(prep_text("正確。另外，robots.txt 是請求，不是門鎖。", "點"), "正确另外robotstxt是请求不是门锁")
+assert d["cer"] > 0, d  # 「點」沒念出來 = 1 個錯
+# 各片段要依序：把兩個中文片段對調順序不能湊出 0
+d = cer_detail(prep_text("先看 LCP 再看 CLS 最後收尾。"), "最后收尾LCP再看CLS先看")
+assert d["cer"] > 0.5, d
+# 首尾也不能任意多插字
+d = cer_detail(prep_text("連月亮也 Disallow！"), "嗯连月亮也弟子")
+assert d["cer"] > 0, d
+d = cer_detail(prep_text("連月亮也 Disallow！"), "连月亮也了")  # 英文詞整個被念成一個字：不算錯，但「Disallow」不是縮寫／檔名，不進 english_warn
+assert d["cer"] == 0 and d["english_warn"] == [], d
 assert phrase_present("結論先說", norm_text("杰伦先说")) and not phrase_present("結論先說", norm_text("别论先说"))
 
 
@@ -129,21 +189,28 @@ assert gate(take(sv_event="Breath"), G, V["rin_A"], 12)[1] == ["sv_event"]
 assert gate(take(cer=1 / 12), G, V["rin_A"], 12)[1] == ["cer"]  # ≤12 字：任何錯字都不行（1/12=0.083）
 assert gate(take(cer=1 / 13), G, V["rin_A"], 13)[0]  # 13 字允許 1 個錯字
 assert gate(take(cer=0.25), G, V["rin_A"], 4)[1] == ["cer"] and gate(take(cer=0.0), G, V["rin_A"], 4)[0]
-assert gate(take(f0_median_hz=330), G, V["hare_D"], 12)[1] == ["f0_high"] and gate(take(f0_median_hz=310), G, V["hare_D"], 12)[0]
+assert gate(take(f0_median_hz=336), G, V["hare_D"], 12)[1] == ["f0_high"] and gate(take(f0_median_hz=330), G, V["hare_D"], 12)[0]
 assert gate(take(f0_median_hz=256), G, V["kuro_A"], 12)[1] == ["f0_high"] and gate(take(f0_median_hz=250), G, V["kuro_A"], 12)[0]
 assert gate(take(f0_median_hz=90), G, V["kuro_A"], 12)[1] == ["f0_low"] and gate(take(f0_median_hz=107), G, V["kuro_A"], 12)[0]  # 翔 [95, 255]（使用者選的錨點 107 Hz 要能過）
 assert gate(take(f0_median_hz=226), G, V["npc_boy_A"], 12)[1] == ["f0_high"]
-assert gate(take(f0_median_hz=120), G, V["npc_boy_A"], 12)[1] == ["f0_low"] and gate(take(f0_median_hz=126), G, V["npc_boy_A"], 12)[0]  # NPC 少年 [125, 225]
+assert gate(take(f0_median_hz=105), G, V["npc_boy_A"], 12)[1] == ["f0_low"] and gate(take(f0_median_hz=111), G, V["npc_boy_A"], 12)[0]  # NPC 少年（籃球社隊長）[110, 225]
+astro = dict(V["npc_boy_A"], f0=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "produce", "speaker_map.json"), encoding="utf-8"))["npcs"]["天文社社長"]["f0"])
+assert astro["f0"] == [125, 310] and gate(take(f0_median_hz=300), G, astro, 12)[0] and gate(take(f0_median_hz=311), G, astro, 12)[1] == ["f0_high"] and gate(take(f0_median_hz=120), G, astro, 12)[1] == ["f0_low"]  # 天文社社長 per-NPC 覆寫
 assert gate(take(f0_median_hz=145), G, V["npc_woman_A"], 12)[1] == ["f0_low"] and gate(take(f0_median_hz=164), G, V["npc_woman_A"], 12)[0]  # 成年女性 [150, 235]（錨點 164 Hz 要能過）
-assert gate(take(f0_median_hz=321), G, V["hare_D"], 12)[1] == ["f0_high"] and gate(take(f0_median_hz=318), G, V["hare_D"], 12)[0]  # 晴上限 320（錨點 318 Hz 要能過）
+assert gate(take(f0_median_hz=336), G, V["hare_D"], 12)[1] == ["f0_high"] and gate(take(f0_median_hz=318), G, V["hare_D"], 12)[0]  # 晴上限 335（錨點 318 Hz 要能過）
 # ---- 說話人錨點守門：npc_woman_4 r0t1 與錨點的相似度 0.673（校準資料見 anchors/anchors.json）
 assert gate(take(f0_median_hz=200, anchor_sim=0.673, lead_s=0.5), G, V["npc_woman_A"], 12)[1] == ["speaker"]
 assert gate(take(f0_median_hz=200, anchor_sim=0.891, lead_s=0.5), G, V["npc_woman_A"], 12)[0]
 assert gate(take(f0_median_hz=200, anchor_sim=None, lead_s=0.5), G, V["npc_woman_A"], 12)[0]  # 沒算相似度（沒有錨點）就不守這一關
 assert gate(take(anchor_sim=0.01, duration_s=0.32), G, V["rin_A"], 4)[0]  # 短於 0.5 秒不守說話人（x-vector 不可靠）
 assert gate(take(anchor_sim=0.30), G, V["rin_A"], 12)[1] == ["speaker"] and gate(take(anchor_sim=0.80), G, V["rin_A"], 12)[0]
-assert gate(take(lead_s=1.1), G, V["rin_A"], 12)[1] == ["lead"] and gate(take(lead_s=1.1, f0_median_hz=200), G, V["npc_woman_A"], 12)[0]
-assert gate(take(lead_s=1.3, f0_median_hz=200), G, V["npc_woman_A"], 12)[1] == ["lead"]
+# 第五輪：lead 只記錄、不擋（pyin 啟發式經實聽誤判率 100%：把 0 秒起音判成 1.3～3.5 秒）
+assert gate(take(lead_s=3.5), G, V["rin_A"], 12)[0] and gate(take(lead_s=1.3, f0_median_hz=200), G, V["npc_woman_A"], 12)[0]
+# 極短句（去標點 ≤ 1 字，「嗯。」「……我？」）跳過語種、F0、說話人守門；CER、雜訊事件仍守
+assert tiny_line(len(norm_text(prep_text("嗯。"))), G) and tiny_line(len(norm_text(prep_text("……我？"))), G) and not tiny_line(len(norm_text(prep_text("好的。"))), G)
+assert gate(take(sv_lang="en", f0_median_hz=60, anchor_sim=0.01, duration_s=0.32, cer=0.0), G, V["npc_boy_A"], 1)[0]
+assert gate(take(sv_lang="en", f0_median_hz=60, anchor_sim=0.01, duration_s=0.32, cer=0.0), G, V["npc_boy_A"], 2)[1] == ["sv_lang", "f0_low"]
+assert gate(take(cer=1.0, duration_s=0.32), G, V["npc_boy_A"], 1)[1] == ["cer"] and gate(take(sv_event="Cough", duration_s=0.32), G, V["npc_boy_A"], 1)[1] == ["sv_event"]
 ok, f = gate(take(asr_text="杰伦先说", _hyp_norm=norm_text("杰伦先说")), G, V["hare_D"], 4, catchphrase=True, must_have=["結論先說"])
 assert ok, f
 ok, f = gate(take(asr_text="别论先说", _hyp_norm=norm_text("别论先说")), G, V["hare_D"], 4, catchphrase=True, must_have=["結論先說"])

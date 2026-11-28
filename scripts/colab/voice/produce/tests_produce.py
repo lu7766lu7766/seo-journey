@@ -1,0 +1,81 @@
+"""produce.py 的本機乾跑測試（不需 GPU）：python3 tests_produce.py
+把 produce.py 裡的 /content 換成暫存資料夾，PRODUCE_DRYRUN=1 只建立 items（798 句）並檢查：
+  * 聲音對應、F0 區間（天文社社長 [125,310]、籃球社隊長 [110,225]、晴 [200,335]、翔 [95,255]）、pins 不生成、必須出現的詞（學姊）、
+  * 送進 TTS 的文字（姊→姐、哎呀！、dot／點）、哎呀句的情緒指令（沒有 inner_pause）、r5_ids.json 的每個 id 都存在。
+"""
+import json, os, shutil, subprocess, sys, tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+R3 = os.path.join(HERE, "..", "r3")
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
+td = tempfile.mkdtemp()
+content = os.path.join(td, "content")
+os.makedirs(content)
+for src in (R3 + "/r3_common.py", R3 + "/voices_r3.json", R3 + "/asr_equiv.json", HERE + "/emotion.py", HERE + "/emotion_map.json", HERE + "/speaker_map.json", HERE + "/pins.json"):
+    shutil.copy(src, content)
+shutil.copy(os.path.join(REPO, "scripts/audio/voice-lines.json"), os.path.join(content, "voice-lines.json"))
+open(os.path.join(td, "produce.py"), "w", encoding="utf-8").write(open(HERE + "/produce.py", encoding="utf-8").read().replace('"/content', f'"{content}'))
+bad = 0
+
+
+def check(cond, msg):
+    global bad
+    if not cond:
+        bad += 1
+        print("FAIL", msg)
+
+
+def dry(ids=None, extra_env=None):
+    out = os.path.join(td, "out" + str(len(os.listdir(td))))
+    for f in ("ids.json",):
+        p = os.path.join(content, f)
+        if os.path.exists(p):
+            os.remove(p)
+    if ids is not None:
+        json.dump(ids, open(os.path.join(content, "ids.json"), "w"))
+    env = dict(os.environ, PRODUCE_DRYRUN="1", PRODUCE_OUT=out, **(extra_env or {}))
+    r = subprocess.run([sys.executable, os.path.join(td, "produce.py")], env=env, capture_output=True, text=True, cwd=td)
+    assert r.returncode == 0, r.stderr[-800:]
+    return json.load(open(os.path.join(out, "dryrun_items.json"))), r.stdout
+
+
+items, out = dry()
+pins = {k for k in json.load(open(HERE + "/pins.json")) if not k.startswith("_")}
+ids = {i["id"] for i in items}
+check(len(items) == 798 - len(pins) and not (ids & pins), f"pins 不生成：{len(items)} 句、交集 {ids & pins}")
+by = {i["id"]: i for i in items}
+lines = {f"{l['sceneId']}/{l['key']}": l for l in json.load(open(os.path.join(REPO, "scripts/audio/voice-lines.json")))["lines"]}
+check(len(lines) == 798, "劇本 798 句")
+# 學姊：送進 TTS 是「學姐」，必須出現的詞含「學姊」
+for lid in ("end-blackhat/d26e92f9e606", "end-hare/6b99d348ea91", "end-true/d3e07ca47215", "prologue/067246d77a82"):
+    check("姐" in by[lid]["text_tts"] and "姊" not in by[lid]["text_tts"] and "學姊" in by[lid]["must"], f"{lid} 姊→姐／must：{by[lid]['text_tts']} {by[lid]['must']}")
+# 哎呀：送「哎呀！」，沒有 inner_pause
+hey = [i for i in items if lines[i["id"]]["voiceText"].lstrip("…—「『 ").startswith("哎呀")]
+check(len(hey) == 7, f"哎呀 7 句：{len(hey)}")
+for it in hey:
+    check(it["text_tts"].startswith("哎呀！"), f"哎呀！：{it['text_tts']}")
+    check("hey" in it["emotion_trace"]["mods"] and "inner_pause" not in it["emotion_trace"]["mods"], f"hey 不加 inner_pause：{it['emotion_trace']}")
+    check("開頭「哎呀」輕快驚喜、語氣上揚明快。" in it["emotion_instruct"], it["emotion_instruct"])
+# 檔名網域
+for lid, key in (("sq-m2/56a1ad0d4bd4", "robots"), ("sq-m3/bdaf9a2a3b4e", "llms"), ("sq-m2/a9d296b196c6", "googlebot")):
+    check(" dot " in by[lid]["text_tts"], f"預設 dot：{by[lid]['text_tts']}")
+sub, _ = dry(["sq-m2/56a1ad0d4bd4@dot", "sq-m2/56a1ad0d4bd4@dian", "sq-m2/56a1ad0d4bd4"])
+sb = {i["id"]: i for i in sub}
+check("robots dot txt" in sb["sq-m2/56a1ad0d4bd4@dot"]["text_tts"] and "robots 点 txt" in sb["sq-m2/56a1ad0d4bd4@dian"]["text_tts"], [i["text_tts"] for i in sub])
+# r5_ids.json 的每個 id 都存在
+r5 = json.load(open(HERE + "/r5_ids.json"))
+check(all(i.split("@")[0] in lines for i in r5) and len(r5) == 22, "r5_ids.json")
+sub, _ = dry(r5)
+check(len(sub) == 22, f"r5 乾跑 {len(sub)} 句")
+# 翔 lowvoice 為正式描述
+cfg = json.load(open(R3 + "/voices_r3.json", encoding="utf-8"))
+V = {v["id"]: v for v in cfg["voices"]}
+check("偏低沉" in V["kuro_A"]["design"] and V["kuro_A"]["f0"] == [95, 255], "翔 kuro_A 正式採用 lowvoice 描述、F0 [95,255]")
+# per-NPC F0 覆寫要真的傳進 gate（produce.py 用 gate_voice）
+src = open(HERE + "/produce.py", encoding="utf-8").read()
+check('it["gate_voice"]' in src and 'v["f0"] = ent["f0"]' in src, "gate_voice／f0 覆寫")
+smap = json.load(open(HERE + "/speaker_map.json", encoding="utf-8"))
+check(smap["npcs"]["天文社社長"]["f0"] == [125, 310] and "f0" not in smap["npcs"]["籃球社隊長"] and V["npc_boy_A"]["f0"] == [110, 225] and V["hare_D"]["f0"] == [200, 335], "F0 設定")
+print("OK" if not bad else f"{bad} 個失敗")
+shutil.rmtree(td, ignore_errors=True)
+sys.exit(1 if bad else 0)
