@@ -151,15 +151,52 @@ _ACRO_RE = re.compile(r"(?<![A-Za-z])(" + "|".join(ACRONYMS) + r")(?![A-Za-z])")
 _WWW_RE = re.compile(r"(?<![A-Za-z])[Ww]{3}(?![A-Za-z])")
 
 
-def expand_acronyms(s, style):
-    """白名單內的全大寫縮寫 → 字母之間加分隔（style 見 ACRO_STYLES）；www（不分大小寫）→ 同樣寫法的 W W W。style 為 None 不動。"""
+# ---- 第七輪：句首縮寫
+# 實測（festival 三句「SEO 評審白鷺凜講評：…」）：SEO 在**句首**時，不論送「SEO／S E O／S、E、O」都被念成「四歐／思歐／CO／CEO」（第六輪 21 個 take 的 ASR 開頭 0/21 是 SEO），
+# 同樣的寫法放在句中卻念得對。第七輪比較 5 種送字方案（見 docs/voice-casting.md §14）：句首寫成「S-E-O」ASR 開頭念對 9/27（33%）、「S，E，O」3/27、「S. E. O.」0/18。
+# 所以句首的縮寫改用連字號寫法（`LEAD_ACRO_STYLES`），並且對句首是 SEO 的句子加一道「ASR 開頭必須是 SEO」的守門（`head_check`）。
+LEAD_ACRO_STYLES = ("dash",)  # voices_r3.json 的 lead_acronym_style；None = 不特別處理
+HEAD_GATE_TOKENS = ("SEO",)  # 有實測證據的縮寫才改寫法、才加開頭守門（只實測過 SEO；AEO 句首第六輪已有通過的候選，GEO 的 ASR 辨識本來就不穩）
+_LEAD_ACRO_RE = re.compile(r"^[\s「『（(“\"'…—]*(" + "|".join(ACRONYMS) + r")(?![A-Za-z])")
+
+
+def starts_with_acronym(text, acronyms=None):
+    """句首（略過開頭的引號／空白／標點）是不是白名單內的全大寫縮寫。回傳該縮寫或 None。"""
+    m = (_LEAD_ACRO_RE if acronyms is None else re.compile(r"^[\s「『（(“\"'…—]*(" + "|".join(acronyms) + r")(?![A-Za-z])")).match(text)
+    return m.group(1) if m else None
+
+
+def expand_acronyms(s, style, lead_style=None):
+    """白名單內的全大寫縮寫 → 字母之間加分隔（style 見 ACRO_STYLES）；www（不分大小寫）→ 同樣寫法的 W W W。style 為 None 不動。
+    lead_style（第七輪）："dash" = 句首的 SEO（`HEAD_GATE_TOKENS`）寫成「S-E-O」（其餘縮寫仍照 style）；None = 句首與其他縮寫一樣。"""
+    if lead_style and lead_style not in LEAD_ACRO_STYLES:
+        raise ValueError(f"lead_style {lead_style!r} 不在 {LEAD_ACRO_STYLES}")
+    if not style and not lead_style:
+        return s
+    if style and ACRO_STYLES[style] == "、":  # 並列縮寫（SEO、AEO、GEO）：縮寫之間原本的頓號改成逗號，否則 9 個字母連成一串分不出邊界
+        s = re.sub(r"(?<![A-Za-z])((?:" + "|".join(ACRONYMS) + r"))、(?=(?:" + "|".join(ACRONYMS) + r")(?![A-Za-z]))", r"\1，", s)
+    if lead_style == "dash":
+        m = _LEAD_ACRO_RE.match(s)
+        if m and m.group(1) in HEAD_GATE_TOKENS:
+            s = s[: m.start(1)] + "-".join(m.group(1)) + s[m.end(1) :]
     if not style:
         return s
     sep = ACRO_STYLES[style]
-    if sep == "、":  # 並列縮寫（SEO、AEO、GEO）：縮寫之間原本的頓號改成逗號，否則 9 個字母連成一串分不出邊界
-        s = re.sub(r"(?<![A-Za-z])((?:" + "|".join(ACRONYMS) + r"))、(?=(?:" + "|".join(ACRONYMS) + r")(?![A-Za-z]))", r"\1，", s)
     s = _ACRO_RE.sub(lambda m: sep.join(m.group(1)), s)
     return _WWW_RE.sub(lambda m: sep.join("WWW"), s)
+
+
+# 開頭被聽成這些 = 念錯（「S、E、O」→「四歐」「思歐」「四字歐」，或 C-O／ICU／SU）。ASR 是簡體輸出，輸入要先 norm_text（簡體、無標點空白、大寫）。
+BLOCKED_HEAD = re.compile(r"^(?:[四思斯死私]字?[欧噢哦偶]|CO|ICU|SU)")
+
+
+def head_check(norm_hyp, token="SEO"):
+    """句首縮寫守門：轉寫（已 norm_text）必須以 token 開頭（「S E O」「S-E-O」「seo」都算）；開頭是四欧／思欧／四字欧／斯欧／CO／ICU／SU 一律擋。回傳 (是否通過, 'ok'|'blocked'|'miss')。"""
+    if BLOCKED_HEAD.match(norm_hyp):
+        return False, "blocked"
+    if norm_hyp.startswith(token):
+        return True, "ok"
+    return False, "miss"
 
 
 _MULTI_EXCL_RE = re.compile(r"[！!]{2,}")
@@ -172,9 +209,9 @@ def strip_lead_punct(s):
     return t if re.search(r"[A-Za-z0-9一-鿿]", t) else s
 
 
-def prep_text(s, dot_style="dot", acro_style=None):
+def prep_text(s, dot_style="dot", acro_style=None, lead_acro=None):
     """送進 TTS 的台詞（遊戲顯示文字不變）：妳→你／姊→姐／牠→它 → 連續驚嘆號歸一（！！→！）→ 句首「哎呀，」→「哎呀！」 → 檔名網域的「.」→ dot（或 點） → 省略號／破折號 → 句首殘留標點移除
-    → 結巴頓號→逗號 → 全大寫縮寫與 www 逐字母展開（acro_style：space／comma／None=不展開）→ 數字轉中文 → 去 CJK 之間的空白 → t2s。"""
+    → 結巴頓號→逗號 → 全大寫縮寫與 www 逐字母展開（acro_style：space／comma／None=不展開；lead_acro：第七輪，"dash" = 句首的縮寫寫成 S-E-O）→ 數字轉中文 → 去 CJK 之間的空白 → t2s。"""
     s = map_chars(s)
     s = _MULTI_EXCL_RE.sub("！", s)
     s = hey_fix(s)
@@ -182,7 +219,7 @@ def prep_text(s, dot_style="dot", acro_style=None):
     s = pause_marks(s)
     s = strip_lead_punct(s.strip())
     s = re.sub(r"([^\s、，。！？…])、\1", r"\1，\1", s)  # 結巴「別、別」→「別，別」（要在縮寫展開之前：「S、E、O」不能被它改掉）
-    s = expand_acronyms(s, acro_style)
+    s = expand_acronyms(s, acro_style, lead_acro)
     s = digits_to_cn(s)
     s = re.sub(r"(?<=[一-鿿]) +(?=[一-鿿])", "", s)
     return t2s(s).strip()
@@ -691,13 +728,14 @@ def tiny_line(nchar, gates):
     return nchar <= gates.get("tiny_chars", 1)
 
 
-def gate(m, gates, voice, nchar, catchphrase=False, must_have=()):
+def gate(m, gates, voice, nchar, catchphrase=False, must_have=(), head_token=None):
     """回傳 (通過, [失敗原因])。
 
     yue（Whisper 或 SenseVoice 判粵語）／sv_lang（SenseVoice 語種不是 zh，含解析失敗）／sv_event（Breath、Cough 等雜訊事件）／
     cer（無聲調拼音）／cer_edge（英文詞前後多插字，第五輪）／phrase（必須出現的口頭禪沒念對）／f0_none、f0_low、f0_high／long／tail／speaker（與錨點的說話人相似度太低）。
     **lead 只記錄、不擋**（第五輪：pyin 啟發式經實聽誤判率 100%，把 0 秒起音判成 1.3～3.5 秒；`lead_s` 照舊寫進 report）。
     極短句（去標點 ≤ 1 字）跳過語種、F0、說話人守門。
+    head（第七輪）：head_token 不為 None（句首是 SEO 的句子）時，轉寫開頭必須是該縮寫（`head_check`），開頭被聽成四欧／思欧／CO／ICU／SU 的一律擋。
     """
     fails = []
     tiny = tiny_line(nchar, gates)
@@ -717,6 +755,9 @@ def gate(m, gates, voice, nchar, catchphrase=False, must_have=()):
         hyp_n, _ = apply_equiv(" ".join(norm_text(p) for p in must_have), hyp_n)
         if not all(phrase_present(p, hyp_n) for p in must_have):
             fails.append("phrase")
+    if head_token:
+        if not head_check(m.get("_hyp_norm") or norm_text(m["asr_text"]), head_token)[0]:
+            fails.append("head")
     lo, hi = voice["f0"]
     if not tiny:
         if m["f0_median_hz"] <= 0:
@@ -738,7 +779,7 @@ def gate(m, gates, voice, nchar, catchphrase=False, must_have=()):
 
 def penalty(m, fails):
     """失敗 take 的「有多糟」：用來在全部失敗時挑最接近通過的一個給人看。"""
-    w = {"yue": 100, "sv_lang": 50, "sv_event": 5, "phrase": 20, "cer": 10, "f0_none": 20, "cer_edge": 10, "long": 30, "tail": 10, "speaker": 15, "lead": 0, "f0_low": 3, "f0_high": 3}
+    w = {"yue": 100, "sv_lang": 50, "sv_event": 5, "phrase": 20, "cer": 10, "f0_none": 20, "cer_edge": 10, "long": 30, "tail": 10, "speaker": 15, "lead": 0, "f0_low": 3, "f0_high": 3, "head": 12}
     return sum(w.get(f, 5) for f in fails) + m["cer"] * 10
 
 

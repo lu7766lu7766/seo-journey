@@ -42,7 +42,13 @@ def check(c, msg):
 
 
 lines = {f"{l['sceneId']}/{l['key']}": l for l in json.loads((REPO / "scripts/audio/voice-lines.json").read_text(encoding="utf-8"))["lines"]}
-A, B, C, D = "festival/87befd36491a", "date-hare-3/a045334a4d8b", "sq-m1/9e97af91dfa1", "w1/784e070e9823"
+# 第六輪已套用 19 句、第七輪待套用：A、B、C 要選「還沒被 pin、還沒套用過」的句子（B 取 needs_review 清單裡第一個還沒 pin 的），D 固定用第五輪已 pin 的 w1/784e070e9823
+_pinned = {k for k in json.loads(REAL[1].read_text(encoding="utf-8")) if not k.startswith("_")}
+_flags0 = json.loads(REAL[2].read_text(encoding="utf-8"))
+A = "festival/87befd36491a"
+B = next(x["id"] for x in _flags0["needs_review"] if x["id"] not in _pinned and x["id"] != A and x["id"] in lines and not x.get("status"))
+C = next(i for i in sorted(lines) if i not in _pinned and i not in (A, B) and i.startswith("sq-m1/"))
+D = "w1/784e070e9823"
 td = Path(tempfile.mkdtemp(prefix="tests-apply-"))
 pub, pins_dir, cand = td / "public", td / "pins", td / "cand"
 pub.mkdir()
@@ -134,7 +140,7 @@ b_ent = [x for x in flags["needs_review"] if x["id"] == B]
 check(a_ent and all(x.get("status") == "resolved_r6" and x.get("r6_pick") == "c2" for x in a_ent), f"english_warn 狀態：{a_ent}")
 check(b_ent and all(x.get("status") == "resolved_r6" and x.get("r6_pick") == "c1" for x in b_ent), f"needs_review 狀態：{b_ent}")
 check({x["id"] for x in flags["pinned"]} >= {A, B, D} and sum(1 for x in flags["pinned"] if x["id"] == D) == 1, "pinned 清單（既有的 D 不重複）")
-check(all("status" not in x for k in ("needs_review", "english_warn", "tail_la_as_le") for x in flags[k] if x["id"] not in (A, B)), "沒被選的句子的條目不動")
+check(all(len(flags[k]) == len(_flags0[k]) and all(x == y for x, y in zip(flags[k], _flags0[k]) if x["id"] not in (A, B)) for k in ("needs_review", "english_warn", "tail_la_as_le")), "沒被選的句子的條目不動（與原本逐筆相同）")
 check(set(flags) == set(json.loads(REAL[2].read_text(encoding="utf-8"))), "review_flags 頂層欄位不變")
 
 # ---- 3. 重跑結果逐字節相同（冪等）

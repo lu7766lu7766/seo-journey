@@ -320,5 +320,52 @@ outs = t.batch([{}, {}], "Chinese", 1)
 assert calls == ["fp16", "fp32"] and t.fallback_fp32 and t.precision == "fp32" and np.isfinite(outs[0][0]).all(), (calls, t.precision)
 t2 = TTS(loader=loader, torch_mod=fake_torch(True), gen=gen_fp16_nan)
 assert t2.precision == "bf16"  # bf16 卡不走 fp16 退回路徑
+# ================================================================ 第七輪：句首縮寫（lead_acro）與句首守門（head_check）
+from r3_common import HEAD_GATE_TOKENS, LEAD_ACRO_STYLES, head_check, penalty, starts_with_acronym
+
+assert LEAD_ACRO_STYLES == ("dash",) and HEAD_GATE_TOKENS == ("SEO",) and cfg["lead_acronym_style"] in LEAD_ACRO_STYLES
+R7 = [
+    # (原文, acro_style, lead_acro, 預期)
+    ("SEO 評審白鷺凜講評：索引與標題規範皆已達標。", "comma", "dash", "S-E-O 评审白鹭凛讲评：索引与标题规范皆已达标。"),
+    ("SEO 評審白鷺凜講評：索引與標題規範皆已達標。", "comma", None, "S、E、O 评审白鹭凛讲评：索引与标题规范皆已达标。"),  # 不指定 = 第六輪的行為
+    ("SEO 評審白鷺凜講評：索引與標題規範皆已達標。", "space", "dash", "S-E-O 评审白鹭凛讲评：索引与标题规范皆已达标。"),
+    ("SEO 評審白鷺凜講評：索引與標題規範皆已達標。", None, "dash", "S-E-O 评审白鹭凛讲评：索引与标题规范皆已达标。"),  # 沒有一般縮寫樣式，只有句首規則也能單獨用
+    ("「SEO」是什麼？", "comma", "dash", "「S-E-O」是什么？"),  # 句首的引號不影響
+    ("這是 SEO 與 AEO。", "comma", "dash", "这是 S、E、O 与 A、E、O。"),  # 不在句首 → 照一般樣式
+    ("好。SEO 很重要。", "comma", "dash", "好。S、E、O 很重要。"),  # 第二句的句首不算（只處理整句開頭）
+    ("AEO，是讓館員能直接翻到那一頁。", "comma", "dash", "A、E、O，是让馆员能直接翻到那一页。"),  # 只有 SEO 有實測證據，AEO 句首不改
+    ("SEO、AEO、GEO 是三個詞。", "comma", "dash", "S-E-O，A、E、O，G、E、O 是三个词。"),  # 並列時只有第一個（句首）用連字號
+    ("SEOUL 很大", "comma", "dash", "SEOUL 很大"),
+    ("seo 評審", "comma", "dash", "seo 评审"),  # 小寫不是縮寫
+    ("……SEO 評審", "comma", "dash", "S-E-O 评审"),  # 句首的省略號先被移除
+]
+for src, st, lead, exp in R7:
+    got = prep_text(src, "點", st, lead)
+    if got != exp:
+        bad += 1
+        print("FAIL R7", repr(src), st, lead, "→", repr(got), "預期", repr(exp))
+try:
+    prep_text("SEO 評審", "點", "comma", "prefix")
+    bad += 1
+    print("FAIL R7 未知的 lead_acro 應該丟例外")
+except ValueError:
+    pass
+assert starts_with_acronym("SEO 評審") == "SEO" and starts_with_acronym("「AEO，是」") == "AEO" and starts_with_acronym("這是 SEO") is None and starts_with_acronym("SEOUL") is None and starts_with_acronym("AI 很大") is None
+# head_check：SEO／S E O／S-E-O／seo 通過；四欧／思欧／四字欧／斯欧／CO／ICU／SU 擋；CEO 與句中的 SEO 不算
+for hyp, want in [("SEO评审白鹭凛讲评", (True, "ok")), ("S E O 评审白鹭凛", (True, "ok")), ("S-E-O评审", (True, "ok")), ("seo评审", (True, "ok")), ("S，E，O，评审", (True, "ok")),
+                  ("四欧评审白鹿领奖评", (False, "blocked")), ("思欧评审", (False, "blocked")), ("四字欧评审", (False, "blocked")), ("斯欧评审", (False, "blocked")), ("CO评审", (False, "blocked")), ("icu评审白鹿", (False, "blocked")), ("SU评审", (False, "blocked")),
+                  ("CEO评审", (False, "miss")), ("评审SEO", (False, "miss")), ("", (False, "miss")), ("的SEO评审", (False, "miss")), ("四EO评审", (False, "miss")), ("艾斯伊欧评审", (False, "miss"))]:
+    got = head_check(norm_text(hyp))
+    if got != want:
+        bad += 1
+        print("FAIL head_check", repr(hyp), got, want)
+# gate：head_token = SEO 時轉寫開頭必須是 SEO（其餘條件都過）；不給 head_token 就不檢查（舊行為）
+ok, f = gate(take(asr_text="SEO评审白鹭凛", _hyp_norm=norm_text("SEO评审白鹭凛")), G, V["rin_A"], 21, head_token="SEO")
+assert ok and f == [], f
+for bad_hyp in ("四欧评审白鹿领奖评", "CEO评审白鹿领奖评", "ICU评审白鹿", "思欧评审"):
+    ok, f = gate(take(asr_text=bad_hyp, _hyp_norm=norm_text(bad_hyp)), G, V["rin_A"], 21, head_token="SEO")
+    assert not ok and f == ["head"], (bad_hyp, f)
+    assert gate(take(asr_text=bad_hyp, _hyp_norm=norm_text(bad_hyp)), G, V["rin_A"], 21)[0], bad_hyp  # 沒有 head_token = 不檢查
+assert penalty(take(), ["head"]) > 0
 print("OK" if not bad else f"{bad} 個文字預處理案例失敗")
 sys.exit(1 if bad else 0)

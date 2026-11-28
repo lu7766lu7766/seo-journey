@@ -655,7 +655,7 @@ python3 scripts/colab/voice/produce/build_page_r5.py final --work /tmp/seo-journ
 | `S E O`（空白） | 18 | 12／20（60%） | 13／18（72%） |
 | `S、E、O`（頓號） | 18 | **14／20（70%）** | 12／18（67%） |
 
-**選頓號（`acronym_style: "comma"`）**。這個差距很小（20 個縮寫裡差 2 個），**不能當成強證據**：句首的「SEO 評審…」（festival 三句）兩種樣式的 ASR 都寫成 CEO／四欧／思欧（聽起來像 S-O），而句中、AEO 與 `w4/82634510a82b` 的 SEO 多半聽得到。最終哪種念得清楚，要靠耳朵；試聽頁只放選定樣式的候選（落選樣式的 take 沒有保留音檔，指標在 `work/report.json` 的 `style_takes`）。若 Gemini 覺得頓號不自然，改 `voices_r3.json` 的 `acronym_style` 為 `space` 後重跑 `r6_plan.py` 與 `run_r6.sh` 即可。
+**選頓號（`acronym_style: "comma"`）**。這個差距很小（20 個縮寫裡差 2 個），**不能當成強證據**：句首的「SEO 評審…」（festival 三句）兩種樣式的 ASR 都寫成 CEO／四欧／思欧（聽起來像 S-O），而句中、AEO 與 `w4/82634510a82b` 的 SEO 多半聽得到。最終哪種念得清楚，要靠耳朵；試聽頁只放選定樣式的候選（落選樣式的 take 沒有保留音檔，指標在 `work/report.json` 的 `style_takes`）。若 Gemini 覺得頓號不自然，改 `voices_r3.json` 的 `acronym_style` 為 `space` 後重跑 `r6_plan.py` 與 `run_r6.sh` 即可。**句首的 SEO 後來證實兩種樣式都念不出來（第六輪 21 個 take 開頭是 SEO 的 0 個），第七輪的處理見 §14。**
 
 ### 13.3 22 句的計畫與結果
 
@@ -694,3 +694,84 @@ python3 scripts/colab/voice/produce/build_page_r5.py final --work /tmp/seo-journ
 - w6/28667a2a70cb 的第一輪情緒指令（收斂版）16 個 take 沒有一個壓得進 ≤ 270 Hz，候選的情緒敘述已改成「壓低音量、沉穩克制」（保留慌張辯解的語氣但不是完全相同的措辭），請特別聽這句。
 - 試聽頁的 `現行` 版本是目前上線的（含 needs_review 的失敗版頂替）。
 
+
+## 14. 第七輪：festival 三句「句首 SEO」
+
+> 腳本：[`scripts/colab/voice/produce/`](../scripts/colab/voice/produce/)（`r7_plan.py`／`produce_r7.py`／`run_r7.sh`／`finalize_r7.py`／`build_page_r7.py`，說明見該資料夾 README「第七輪新增」）、[`scripts/colab/voice/r3/lead_trim.py`](../scripts/colab/voice/r3/lead_trim.py)（前綴裁切）、`r3_common.py`（`prep_text(lead_acro=…)`、`head_check`）。試聽頁（不進版控）：`/tmp/seo-journey-audio/voice-r7/index.html`（單檔、mp3 base64 內嵌、0.57 MB）；候選 mp3：`/tmp/seo-journey-audio/voice-r7/cand/<sceneId>/<key>__c<N>.mp3`。**本輪沒有套用**：`public/audio/voice`、`manifest.json`、`pins` 都沒有被動過。
+> 起因：Gemini 實聽發現，SEO 出現在**句首**時，用「S、E、O」送字 9/9 被念成「四歐／思歐／CO」（E 被吞掉），同樣的寫法在句中 9/9 念對。剩下的是 festival 三句凜的台詞（`87befd36491a`、`a100a77df946`、`af3037071ad0`，都是 rin_A）。
+
+### 14.1 基準：第六輪這三句的 ASR 開頭
+
+第六輪同三句的所有 take（頓號樣式 15 個、空白樣式 6 個，含失敗的）用新的句首守門重判：**開頭是 SEO 的 0／21**——頓號 11 個被擋（四欧／思欧／四偶／CO）、4 個沒辨識到；空白 6 個全是 CEO。所以「S、E、O」「S E O」在句首是確實念不出來，不是 ASR 偶發。
+
+### 14.2 做了什麼：5 種送字方案（每句每方案最多 9 個 take）
+
+| 方案 | 送進 TTS 的文字（以 87befd36491a 為例） | 後處理 |
+| --- | --- | --- |
+| (a) `pre` 前綴墊字再裁切 | `本次的，S、E、O 评审白鹭凛讲评：…` | 生成後 `lead_trim.trim_prefix` 切掉「本次的，」 |
+| (c) `um` 語氣字再裁切 | `嗯，S、E、O 评审白鹭凛讲评：…` | 同上 |
+| (b) `dash` | `S-E-O 评审白鹭凛讲评：…` | 無 |
+| (b) `dots` | `S. E. O. 评审白鹭凛讲评：…` | 無 |
+| (c) `split` | `S，E，O 评审白鹭凛讲评：…` | 無 |
+
+情緒指令、F0 上限（[170,270]）、時長上限（7.54／7.54／8.0 s）沿用第六輪；其餘守門（語種、雜訊、拼音 CER、英文邊界、說話人、時長）不變，**另加句首守門**（`r3_common.head_check`）：Paraformer 轉寫正規化（簡體、去標點空白、大寫）後必須以 `SEO` 開頭（`S E O`、`S-E-O`、`seo` 都算）；開頭是「四欧／思欧／四字欧／斯欧／CO／ICU／SU」一律擋（`blocked`），其他（CEO、四EO…）算 `miss`。
+
+**裁切（`lead_trim.trim_prefix`）**：10 ms 一幀算 RMS（dB，相對最大值）；第一個有聲幀之後找靜音間隙（連續 ≥ 40 ms 且 ≤ −40 dB，不行再放寬到 −35／−30），前綴的有聲段至少 0.15 s、間隙之後至少還有 1.0 s 的有聲段；取**最早**一個 ≥ 120 ms 的間隙（沒有就取最長的），切點 = 間隙正中央，所以離前綴尾與離 SEO 起音各留間隙的一半，**不會吃到 S 的起音、也不會留前綴尾音**。找不到間隙 = 這個 take 淘汰（不硬切）。裁切後再驗證兩件事：被裁掉的前綴段另做 ASR，含拉丁字母 = 切到了 S（`head_leak`，淘汰）；裁切後的音檔轉寫必須以 SEO 開頭。裁切方案的候選另附裁切前原檔（`cand/_raw/…`，不去靜音、時間軸與切點一致）與波形圖（紅線 = 切點、灰底 = 間隙），試聽頁上寫明切點、間隙、兩側餘裕（毫秒）與被裁掉那段的 ASR。
+
+### 14.3 結果（L4、73 個 take、6.8 分鐘生成）
+
+| 方案 | take 數 | 句首 ASR 是 SEO | 全部守門通過 | 被擋（四欧等） | 沒辨識到（多為 CEO） | 評測例外 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 第六輪原寫法（`S、E、O`／`S E O`，基準） | 21 | **0（0%）** | 0 | 11 | 10 | — |
+| (b) `S-E-O` | 27 | **9（33%）** | 1 | 0 | 18 | 0 |
+| (c) `S，E，O` | 27 | 3（11%） | 1 | 6 | 18 | 0 |
+| (b) `S. E. O.` | 18（三句各 6 個都沒念對 → 放棄） | 0（0%） | 0 | 2 | 16 | 0 |
+| (a) 前綴「本次的，」再裁切 | 1 | 未評估 | — | — | — | **17** |
+| (c) 「嗯，」再裁切 | 0 | 未評估 | — | — | — | **18** |
+
+- **(a)、(c) 兩個裁切方案沒有評估到：是我的錯。** `produce_r7.py` 對被裁掉的前綴段做 ASR 時呼叫 `ev.to16k(wav)`，但真正的 `Evaluator.to16k(wav, sr)` 要傳取樣率，每個裁切 take 都在評測前丟例外（log 的「評測例外」35 次，唯一沒丟例外的 1 個 take 是「找不到間隙」）。本機測試用的假評測器把 `sr` 設成預設值，沒抓到；已修正，假評測器改成與真的同簽名（`tests_r7.py`），並加了 `R7_SCHEMES`／`R7_TAG`／`R7_TAKE_OFFSET` 讓補跑只做 pre、um。**預算（0.5 CU）已經超支，沒有再開機。**
+- **裁切本身用第六輪的真音檔離線驗證過（沒有 ASR）**：38 個「前 9 個字內有逗號」的第六輪 take，`trim_prefix` 找到間隙 36 個（35 個在 −40 dB、1 個放寬到 −30 dB；沒找到的是同一句「被反將一軍！好，…」的句首驚嘆號結構）；間隙長度中位數 420 ms（最短 40 ms、最長 1000 ms）。也就是 Qwen3-TTS 在逗號處確實有乾淨的靜音，切點有地方落。但「本次的，S、E、O」前綴方案能不能讓 SEO 念對，**還沒有任何證據**。
+- **(b) `S-E-O` 是唯一有效的方案**：句首 ASR 是 SEO 的 9/27（基準 0/21；Fisher 精確檢定 p ≈ 0.003），而且轉寫常是小寫 `seo`（= 真的在逐字母念）。失敗時多半是 `CEO`（10 個）／`四EO`（4 個）。`CEO` 是 ASR 的偏見，還是 TTS 把第一個字母念成 C，我聽不到、分不出來——試聽頁上的 `seo`／`SEO` 候選請 Gemini 用耳朵確認。
+- **新的問題：句首 SEO 念對的 take，F0 偏高**。12 個句首念對的 take（dash 9、split 3）有 10 個 F0 中位數 > 270 Hz（237～366，中位數約 300），只過了 2 個（`a100a77df946` dash、`af3037071ad0` split）。句首念對 ≠ 通過 `f0_high`：第六輪 Gemini 就嫌凜的 F0 過高刺耳，這三句要用耳朵挑。
+- **成本**：生成 4.33 s／take（一批 8 句；L4 剩餘 VRAM 較少）、評測 1.28 s／take。
+
+### 14.4 候選（每句 3 個最好的，`cand/festival/<key>__cN.mp3`）
+
+排序：通過全部守門者優先 → 方案的句首成功率 → 拼音 CER → 說話人相似度；同方案最多 2 個。**只有句首 ASR 是 SEO 的 take 才會成為候選**。
+
+| 句子 | 候選 | 狀態 |
+| --- | --- | --- |
+| festival/87befd36491a | c1 dash（F0 306）、c2 dash（F0 366）、c3 split（F0 300） | 3 個都只有 `f0_high` 沒過（補位） |
+| festival/a100a77df946 | c1 dash（F0 237）、c2 dash（F0 364） | **只有 2 個**（9 個 dash take 只有 2 個句首念對）；c1 通過全部守門 |
+| festival/af3037071ad0 | c1 split（F0 262）、c2 dash（F0 273）、c3 dash（F0 278） | c1 通過全部守門；c2、c3 只有 `f0_high`（補位） |
+
+候選共 8 個、通過全部守門 2 個。響度 −17.1～−16.7 LUFS、TP ≤ −2.5 dBTP（8/8 在區間內）；沒有超過時長上限。
+
+### 14.5 套用方式（沒有實際套用）
+
+`apply_picks.py` 本來就有 `--cand`，第七輪的候選清單格式與第六輪相同（另有 `round: 7`、`trim`、`head_asr`、`raw_file`），**只要指到 `voice-r7/cand`**：
+
+```bash
+python3 scripts/colab/voice/produce/apply_picks.py --picks picks.json --cand /tmp/seo-journey-audio/voice-r7/cand --dry-run   # 拿掉 --dry-run 才寫入
+```
+
+pin 的說明、`source`、`round` 與 `review_flags.json` 的狀態（`resolved_r7`／`kept_r7`、`r7_pick`）依清單的 `round` 寫成第七輪；第六輪的行為不變。已用真實候選與 repo 路徑做過 dry-run（3 句各選 c1，驗證與轉檔都成功，repo 沒被動到），`tests_r7.py` 另在暫存資料夾真的套用過一次並檢查 pin／flags。
+
+### 14.6 正式規則（只做有證據的部分）
+
+- **句首的 SEO 自動寫成 `S-E-O`**：`prep_text(s, dot_style, acro_style, lead_acro)`；`voices_r3.json` 新增 `lead_acronym_style: "dash"`，`produce.py` 會傳進去。只改**整句開頭**的 SEO（`HEAD_GATE_TOKENS`，連引號後的也算），其他縮寫與句中的 SEO 照原本的 `acronym_style`（`SEO、AEO、GEO` 並列開頭 → `S-E-O，A、E、O，G、E、O`）；AEO 句首只實測過第六輪（已有通過的候選），GEO 的 ASR 不穩，所以不改。
+- **句首 SEO 加「ASR 開頭必須是 SEO」守門**：`gate(..., head_token="SEO")`，失敗原因 `head`；`produce.py` 對 `voiceText` 以 SEO 開頭的句子自動帶入（`items[].head_token`）。
+- **「句首縮寫加前綴、生成後自動裁切」沒有做成正式規則**：沒有證據顯示它有效（見 14.3）。裁切與守門的零件（`lead_trim.py`）已完成並有單元測試，補跑 pre／um 後若比 `S-E-O` 好，再把 `prep_text` 加一個 `lead_acro="prefix"` 模式、`produce.py` 在生成後呼叫 `trim_prefix` 即可。
+- 測試：`r3/tests_r3_common.py`（`lead_acro` 12 個案例、`head_check` 18 個案例、`gate` 的 head）、`produce/tests_produce.py`（festival 三句 `S-E-O`＋`head_token`）、`produce/tests_r7.py`（切點／間隙／head_check／計畫／`produce_r7.run` 的成功率與方案放棄／finalize／試聽頁／apply_picks 的 `--cand`、補跑與報告合併）。
+
+### 14.7 CU 與踩到的坑
+
+- **`colab usage` 餘額 265.31 → 264.74，共 0.57 CU（預算 0.5，超支 0.07）**。沒有使用 HF token（模型皆公開）；結束時 `colab sessions` 為空、沒有殘留背景程式。
+- 花在哪：環境準備＋載入模型約 15 分鐘（單是載入 447 s——TTS、Whisper、Paraformer、SenseVoice、WavLM 全新下載）、生成 6.8 分鐘，**另外 VM 在生成結束後多開了約 4.7 分鐘（≈ 0.1 CU）**：driver 的輪詢 `colab exec` 在生成期間偶爾要等滿 90 秒逾時（log 的 `STATUS unknown`），結束訊號晚了才看到。`run_r7.sh` 註解已寫明這個餘裕，`CU_BUDGET` 要預留。
+- **補跑 pre、um 的估計**：載入約 0.25 CU、生成每 take ≈ 5.6 秒（6 個方案×句 × 3～9 個 take ≈ 3～5 分鐘 ≈ 0.1～0.15 CU）＋結束等待，**合計約 0.4～0.5 CU**；指令：`R7_SCHEMES=pre,um R7_TAG=_2 R7_TAKE_OFFSET=100 CU_BUDGET=0.5 COLAB_GPU_FALLBACK=L4,A100,T4 PYTHON=<python> scripts/colab/voice/produce/run_r7.sh`，之後 `finalize_r7.py` 會合併 `report*.json` 重排候選。需要使用者決定要不要花這筆預算。
+
+### 14.8 已知限制
+
+- **我聽不到聲音**。ASR 開頭是 SEO 只代表「模型聽起來是 SEO」；F0 偏高的補位候選是否刺耳、`seo` 是否自然、`CEO` 到底是 ASR 偏見還是真的念成 C，都要 Gemini 用耳朵判斷。
+- 前綴再裁切的方案**沒有評估**（14.3），不能因此說它無效。
+- 三句裡有一句（`a100a77df946`）只有 2 個候選。

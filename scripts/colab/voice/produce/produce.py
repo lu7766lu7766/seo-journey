@@ -35,7 +35,7 @@ import soundfile as sf
 
 sys.path.insert(0, "/content")
 from emotion import emotion_for, load_map, soft_emotion  # noqa: E402
-from r3_common import TTS, Evaluator, banned_hits, build_instruct, chunks, dur_cap, gate, load_json, log, norm_text, penalty, pick_batch, prep_text  # noqa: E402
+from r3_common import HEAD_GATE_TOKENS, TTS, Evaluator, banned_hits, build_instruct, chunks, dur_cap, gate, load_json, log, norm_text, penalty, pick_batch, prep_text, starts_with_acronym  # noqa: E402
 
 OUT = os.environ.get("PRODUCE_OUT", "/content/produce_out")
 CHUNK = int(os.environ.get("PRODUCE_CHUNK", "72"))
@@ -116,12 +116,14 @@ def main():
             design = v["design"] if tag in (None, "dot", "dian") else v["design_variants"][tag]
             emo, trace = emotion_for(emap, sp, ln["face"], ln["voiceText"], ln.get("name"))
             assert not banned_hits(emo, cfg["banned_words"]), f"{lid} 情緒指令含禁用字眼：{emo}"
-            tts = prep_text(ln["voiceText"], dot_style, cfg.get("acronym_style"))  # 第六輪：全大寫縮寫逐字母展開（voices_r3.json 的 acronym_style：space／comma／null）
+            tts = prep_text(ln["voiceText"], dot_style, cfg.get("acronym_style"), cfg.get("lead_acronym_style"))  # 第六輪：全大寫縮寫逐字母展開（voices_r3.json 的 acronym_style：space／comma／null）；第七輪：句首的縮寫寫成 S-E-O（lead_acronym_style）
+            lead = starts_with_acronym(ln["voiceText"])
+            head_token = lead if (cfg.get("lead_acronym_style") and lead in HEAD_GATE_TOKENS) else None  # 句首是 SEO 的句子：ASR 開頭必須是 SEO（第七輪守門）
             nc = len(norm_text(tts))
             flat = norm_text(ln["voiceText"])
             items.append({"id": lid, "scene": scene, "key": ln["key"], "variant": tag, "speaker": sp, "npc": ln.get("name"), "voice": vid, "gate_voice": v, "dot_style": dot_style, "face": ln["face"], "text": ln["text"], "voice_text": ln["voiceText"], "text_tts": tts, "nchar": nc,
                           "emotion_instruct": emo, "emotion_trace": trace, "instruct": build_instruct(design, accent, emo), "instruct_soft": build_instruct(design, accent, soft_emotion(emap, sp, ln["face"], ln["voiceText"], ln.get("name"))), "soften": False, "cap": dur_cap(gates, nc),
-                          "must": [p for p in must_phrases if p in ln["voiceText"]], "catch": any(flat == norm_text(p) for p in must_phrases),
+                          "must": [p for p in must_phrases if p in ln["voiceText"]], "head_token": head_token, "catch": any(flat == norm_text(p) for p in must_phrases),
                           "takes": [], "passed": False, "best": None, "fail_takes": []})
     if os.environ.get("PRODUCE_LIMIT"):
         items = items[: int(os.environ["PRODUCE_LIMIT"])]
@@ -132,7 +134,7 @@ def main():
     if os.environ.get("PRODUCE_DRYRUN") == "1":  # 本機乾跑：只建立 items 並輸出分佈，不載入模型
         per = Counter(it["voice"] for it in todo)
         print("DRYRUN voices:", dict(per), "unmapped_npc:", len(unmapped), "catchphrase-only lines:", sum(it["catch"] for it in todo), "must:", sum(bool(it["must"]) for it in todo))
-        write_json(f"{OUT}/dryrun_items.json", [{k: it[k] for k in ("id", "voice", "text_tts", "nchar", "emotion_instruct", "emotion_trace", "must", "catch")} for it in todo])
+        write_json(f"{OUT}/dryrun_items.json", [{k: it[k] for k in ("id", "voice", "text_tts", "nchar", "emotion_instruct", "emotion_trace", "must", "catch", "head_token")} for it in todo])
         return
 
     # VM 上已完成、但本機沒有的句子（上一輪的 pack 沒下載完就中斷）→ 補打成 catch-up pack，不重做
@@ -195,7 +197,7 @@ def main():
                 continue
             prog["eval_s"] += time.time() - t1
             emb = m.pop("_emb")
-            ok, fails = gate(m, gates, it["gate_voice"], it["nchar"], catchphrase=it["catch"], must_have=it["must"])
+            ok, fails = gate(m, gates, it["gate_voice"], it["nchar"], catchphrase=it["catch"], must_have=it["must"], head_token=it["head_token"])
             m.pop("_hyp_norm", None)
             m.update({"attempt": len(it["takes"]) + 1, "softened": it["soften"], "seed": seed, "passed": ok, "fails": fails, "penalty": round(penalty(m, fails), 2), "center_sim": center_sim(it["voice"], emb)})
             it["takes"].append({"attempt": m["attempt"], "softened": it["soften"], "passed": ok, "fails": fails, "cer": m["cer"], "cer_char": m["cer_char"], "f0": m["f0_median_hz"], "dur": m["duration_s"], "anchor_sim": m["anchor_sim"], "asr": m["asr_text"]})
