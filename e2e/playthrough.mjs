@@ -153,8 +153,10 @@ async function main() {
     })
     // music gallery check: which audio files get requested, and how many looping BGM sources are alive at once
     const audioRequests = []
+    const voiceRequests = new Set() // character voice files requested over the whole playthrough (voice is on by default)
     page.on('request', (req) => {
       if (req.url().includes('/audio/') && req.url().endsWith('.mp3')) audioRequests.push(new URL(req.url()).pathname)
+      if (req.url().includes('/audio/voice/') && req.url().endsWith('.mp3')) voiceRequests.add(new URL(req.url()).pathname)
     })
     await context.addInitScript(() => {
       window.__bgmSources = new Set()
@@ -435,6 +437,8 @@ async function main() {
     if (consoleErrors.length > 0) throw new Error(`Console errors: ${consoleErrors.join(' | ')}`)
     if (pageErrors.length > 0) throw new Error(`Page errors: ${pageErrors.join(' | ')}`)
 
+    if (voiceRequests.size === 0) throw new Error('No character voice file (/audio/voice/*.mp3) was requested during the playthrough')
+    console.log(`voice files requested: ${voiceRequests.size}`)
     console.log('E2E PLAYTHROUGH PASSED: desktop-gate, 1920x1080, 1280x720, gallery, music gallery (play/switch/adopt), save/reload, full W0-W6 -> festival -> ending, 0 console/page/HTTP errors.')
   } finally {
     await browser.close()

@@ -58,7 +58,7 @@ for it in hey:
     check("開頭「哎呀」輕快驚喜、語氣上揚明快。" in it["emotion_instruct"], it["emotion_instruct"])
 # 檔名網域
 for lid, key in (("sq-m2/56a1ad0d4bd4", "robots"), ("sq-m3/bdaf9a2a3b4e", "llms"), ("sq-m2/a9d296b196c6", "googlebot")):
-    check(" dot " in by[lid]["text_tts"], f"預設 dot：{by[lid]['text_tts']}")
+    check(" 点 " in by[lid]["text_tts"] and " dot " not in by[lid]["text_tts"], f"預設念「點」（r5 小驗證：ASR 辨識得出「點」3/3、「dot」只有 1/3）：{by[lid]['text_tts']}")
 sub, _ = dry(["sq-m2/56a1ad0d4bd4@dot", "sq-m2/56a1ad0d4bd4@dian", "sq-m2/56a1ad0d4bd4"])
 sb = {i["id"]: i for i in sub}
 check("robots dot txt" in sb["sq-m2/56a1ad0d4bd4@dot"]["text_tts"] and "robots 点 txt" in sb["sq-m2/56a1ad0d4bd4@dian"]["text_tts"], [i["text_tts"] for i in sub])
