@@ -1,0 +1,208 @@
+{
+ "version": 6,
+ "n_want": 3,
+ "styles": [
+  "space",
+  "comma"
+ ],
+ "style_test_ids": [
+  "festival/87befd36491a",
+  "festival/a100a77df946",
+  "festival/af3037071ad0",
+  "prologue/c587b685729c",
+  "prologue/ff0cf7ca858e",
+  "w4/82634510a82b",
+  "prologue/b4366dd1deb6",
+  "festival/daea77960c5b",
+  "prologue/60ad7e916ee1"
+ ],
+ "style_test_acronyms": {
+  "SEO": [
+   "festival/87befd36491a",
+   "festival/a100a77df946",
+   "festival/af3037071ad0",
+   "prologue/c587b685729c",
+   "prologue/ff0cf7ca858e",
+   "w4/82634510a82b"
+  ],
+  "AEO": [
+   "prologue/b4366dd1deb6",
+   "festival/daea77960c5b",
+   "prologue/60ad7e916ee1",
+   "prologue/ff0cf7ca858e"
+  ]
+ },
+ "dot_style": "點",
+ "topup": true,
+ "fixed_style": "comma",
+ "take_offset": 100,
+ "lines": [
+  {
+   "id": "prologue/ff0cf7ca858e",
+   "kind": "acronym",
+   "speaker": "rin",
+   "npc": null,
+   "face": "normal",
+   "voice": "rin_A",
+   "f0": [
+    170,
+    270
+   ],
+   "text": "依社團整併令，六週後的「搜尋祭」將評 SEO、AEO、GEO。未達標者，廢社。",
+   "voice_text": "依社團整併令，六週後的「搜尋祭」將評 SEO、AEO、GEO。未達標者，廢社。",
+   "emotion_trace": {
+    "base": "rin.normal",
+    "mods": [
+     "long",
+     "acronym"
+    ]
+   },
+   "current_duration_s": 8.18,
+   "dur_max": 9.5,
+   "dur_basis": {
+    "nchar": 30,
+    "window": 2,
+    "samples": 10,
+    "median_s": 5.94,
+    "factor": 1.6
+   },
+   "max_takes": 20,
+   "emotion_tier2": null,
+   "style_test": false,
+   "schemes": [
+    {
+     "id": "main",
+     "src": "依社團整併令，六週後的「搜尋祭」將評 SEO、AEO、GEO。未達標者，廢社。",
+     "ref": "依社團整併令，六週後的「搜尋祭」將評 SEO、AEO、GEO。未達標者，廢社。",
+     "lead_ignore": false,
+     "n_want": 3,
+     "emotion": "平常的語氣，冷靜、公事公辦，語速中等、咬字俐落。長句，語速平穩，斷句自然。英文縮寫逐字母清楚念出。"
+    }
+   ]
+  },
+  {
+   "id": "w6/28667a2a70cb",
+   "kind": "pitch",
+   "speaker": "rin",
+   "npc": null,
+   "face": "surprised",
+   "voice": "rin_A",
+   "f0": [
+    170,
+    270
+   ],
+   "text": "剛、剛剛只是在確認毛巾的材質！不准說出去！",
+   "voice_text": "剛、剛剛只是在確認毛巾的材質！不准說出去！",
+   "emotion_trace": {
+    "base": "rin.surprised",
+    "mods": []
+   },
+   "current_duration_s": 3.8,
+   "dur_max": 6.86,
+   "dur_basis": {
+    "nchar": 18,
+    "window": 2,
+    "samples": 76,
+    "median_s": 4.29,
+    "factor": 1.6
+   },
+   "max_takes": 24,
+   "emotion_tier2": null,
+   "style_test": false,
+   "schemes": [
+    {
+     "id": "main",
+     "src": "剛、剛剛只是在確認毛巾的材質！不准說出去！",
+     "ref": "剛、剛剛只是在確認毛巾的材質！不准說出去！",
+     "lead_ignore": false,
+     "n_want": 3,
+     "emotion": "慌張但克制地快速辯解，壓低音量、聲音沉穩偏低，音高維持在穩定的中低音域。"
+    }
+   ]
+  },
+  {
+   "id": "sq-r3/3a19c7c2b32c",
+   "kind": "pitch",
+   "speaker": "rin",
+   "npc": null,
+   "face": "surprised",
+   "voice": "rin_A",
+   "f0": [
+    170,
+    270
+   ],
+   "text": "！這、這是巡邏。檢查花圃……生態。",
+   "voice_text": "！這、這是巡邏。檢查花圃……生態。",
+   "emotion_trace": {
+    "base": "rin.surprised",
+    "mods": [
+     "inner_pause"
+    ]
+   },
+   "current_duration_s": 4.76,
+   "dur_max": 4.3,
+   "dur_basis": {
+    "nchar": 11,
+    "window": 2,
+    "samples": 48,
+    "median_s": 2.69,
+    "factor": 1.6
+   },
+   "max_takes": 12,
+   "emotion_tier2": "意外而略微慌張，語速微快但仍端正，音高維持在穩定的中音域。句中有自然的遲疑停頓。維持原本的情緒與語速，只把音高壓在穩定的中低音域、音量適中。整句音高放在偏低的位置、聲音沉穩圓潤。",
+   "style_test": false,
+   "schemes": [
+    {
+     "id": "main",
+     "src": "！這、這是巡邏。檢查花圃……生態。",
+     "ref": "！這、這是巡邏。檢查花圃……生態。",
+     "lead_ignore": false,
+     "n_want": 1,
+     "emotion": "意外而略微慌張，語速微快但仍端正，音高維持在穩定的中音域。句中有自然的遲疑停頓。維持原本的情緒與語速，只把音高壓在穩定的中低音域、音量適中。"
+    }
+   ]
+  },
+  {
+   "id": "sq-m1/cb6530dfb4af",
+   "kind": "hey",
+   "speaker": "npc",
+   "npc": "圖書館員",
+   "face": null,
+   "voice": "npc_woman_A",
+   "f0": [
+    150,
+    235
+   ],
+   "text": "哎呀，我明明記得，是 1982。",
+   "voice_text": "哎呀，我明明記得，是 1982。",
+   "emotion_trace": {
+    "base": "npc:圖書館員",
+    "mods": [
+     "hey"
+    ]
+   },
+   "current_duration_s": 4.01,
+   "dur_max": 5.71,
+   "dur_basis": {
+    "nchar": 12,
+    "window": 2,
+    "samples": 9,
+    "median_s": 3.57,
+    "factor": 1.6
+   },
+   "max_takes": 10,
+   "emotion_tier2": null,
+   "style_test": false,
+   "schemes": [
+    {
+     "id": "eiya",
+     "src": "欸呀！我明明記得，是 1982。",
+     "ref": "我明明記得，是 1982。",
+     "lead_ignore": true,
+     "n_want": 1,
+     "emotion": "慈祥和藹的長輩口吻，開心驚喜、輕快明朗、起音俐落，親切溫暖，語氣明朗親切、起音俐落平順。開頭「欸呀」輕快驚喜、語氣上揚明快。"
+    }
+   ]
+  }
+ ]
+}

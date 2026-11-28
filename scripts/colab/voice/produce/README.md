@@ -56,3 +56,26 @@ Paraformer／SenseVoice 第二輪從 ModelScope 下載約 16 分鐘。現在 `r3
 - **送進 TTS 的文字**：姊→姐、牠→它、祂→他（OpenCC 不轉）；句首「哎呀，／哎呀……」→「哎呀！」；英文檔名網域的「.」展開成「點」（`voices_r3.json` 的 `dot_style`，r5 小驗證用 ASR 比較後選「點」）。
 - **driver**：`CU_BUDGET`（預設 7）、`PROGRESS_EVERY_MIN`（預設 20）；`PRODUCE_R5=1` 跑小驗證集。
 - 本機測試：`python3 r3/tests_r3_common.py`、`python3 produce/tests_emotion.py`、`python3 produce/tests_produce.py`（798 句乾跑，不需 GPU）、`python3 produce/tests_finalize.py`、`bash r3/tests_colab_session.sh`；Python 需要 numpy、opencc-python-reimplemented、pypinyin、soundfile、ffmpeg。
+
+## 第六輪新增（補抽 22 句＋人耳挑選＋套用腳本）
+
+Gemini 實聽第五輪 147 檔，挑出要重抽的句子（縮寫念錯、www 漏念、音高刺耳、嘆氣拖沓、「哎呀」開頭）。自動守門抓不到這些，所以做法是：多生成候選 → 人耳挑 → 腳本套用。
+
+```bash
+python3 scripts/colab/voice/produce/r6_plan.py                      # 重產 r6_plan.json（22 句的送字方案、情緒指令、F0／時長上限）
+PYTHON=<有 numpy／opencc／pypinyin 的 python> COLAB_GPU_FALLBACK=L4,A100,T4 CU_BUDGET=1.2 scripts/colab/voice/produce/run_r6.sh   # Colab 生成候選 → /tmp/seo-journey-audio/voice-r6/{work,cand}
+python3 scripts/colab/voice/produce/build_page_r6.py --cand /tmp/seo-journey-audio/voice-r6/cand --out /tmp/seo-journey-audio/voice-r6   # 單檔試聽頁 index.html
+python3 scripts/colab/voice/produce/apply_picks.py --picks picks.json --dry-run   # 驗證；拿掉 --dry-run 才寫入 public／pins／manifest／review_flags
+```
+
+| 檔案 | 作用 |
+| --- | --- |
+| `r6_plan.py` / `r6_plan.json` | 22 句的計畫：分類、送字方案（哎呀句 3～4 種）、情緒指令（含第二階音高指令）、F0 上限、時長上限（同角色同字數現行成品中位數 × 1.6；sq-h3 固定 5.5 s） |
+| `produce_r6.py` | VM 端：輪次制生成、縮寫樣式 A/B、守門＋時長守門、補位、增量 pack；`r6_fakes.py` 是測試用的假 TTS／評測器 |
+| `run_r6.sh` | driver（L4 優先）：CU 預算守門（≥ 預算 − 0.12 就放 STOP 檔）、停 VM、呼叫 finalize_r6；不使用任何 token |
+| `finalize_r6.py` | 候選 WAV → `cand/<scene>/<key>__cN.mp3`（正式後處理）＋ `cand/_src/…`（128 kbps，< 200KB，之後當 pin） |
+| `build_page_r6.py` | 單檔試聽頁（mp3 base64 內嵌、< 6MB、可勾選並產生 picks.json） |
+| `apply_picks.py` | 套用 `picks.json`（`{"<sceneId>/<key>": "c2" \| "keep"}`），見檔頭說明；驗證全部通過才一次寫入 |
+
+- **文字前處理**（`r3_common.prep_text`）：全大寫縮寫（SEO、AEO、GEO、LCP、INP、CLS、FAQ）與 `www` 逐字母展開（`voices_r3.json` 的 `acronym_style`：`space`＝`S E O`、`comma`＝`S、E、O`）；連續驚嘆號 `！！→！`；省略號之後句首殘留的孤立標點移除。拼音 CER 對「著／着」放寬（zhe／zhuo／zhu／zhao）；`cer_detail(..., lead_ignore=True)` 忽略轉寫開頭最多 3 個語氣詞字（哎呀、欸呀…）。
+- 本機測試：`python3 r3/tests_r3_common.py`、`produce/tests_emotion.py`、`tests_produce.py`、`tests_finalize.py`、`tests_r6.py`、`tests_apply_picks.py`、`tests_r6_e2e.py`（約 1.5 分鐘，跑完整離線管線）、`bash r3/tests_colab_session.sh`。

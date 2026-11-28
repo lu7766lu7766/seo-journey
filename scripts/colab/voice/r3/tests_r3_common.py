@@ -215,6 +215,86 @@ ok, f = gate(take(asr_text="杰伦先说", _hyp_norm=norm_text("杰伦先说")),
 assert ok, f
 ok, f = gate(take(asr_text="别论先说", _hyp_norm=norm_text("别论先说")), G, V["hare_D"], 4, catchphrase=True, must_have=["結論先說"])
 assert "phrase" in f, f
+# ================================================================ 第六輪：文字前處理
+from r3_common import ACRONYMS, expand_acronyms, strip_lead_interj, strip_lead_punct, syl_match
+
+R6 = [
+    # (原文, acro_style, 預期)
+    ("SEO 評審白鷺凜講評：索引與標題規範皆已達標。", None, "SEO 评审白鹭凛讲评：索引与标题规范皆已达标。"),  # 沒指定樣式 = 不展開（舊行為）
+    ("SEO 評審白鷺凜講評：索引與標題規範皆已達標。", "space", "S E O 评审白鹭凛讲评：索引与标题规范皆已达标。"),
+    ("SEO 評審白鷺凜講評：索引與標題規範皆已達標。", "comma", "S、E、O 评审白鹭凛讲评：索引与标题规范皆已达标。"),
+    ("依社團整併令，六週後的「搜尋祭」將評 SEO、AEO、GEO。未達標者，廢社。", "space", "依社团整并令，六周后的「搜寻祭」将评 S E O、A E O、G E O。未达标者，废社。"),
+    ("依社團整併令，六週後的「搜尋祭」將評 SEO、AEO、GEO。未達標者，廢社。", "comma", "依社团整并令，六周后的「搜寻祭」将评 S、E、O，A、E、O，G、E、O。未达标者，废社。"),  # 並列縮寫之間改逗號，字母串才分得出邊界
+    ("把網站想成餐廳：菜多久上桌，是 LCP；按服務鈴後有沒有人理你，是 INP。", "space", "把网站想成餐厅：菜多久上桌，是 L C P；按服务铃后有没有人理你，是 I N P。"),
+    ("還有：照片一載入，文字就往下彈。那是 CLS。", "comma", "还有：照片一载入，文字就往下弹。那是 C、L、S。"),
+    ("做 FAQ 的價值，是內容結構清楚。", "space", "做 F A Q 的价值，是内容结构清楚。"),
+    ("AEO，是讓館員能直接翻到那一頁。", "comma", "A、E、O，是让馆员能直接翻到那一页。"),
+    # 不展開的詞：常見詞、混合大小寫、連字號、其他縮寫保持原樣
+    ("買來的一千條連結、AI 灌出的五百頁，都違反垃圾內容政策。", "space", "买来的一千条连结、AI 灌出的五百页，都违反垃圾内容政策。"),
+    ("頁面標題、內文、頁尾、JSON-LD，全部要一致。", "comma", "页面标题、内文、页尾、JSON-LD，全部要一致。"),
+    ("每張都是相機原圖，總共一百二十 MB。對，反向 DNS 與 IP 範圍。", "space", "每张都是相机原图，总共一百二十 MB。对，反向 DNS 与 IP 范围。"),
+    ("來訪的有 GPTBot、OAI-SearchBot、PerplexityBot。GEOS 和 SEOs 不是縮寫。", "space", "来访的有 GPTBot、OAI-SearchBot、PerplexityBot。GEOS 和 SEOs 不是缩写。"),
+    # www：沿用同一種分隔寫法
+    ("像 http 與 https，或有沒有 www。", "space", "像 http 与 https，或有没有 W W W。"),
+    ("像 http 與 https，或有沒有 www。", "comma", "像 http 与 https，或有没有 W、W、W。"),
+    ("像 http 與 https，或有沒有 www。", None, "像 http 与 https，或有没有 www。"),
+    # 連續驚嘆號歸一
+    ("結論先說：這個不行！！快把「萬能流量包」丟進回收桶！", None, "结论先说：这个不行！快把「万能流量包」丢进回收桶！"),
+    ("真的假的！！！好耶！", None, "真的假的！好耶！"),
+    ("真的嗎？！", None, "真的吗？！"),  # ？！不是連續驚嘆號，不動
+    # 省略號之後句首殘留的孤立標點
+    ("……！笨蛋。這種話，要事先預告。", None, "笨蛋。这种话，要事先预告。"),
+    ("！這、這是巡邏。檢查花圃……生態。", None, "这，这是巡逻。检查花圃，生态。"),
+    ("……？你泡的？", None, "你泡的？"),
+    ("……，好吧。", None, "好吧。"),
+    ("……？", None, "？"),  # 整句只剩標點：不動
+    ("「！好」他說。", None, "「好」他说。"),
+]
+for src, st, exp in R6:
+    got = prep_text(src, "點", st)
+    if got != exp:
+        bad += 1
+        print("FAIL R6", repr(src), st, "→", repr(got), "預期", repr(exp))
+assert expand_acronyms("SEO", None) == "SEO" and expand_acronyms("seo SEO", "space") == "seo S E O" and set(ACRONYMS) == {"SEO", "AEO", "GEO", "LCP", "INP", "CLS", "FAQ"}
+assert strip_lead_punct("！笨蛋") == "笨蛋" and strip_lead_punct("，、？好") == "好" and strip_lead_punct("好！") == "好！" and strip_lead_punct("！") == "！"
+# 展開後的文字拿來當 CER 參考：字母串仍是一個英文槽，行為與不展開一致（SEO 轉寫成 ICU → english_warn，不算錯字）
+for st in ("space", "comma"):
+    ref = prep_text("SEO 評審白鷺凜講評：索引與標題規範皆已達標。", "點", st)
+    d = cer_detail(ref, "seo评审白鹭凛讲评索引与标题规范皆已达标")
+    assert d["cer"] == 0 and d["edge_errors"] == 0 and d["english_warn"] == [], (st, d)
+    d = cer_detail(ref, "s e o评审白鹭凛讲评索引与标题规范皆已达标")
+    assert d["cer"] == 0 and d["edge_errors"] == 0 and d["english_warn"] == [], (st, d)  # 逐字母念出來被轉成 S E O
+    d = cer_detail(ref, "icu评审白鹭凛讲评索引与标题规范皆已达标")
+    assert d["cer"] == 0 and d["english_warn"] and d["english_warn"][0]["token"] == "SEO" and d["english_warn"][0]["acronym"], (st, d)  # 實聽 ICU：仍會進複核
+www = prep_text("像 http 與 https，或有沒有 www。", "點", "space")
+d = cer_detail(www, "像http与https或有没有www")
+assert d["cer"] == 0 and d["english_warn"] == [], d
+d = cer_detail(www, "像http与https或有没有")
+assert d["cer"] == 0 and d["english_warn"] and d["english_warn"][0]["token"] == "WWW", d  # 漏念 www：進複核清單
+
+# ---- 「著」：t2s 保留、pypinyin 給 zhu，ASR 寫「着」(zhe)（第六輪：誤殺）
+assert to_pinyin("著") == ["zhu"] and to_pinyin("着") == ["zhe"]
+ref = prep_text("你看著我說。")
+for hyp in ("你看着我说", "你看著我说", "你看着我说。"):
+    assert cer_detail(ref, hyp)["cer"] == 0, hyp
+assert cer_detail(ref, "你看只我说")["cer"] > 0 and cer_detail(ref, "你看那我说")["cer"] > 0  # 真的念錯仍會擋
+for syl in ("zhe", "zhuo", "zhu", "zhao"):
+    assert syl_match(("c", "zhu", "著"), syl) and syl_match(("c", "zhe", "着"), syl)
+assert not syl_match(("c", "zhu", "著"), "zhi") and not syl_match(("c", "zhu", "注"), "zhe") and syl_match(("c", "zhu", "注"), "zhu")  # 只放寬「著／着」，別的字不放寬
+assert cer_detail(prep_text("著名的作者，穿著制服，著急。"), "着名的作者穿着制服着急")["cer"] == 0
+assert cer_detail(prep_text("注意看。"), "着意看")["cer"] > 0  # 「注」不放寬
+
+# ---- 句首語氣詞（圖書館員「哎呀」改送「欸呀！」「呀！」「咦，」時，轉寫開頭的語氣詞不計入 CER）
+body = prep_text("連校友會，也想照這份改呢。")
+assert cer_detail(body, "哎呀连校友会也想照这份改呢")["cer"] > 0.1  # 預設嚴格：多出來的「哎呀」要被算錯
+d = cer_detail(body, "哎呀连校友会也想照这份改呢", lead_ignore=True)
+assert d["cer"] == 0 and d["lead_interj"] == "哎呀", d
+assert cer_detail(body, "诶呀连校友会也想照这份改呢", lead_ignore=True)["cer"] == 0 and cer_detail(body, "连校友会也想照这份改呢", lead_ignore=True)["cer"] == 0
+assert cer_detail(body, "哎呀哎呀哎呀连校友会也想照这份改呢", lead_ignore=True)["cer"] > 0  # 最多忽略 3 個字
+assert cer_detail(body, "哎呀连校友会也想照这份改了", lead_ignore=True)["cer"] > 0  # 後半句念錯仍會擋
+assert strip_lead_interj("哎呀你好", "你好") == ("你好", "哎呀") and strip_lead_interj("啊你好", "啊你好") == ("啊你好", "")  # 參考本身以該字開頭就不去
+assert strip_lead_interj("你好", "你好") == ("你好", "")
+
 # ---- TTS：依卡型決定精度、fp16 出 NaN 時退回 fp32、依 VRAM 決定 batch（用假 torch，不需要 GPU）
 import types
 import numpy as np

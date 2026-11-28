@@ -1,0 +1,1048 @@
+{
+ "version": 6,
+ "n_want": 3,
+ "styles": [
+  "space",
+  "comma"
+ ],
+ "style_test_ids": [
+  "festival/87befd36491a",
+  "festival/a100a77df946",
+  "festival/af3037071ad0",
+  "prologue/c587b685729c",
+  "prologue/ff0cf7ca858e",
+  "w4/82634510a82b",
+  "prologue/b4366dd1deb6",
+  "festival/daea77960c5b",
+  "prologue/60ad7e916ee1"
+ ],
+ "style_test_acronyms": {
+  "SEO": [
+   "festival/87befd36491a",
+   "festival/a100a77df946",
+   "festival/af3037071ad0",
+   "prologue/c587b685729c",
+   "prologue/ff0cf7ca858e",
+   "w4/82634510a82b"
+  ],
+  "AEO": [
+   "prologue/b4366dd1deb6",
+   "festival/daea77960c5b",
+   "prologue/60ad7e916ee1",
+   "prologue/ff0cf7ca858e"
+  ]
+ },
+ "dot_style": "點",
+ "lines": [
+  {
+   "id": "festival/87befd36491a",
+   "kind": "acronym",
+   "speaker": "rin",
+   "npc": null,
+   "face": "think",
+   "voice": "rin_A",
+   "f0": [
+    170,
+    270
+   ],
+   "text": "SEO 評審白鷺凜講評：索引與標題規範皆已達標。",
+   "voice_text": "SEO 評審白鷺凜講評：索引與標題規範皆已達標。",
+   "emotion_trace": {
+    "base": "rin.think",
+    "mods": [
+     "acronym"
+    ]
+   },
+   "current_duration_s": 5.47,
+   "dur_max": 7.54,
+   "dur_basis": {
+    "nchar": 21,
+    "window": 2,
+    "samples": 60,
+    "median_s": 4.71,
+    "factor": 1.6
+   },
+   "max_takes": 12,
+   "emotion_tier2": null,
+   "style_test": true,
+   "schemes": [
+    {
+     "id": "main",
+     "src": "SEO 評審白鷺凜講評：索引與標題規範皆已達標。",
+     "ref": "SEO 評審白鷺凜講評：索引與標題規範皆已達標。",
+     "lead_ignore": false,
+     "n_want": 3,
+     "emotion": "沉著思考的語氣，語速稍慢，停頓分明。英文縮寫逐字母清楚念出。"
+    }
+   ]
+  },
+  {
+   "id": "festival/a100a77df946",
+   "kind": "acronym",
+   "speaker": "rin",
+   "npc": null,
+   "face": "angry",
+   "voice": "rin_A",
+   "f0": [
+    170,
+    270
+   ],
+   "text": "SEO 評審白鷺凜講評：基礎技術與規則，尚未紮穩。",
+   "voice_text": "SEO 評審白鷺凜講評：基礎技術與規則，尚未紮穩。",
+   "emotion_trace": {
+    "base": "rin.angry",
+    "mods": [
+     "acronym"
+    ]
+   },
+   "current_duration_s": 4.86,
+   "dur_max": 7.54,
+   "dur_basis": {
+    "nchar": 21,
+    "window": 2,
+    "samples": 60,
+    "median_s": 4.71,
+    "factor": 1.6
+   },
+   "max_takes": 12,
+   "emotion_tier2": null,
+   "style_test": true,
+   "schemes": [
+    {
+     "id": "main",
+     "src": "SEO 評審白鷺凜講評：基礎技術與規則，尚未紮穩。",
+     "ref": "SEO 評審白鷺凜講評：基礎技術與規則，尚未紮穩。",
+     "lead_ignore": false,
+     "n_want": 3,
+     "emotion": "嚴厲而克制的不悅，語氣堅定、咬字有力，語速中等偏穩。英文縮寫逐字母清楚念出。"
+    }
+   ]
+  },
+  {
+   "id": "festival/af3037071ad0",
+   "kind": "acronym",
+   "speaker": "rin",
+   "npc": null,
+   "face": "smile",
+   "voice": "rin_A",
+   "f0": [
+    170,
+    270
+   ],
+   "text": "SEO 評審白鷺凜講評：爬取順暢、速度優秀、結構嚴謹。",
+   "voice_text": "SEO 評審白鷺凜講評：爬取順暢、速度優秀、結構嚴謹。",
+   "emotion_trace": {
+    "base": "rin.smile",
+    "mods": [
+     "acronym"
+    ]
+   },
+   "current_duration_s": 5.9,
+   "dur_max": 8.0,
+   "dur_basis": {
+    "nchar": 22,
+    "window": 2,
+    "samples": 51,
+    "median_s": 5.0,
+    "factor": 1.6
+   },
+   "max_takes": 12,
+   "emotion_tier2": null,
+   "style_test": true,
+   "schemes": [
+    {
+     "id": "main",
+     "src": "SEO 評審白鷺凜講評：爬取順暢、速度優秀、結構嚴謹。",
+     "ref": "SEO 評審白鷺凜講評：爬取順暢、速度優秀、結構嚴謹。",
+     "lead_ignore": false,
+     "n_want": 3,
+     "emotion": "淡淡的笑意，語氣放鬆但仍端正，語速中等。英文縮寫逐字母清楚念出。"
+    }
+   ]
+  },
+  {
+   "id": "prologue/c587b685729c",
+   "kind": "acronym",
+   "speaker": "rin",
+   "npc": null,
+   "face": "normal",
+   "voice": "rin_A",
+   "f0": [
+    170,
+    270
+   ],
+   "text": "我是學生會長白鷺凜，本次的 SEO 評審。",
+   "voice_text": "我是學生會長白鷺凜，本次的 SEO 評審。",
+   "emotion_trace": {
+    "base": "rin.normal",
+    "mods": [
+     "acronym"
+    ]
+   },
+   "current_duration_s": 3.03,
+   "dur_max": 6.59,
+   "dur_basis": {
+    "nchar": 17,
+    "window": 2,
+    "samples": 79,
+    "median_s": 4.12,
+    "factor": 1.6
+   },
+   "max_takes": 12,
+   "emotion_tier2": null,
+   "style_test": true,
+   "schemes": [
+    {
+     "id": "main",
+     "src": "我是學生會長白鷺凜，本次的 SEO 評審。",
+     "ref": "我是學生會長白鷺凜，本次的 SEO 評審。",
+     "lead_ignore": false,
+     "n_want": 3,
+     "emotion": "平常的語氣，冷靜、公事公辦，語速中等、咬字俐落。英文縮寫逐字母清楚念出。「白鷺凜」三個字逐字念得清楚。"
+    }
+   ]
+  },
+  {
+   "id": "prologue/ff0cf7ca858e",
+   "kind": "acronym",
+   "speaker": "rin",
+   "npc": null,
+   "face": "normal",
+   "voice": "rin_A",
+   "f0": [
+    170,
+    270
+   ],
+   "text": "依社團整併令，六週後的「搜尋祭」將評 SEO、AEO、GEO。未達標者，廢社。",
+   "voice_text": "依社團整併令，六週後的「搜尋祭」將評 SEO、AEO、GEO。未達標者，廢社。",
+   "emotion_trace": {
+    "base": "rin.normal",
+    "mods": [
+     "long",
+     "acronym"
+    ]
+   },
+   "current_duration_s": 8.18,
+   "dur_max": 9.5,
+   "dur_basis": {
+    "nchar": 30,
+    "window": 2,
+    "samples": 10,
+    "median_s": 5.94,
+    "factor": 1.6
+   },
+   "max_takes": 12,
+   "emotion_tier2": null,
+   "style_test": true,
+   "schemes": [
+    {
+     "id": "main",
+     "src": "依社團整併令，六週後的「搜尋祭」將評 SEO、AEO、GEO。未達標者，廢社。",
+     "ref": "依社團整併令，六週後的「搜尋祭」將評 SEO、AEO、GEO。未達標者，廢社。",
+     "lead_ignore": false,
+     "n_want": 3,
+     "emotion": "平常的語氣，冷靜、公事公辦，語速中等、咬字俐落。長句，語速平穩，斷句自然。英文縮寫逐字母清楚念出。"
+    }
+   ]
+  },
+  {
+   "id": "w4/82634510a82b",
+   "kind": "acronym",
+   "speaker": "hare",
+   "npc": null,
+   "face": "blush",
+   "voice": "hare_D",
+   "f0": [
+    200,
+    335
+   ],
+   "text": "我還替它寫了圖片說明：「社團 社辦 網站 SEO 最強」！",
+   "voice_text": "我還替它寫了圖片說明：「社團 社辦 網站 SEO 最強」！",
+   "emotion_trace": {
+    "base": "hare.blush",
+    "mods": [
+     "exclaim",
+     "acronym"
+    ]
+   },
+   "current_duration_s": 4.72,
+   "dur_max": 7.82,
+   "dur_basis": {
+    "nchar": 21,
+    "window": 2,
+    "samples": 42,
+    "median_s": 4.88,
+    "factor": 1.6
+   },
+   "max_takes": 12,
+   "emotion_tier2": null,
+   "style_test": true,
+   "schemes": [
+    {
+     "id": "main",
+     "src": "我還替它寫了圖片說明：「社團 社辦 網站 SEO 最強」！",
+     "ref": "我還替它寫了圖片說明：「社團 社辦 網站 SEO 最強」！",
+     "lead_ignore": false,
+     "n_want": 3,
+     "emotion": "害羞略帶不好意思，語速微快、聲音稍輕，吐字清楚流暢，音高維持在穩定的中音域。句尾語氣肯定有力，音高保持穩定。英文縮寫逐字母清楚念出。"
+    }
+   ]
+  },
+  {
+   "id": "prologue/b4366dd1deb6",
+   "kind": "acronym",
+   "speaker": "sensei",
+   "npc": null,
+   "face": "think",
+   "voice": "sensei_A",
+   "f0": [
+    140,
+    235
+   ],
+   "text": "AEO，是讓館員能直接翻到那一頁，當場回答問題。",
+   "voice_text": "AEO，是讓館員能直接翻到那一頁，當場回答問題。",
+   "emotion_trace": {
+    "base": "sensei.think",
+    "mods": [
+     "acronym"
+    ]
+   },
+   "current_duration_s": 4.83,
+   "dur_max": 7.54,
+   "dur_basis": {
+    "nchar": 21,
+    "window": 2,
+    "samples": 10,
+    "median_s": 4.71,
+    "factor": 1.6
+   },
+   "max_takes": 12,
+   "emotion_tier2": null,
+   "style_test": true,
+   "schemes": [
+    {
+     "id": "main",
+     "src": "AEO，是讓館員能直接翻到那一頁，當場回答問題。",
+     "ref": "AEO，是讓館員能直接翻到那一頁，當場回答問題。",
+     "lead_ignore": false,
+     "n_want": 3,
+     "emotion": "認真而沉穩，循循善誘，語速放慢、吐字清楚。英文縮寫逐字母清楚念出。"
+    }
+   ]
+  },
+  {
+   "id": "festival/daea77960c5b",
+   "kind": "acronym",
+   "speaker": "hare",
+   "npc": null,
+   "face": "sad",
+   "voice": "hare_D",
+   "f0": [
+    200,
+    335
+   ],
+   "text": "AEO 評審夏川晴講評：讀者要的結論，藏得有點深。",
+   "voice_text": "AEO 評審夏川晴講評：讀者要的結論，藏得有點深。",
+   "emotion_trace": {
+    "base": "hare.sad",
+    "mods": [
+     "acronym"
+    ]
+   },
+   "current_duration_s": 6.0,
+   "dur_max": 7.77,
+   "dur_basis": {
+    "nchar": 21,
+    "window": 2,
+    "samples": 42,
+    "median_s": 4.86,
+    "factor": 1.6
+   },
+   "max_takes": 12,
+   "emotion_tier2": null,
+   "style_test": true,
+   "schemes": [
+    {
+     "id": "main",
+     "src": "AEO 評審夏川晴講評：讀者要的結論，藏得有點深。",
+     "ref": "AEO 評審夏川晴講評：讀者要的結論，藏得有點深。",
+     "lead_ignore": false,
+     "n_want": 3,
+     "emotion": "低落坦誠但語速平穩適中、句尾乾淨收尾。英文縮寫逐字母清楚念出。"
+    }
+   ]
+  },
+  {
+   "id": "prologue/60ad7e916ee1",
+   "kind": "acronym",
+   "speaker": "hare",
+   "npc": null,
+   "face": "think",
+   "voice": "hare_D",
+   "f0": [
+    200,
+    335
+   ],
+   "text": "順帶一提，AEO 評審就是我喔！大家加油～",
+   "voice_text": "順帶一提，AEO 評審就是我喔！大家加油～",
+   "emotion_trace": {
+    "base": "hare.think",
+    "mods": [
+     "acronym"
+    ]
+   },
+   "current_duration_s": 4.92,
+   "dur_max": 6.61,
+   "dur_basis": {
+    "nchar": 18,
+    "window": 2,
+    "samples": 69,
+    "median_s": 4.13,
+    "factor": 1.6
+   },
+   "max_takes": 12,
+   "emotion_tier2": null,
+   "style_test": true,
+   "schemes": [
+    {
+     "id": "main",
+     "src": "順帶一提，AEO 評審就是我喔！大家加油～",
+     "ref": "順帶一提，AEO 評審就是我喔！大家加油～",
+     "lead_ignore": false,
+     "n_want": 3,
+     "emotion": "邊想邊說，語氣認真，語速稍慢，咬字清楚。英文縮寫逐字母清楚念出。"
+    }
+   ]
+  },
+  {
+   "id": "w4/5a2482e27e35",
+   "kind": "acronym",
+   "speaker": "rin",
+   "npc": null,
+   "face": "think",
+   "voice": "rin_A",
+   "f0": [
+    170,
+    270
+   ],
+   "text": "把網站想成餐廳：菜多久上桌，是 LCP；按服務鈴後有沒有人理你，是 INP。",
+   "voice_text": "把網站想成餐廳：菜多久上桌，是 LCP；按服務鈴後有沒有人理你，是 INP。",
+   "emotion_trace": {
+    "base": "rin.think",
+    "mods": [
+     "long",
+     "acronym"
+    ]
+   },
+   "current_duration_s": 8.74,
+   "dur_max": 9.44,
+   "dur_basis": {
+    "nchar": 31,
+    "window": 2,
+    "samples": 7,
+    "median_s": 5.9,
+    "factor": 1.6
+   },
+   "max_takes": 12,
+   "emotion_tier2": null,
+   "style_test": false,
+   "schemes": [
+    {
+     "id": "main",
+     "src": "把網站想成餐廳：菜多久上桌，是 LCP；按服務鈴後有沒有人理你，是 INP。",
+     "ref": "把網站想成餐廳：菜多久上桌，是 LCP；按服務鈴後有沒有人理你，是 INP。",
+     "lead_ignore": false,
+     "n_want": 3,
+     "emotion": "沉著思考的語氣，語速稍慢，停頓分明。長句，語速平穩，斷句自然。英文縮寫逐字母清楚念出。"
+    }
+   ]
+  },
+  {
+   "id": "sq-r1/17971bceba30",
+   "kind": "www",
+   "speaker": "rin",
+   "npc": null,
+   "face": "normal",
+   "voice": "rin_A",
+   "f0": [
+    170,
+    270
+   ],
+   "text": "像 http 與 https，或有沒有 www。",
+   "voice_text": "像 http 與 https，或有沒有 www。",
+   "emotion_trace": {
+    "base": "rin.normal",
+    "mods": [
+     "english_word"
+    ]
+   },
+   "current_duration_s": 4.19,
+   "dur_max": 6.86,
+   "dur_basis": {
+    "nchar": 18,
+    "window": 2,
+    "samples": 76,
+    "median_s": 4.29,
+    "factor": 1.6
+   },
+   "max_takes": 16,
+   "emotion_tier2": "平常的語氣，冷靜、公事公辦，語速中等、咬字俐落。英文單字以自然的英語發音念出。句尾的「W W W」三個字母逐個念清楚。整句音高放在偏低的位置、聲音沉穩圓潤。",
+   "style_test": false,
+   "schemes": [
+    {
+     "id": "main",
+     "src": "像 http 與 https，或有沒有 www。",
+     "ref": "像 http 與 https，或有沒有 www。",
+     "lead_ignore": false,
+     "n_want": 3,
+     "emotion": "平常的語氣，冷靜、公事公辦，語速中等、咬字俐落。英文單字以自然的英語發音念出。句尾的「W W W」三個字母逐個念清楚。"
+    }
+   ]
+  },
+  {
+   "id": "date-hare-3/a045334a4d8b",
+   "kind": "pitch",
+   "speaker": "hare",
+   "npc": null,
+   "face": "surprised",
+   "voice": "hare_D",
+   "f0": [
+    200,
+    335
+   ],
+   "text": "被反將一軍！好，我說了！",
+   "voice_text": "被反將一軍！好，我說了！",
+   "emotion_trace": {
+    "base": "hare.surprised",
+    "mods": [
+     "exclaim"
+    ]
+   },
+   "current_duration_s": 2.39,
+   "dur_max": 4.3,
+   "dur_basis": {
+    "nchar": 9,
+    "window": 2,
+    "samples": 29,
+    "median_s": 2.69,
+    "factor": 1.6
+   },
+   "max_takes": 16,
+   "emotion_tier2": "剛進門的急切與驚訝，語速偏快、句間停頓簡短自然。句尾語氣肯定有力，音高保持穩定。維持原本的情緒與語速，只把音高壓在穩定的中音域、音量適中。整句音高放在偏低的位置、聲音沉穩圓潤。",
+   "style_test": false,
+   "schemes": [
+    {
+     "id": "main",
+     "src": "被反將一軍！好，我說了！",
+     "ref": "被反將一軍！好，我說了！",
+     "lead_ignore": false,
+     "n_want": 3,
+     "emotion": "剛進門的急切與驚訝，語速偏快、句間停頓簡短自然。句尾語氣肯定有力，音高保持穩定。維持原本的情緒與語速，只把音高壓在穩定的中音域、音量適中。"
+    }
+   ]
+  },
+  {
+   "id": "end-blackhat/9cf492ef3e9d",
+   "kind": "pitch",
+   "speaker": "hare",
+   "npc": null,
+   "face": "surprised",
+   "voice": "hare_D",
+   "f0": [
+    200,
+    335
+   ],
+   "text": "結論先說：這個不行！！快把「萬能流量包」丟進回收桶！",
+   "voice_text": "結論先說：這個不行！！快把「萬能流量包」丟進回收桶！",
+   "emotion_trace": {
+    "base": "hare.surprised",
+    "mods": [
+     "phrase_jielun",
+     "exclaim"
+    ]
+   },
+   "current_duration_s": 3.75,
+   "dur_max": 7.52,
+   "dur_basis": {
+    "nchar": 20,
+    "window": 2,
+    "samples": 53,
+    "median_s": 4.7,
+    "factor": 1.6
+   },
+   "max_takes": 16,
+   "emotion_tier2": "剛進門的急切與驚訝，語速偏快、句間停頓簡短自然。「結論先說」四個字念得清晰有力、語速適中。句尾語氣肯定有力，音高保持穩定。維持原本的情緒與語速，只把音高壓在穩定的中音域、音量適中。整句音高放在偏低的位置、聲音沉穩圓潤。",
+   "style_test": false,
+   "schemes": [
+    {
+     "id": "main",
+     "src": "結論先說：這個不行！！快把「萬能流量包」丟進回收桶！",
+     "ref": "結論先說：這個不行！！快把「萬能流量包」丟進回收桶！",
+     "lead_ignore": false,
+     "n_want": 3,
+     "emotion": "剛進門的急切與驚訝，語速偏快、句間停頓簡短自然。「結論先說」四個字念得清晰有力、語速適中。句尾語氣肯定有力，音高保持穩定。維持原本的情緒與語速，只把音高壓在穩定的中音域、音量適中。"
+    }
+   ]
+  },
+  {
+   "id": "w6/28667a2a70cb",
+   "kind": "pitch",
+   "speaker": "rin",
+   "npc": null,
+   "face": "surprised",
+   "voice": "rin_A",
+   "f0": [
+    170,
+    270
+   ],
+   "text": "剛、剛剛只是在確認毛巾的材質！不准說出去！",
+   "voice_text": "剛、剛剛只是在確認毛巾的材質！不准說出去！",
+   "emotion_trace": {
+    "base": "rin.surprised",
+    "mods": []
+   },
+   "current_duration_s": 3.8,
+   "dur_max": 6.86,
+   "dur_basis": {
+    "nchar": 18,
+    "window": 2,
+    "samples": 76,
+    "median_s": 4.29,
+    "factor": 1.6
+   },
+   "max_takes": 16,
+   "emotion_tier2": "意外而略微慌張，語速微快但仍端正，音高維持在穩定的中音域。維持原本的情緒與語速，只把音高壓在穩定的中低音域、音量適中。整句音高放在偏低的位置、聲音沉穩圓潤。",
+   "style_test": false,
+   "schemes": [
+    {
+     "id": "main",
+     "src": "剛、剛剛只是在確認毛巾的材質！不准說出去！",
+     "ref": "剛、剛剛只是在確認毛巾的材質！不准說出去！",
+     "lead_ignore": false,
+     "n_want": 3,
+     "emotion": "意外而略微慌張，語速微快但仍端正，音高維持在穩定的中音域。維持原本的情緒與語速，只把音高壓在穩定的中低音域、音量適中。"
+    }
+   ]
+  },
+  {
+   "id": "sq-r3/3a19c7c2b32c",
+   "kind": "pitch",
+   "speaker": "rin",
+   "npc": null,
+   "face": "surprised",
+   "voice": "rin_A",
+   "f0": [
+    170,
+    270
+   ],
+   "text": "！這、這是巡邏。檢查花圃……生態。",
+   "voice_text": "！這、這是巡邏。檢查花圃……生態。",
+   "emotion_trace": {
+    "base": "rin.surprised",
+    "mods": [
+     "inner_pause"
+    ]
+   },
+   "current_duration_s": 4.76,
+   "dur_max": 4.3,
+   "dur_basis": {
+    "nchar": 11,
+    "window": 2,
+    "samples": 48,
+    "median_s": 2.69,
+    "factor": 1.6
+   },
+   "max_takes": 16,
+   "emotion_tier2": "意外而略微慌張，語速微快但仍端正，音高維持在穩定的中音域。句中有自然的遲疑停頓。維持原本的情緒與語速，只把音高壓在穩定的中低音域、音量適中。整句音高放在偏低的位置、聲音沉穩圓潤。",
+   "style_test": false,
+   "schemes": [
+    {
+     "id": "main",
+     "src": "！這、這是巡邏。檢查花圃……生態。",
+     "ref": "！這、這是巡邏。檢查花圃……生態。",
+     "lead_ignore": false,
+     "n_want": 3,
+     "emotion": "意外而略微慌張，語速微快但仍端正，音高維持在穩定的中音域。句中有自然的遲疑停頓。維持原本的情緒與語速，只把音高壓在穩定的中低音域、音量適中。"
+    }
+   ]
+  },
+  {
+   "id": "end-rin/2a08cbccb4d2",
+   "kind": "pitch",
+   "speaker": "rin",
+   "npc": null,
+   "face": "blush",
+   "voice": "rin_A",
+   "f0": [
+    170,
+    270
+   ],
+   "text": "……！笨蛋。這種話，要事先預告。",
+   "voice_text": "……！笨蛋。這種話，要事先預告。",
+   "emotion_trace": {
+    "base": "rin.blush",
+    "mods": [
+     "leading_pause"
+    ]
+   },
+   "current_duration_s": 4.13,
+   "dur_max": 4.03,
+   "dur_basis": {
+    "nchar": 10,
+    "window": 2,
+    "samples": 46,
+    "median_s": 2.52,
+    "factor": 1.6
+   },
+   "max_takes": 16,
+   "emotion_tier2": "害羞又嘴上逞強，語速微快、聲音稍輕，吐字清楚流暢。開頭有一點遲疑，聲音稍輕。維持原本的情緒與語速，只把音高壓在穩定的中低音域、音量適中。開頭微微一愣、害羞又嘴上逞強、吐字清楚流暢。整句音高放在偏低的位置、聲音沉穩圓潤。",
+   "style_test": false,
+   "schemes": [
+    {
+     "id": "main",
+     "src": "……！笨蛋。這種話，要事先預告。",
+     "ref": "……！笨蛋。這種話，要事先預告。",
+     "lead_ignore": false,
+     "n_want": 3,
+     "emotion": "害羞又嘴上逞強，語速微快、聲音稍輕，吐字清楚流暢。開頭有一點遲疑，聲音稍輕。維持原本的情緒與語速，只把音高壓在穩定的中低音域、音量適中。開頭微微一愣、害羞又嘴上逞強、吐字清楚流暢。"
+    }
+   ]
+  },
+  {
+   "id": "sq-h3/70c378ea7166",
+   "kind": "sigh",
+   "speaker": "hare",
+   "npc": null,
+   "face": "sad",
+   "voice": "hare_D",
+   "f0": [
+    200,
+    335
+   ],
+   "text": "小時候，老師常說：「夏川，安靜一點。」",
+   "voice_text": "小時候，老師常說：「夏川，安靜一點。」",
+   "emotion_trace": {
+    "base": "hare.sad",
+    "mods": []
+   },
+   "current_duration_s": 8.19,
+   "dur_max": 5.5,
+   "dur_basis": {
+    "fixed": true,
+    "note": "使用者指定上限 5.5 秒（現行成品 8.19 秒）"
+   },
+   "max_takes": 12,
+   "emotion_tier2": null,
+   "style_test": false,
+   "schemes": [
+    {
+     "id": "main",
+     "src": "小時候，老師常說：「夏川，安靜一點。」",
+     "ref": "小時候，老師常說：「夏川，安靜一點。」",
+     "lead_ignore": false,
+     "n_want": 3,
+     "emotion": "低落坦誠但語速平穩適中、句尾乾淨收尾。"
+    }
+   ]
+  },
+  {
+   "id": "sq-m1/9e97af91dfa1",
+   "kind": "hey",
+   "speaker": "npc",
+   "npc": "圖書館員",
+   "face": null,
+   "voice": "npc_woman_A",
+   "f0": [
+    150,
+    235
+   ],
+   "text": "哎呀，連校友會，也想照這份改呢。",
+   "voice_text": "哎呀，連校友會，也想照這份改呢。",
+   "emotion_trace": {
+    "base": "npc:圖書館員",
+    "mods": [
+     "hey"
+    ]
+   },
+   "current_duration_s": 4.26,
+   "dur_max": 5.71,
+   "dur_basis": {
+    "nchar": 13,
+    "window": 2,
+    "samples": 9,
+    "median_s": 3.57,
+    "factor": 1.6
+   },
+   "max_takes": 8,
+   "emotion_tier2": null,
+   "style_test": false,
+   "schemes": [
+    {
+     "id": "eiya",
+     "src": "欸呀！連校友會，也想照這份改呢。",
+     "ref": "連校友會，也想照這份改呢。",
+     "lead_ignore": true,
+     "n_want": 2,
+     "emotion": "慈祥和藹的長輩口吻，開心驚喜、輕快明朗、起音俐落，親切溫暖，語氣明朗親切、起音俐落平順。開頭「欸呀」輕快驚喜、語氣上揚明快。"
+    },
+    {
+     "id": "ya",
+     "src": "呀！連校友會，也想照這份改呢。",
+     "ref": "連校友會，也想照這份改呢。",
+     "lead_ignore": true,
+     "n_want": 2,
+     "emotion": "慈祥和藹的長輩口吻，開心驚喜、輕快明朗、起音俐落，親切溫暖，語氣明朗親切、起音俐落平順。開頭「呀」輕快驚喜、語氣上揚明快。"
+    },
+    {
+     "id": "drop",
+     "src": "連校友會，也想照這份改呢。",
+     "ref": "連校友會，也想照這份改呢。",
+     "lead_ignore": false,
+     "n_want": 2,
+     "emotion": "慈祥和藹的長輩口吻，開心驚喜、輕快明朗、起音俐落，親切溫暖，語氣明朗親切、起音俐落平順。"
+    }
+   ]
+  },
+  {
+   "id": "sq-m1/c4dc84c8a3b7",
+   "kind": "hey",
+   "speaker": "npc",
+   "npc": "圖書館員",
+   "face": null,
+   "voice": "npc_woman_A",
+   "f0": [
+    150,
+    235
+   ],
+   "text": "哎呀，真有禮貌。孩子，你看這個——",
+   "voice_text": "哎呀，真有禮貌。孩子，你看這個——",
+   "emotion_trace": {
+    "base": "npc:圖書館員",
+    "mods": [
+     "hey"
+    ]
+   },
+   "current_duration_s": 4.69,
+   "dur_max": 5.71,
+   "dur_basis": {
+    "nchar": 12,
+    "window": 2,
+    "samples": 9,
+    "median_s": 3.57,
+    "factor": 1.6
+   },
+   "max_takes": 8,
+   "emotion_tier2": null,
+   "style_test": false,
+   "schemes": [
+    {
+     "id": "eiya",
+     "src": "欸呀！真有禮貌。孩子，你看這個——",
+     "ref": "真有禮貌。孩子，你看這個——",
+     "lead_ignore": true,
+     "n_want": 2,
+     "emotion": "慈祥和藹的長輩口吻，開心驚喜、輕快明朗、起音俐落，親切溫暖，語氣明朗親切、起音俐落平順。開頭「欸呀」輕快驚喜、語氣上揚明快。"
+    },
+    {
+     "id": "ya",
+     "src": "呀！真有禮貌。孩子，你看這個——",
+     "ref": "真有禮貌。孩子，你看這個——",
+     "lead_ignore": true,
+     "n_want": 2,
+     "emotion": "慈祥和藹的長輩口吻，開心驚喜、輕快明朗、起音俐落，親切溫暖，語氣明朗親切、起音俐落平順。開頭「呀」輕快驚喜、語氣上揚明快。"
+    },
+    {
+     "id": "drop",
+     "src": "真有禮貌。孩子，你看這個——",
+     "ref": "真有禮貌。孩子，你看這個——",
+     "lead_ignore": false,
+     "n_want": 2,
+     "emotion": "慈祥和藹的長輩口吻，開心驚喜、輕快明朗、起音俐落，親切溫暖，語氣明朗親切、起音俐落平順。"
+    }
+   ]
+  },
+  {
+   "id": "sq-m1/076a06239f18",
+   "kind": "hey",
+   "speaker": "npc",
+   "npc": "圖書館員",
+   "face": null,
+   "voice": "npc_woman_A",
+   "f0": [
+    150,
+    235
+   ],
+   "text": "哎呀，來了來了。這位是……機器人嗎？",
+   "voice_text": "哎呀，來了來了。這位是……機器人嗎？",
+   "emotion_trace": {
+    "base": "npc:圖書館員",
+    "mods": [
+     "hey",
+     "question"
+    ]
+   },
+   "current_duration_s": 4.5,
+   "dur_max": 5.71,
+   "dur_basis": {
+    "nchar": 13,
+    "window": 2,
+    "samples": 9,
+    "median_s": 3.57,
+    "factor": 1.6
+   },
+   "max_takes": 8,
+   "emotion_tier2": null,
+   "style_test": false,
+   "schemes": [
+    {
+     "id": "eiya",
+     "src": "欸呀！來了來了。這位是……機器人嗎？",
+     "ref": "來了來了。這位是……機器人嗎？",
+     "lead_ignore": true,
+     "n_want": 2,
+     "emotion": "慈祥和藹的長輩口吻，開心驚喜、輕快明朗、起音俐落，親切溫暖，語氣明朗親切、起音俐落平順。開頭「欸呀」輕快驚喜、語氣上揚明快。句尾自然上揚，帶疑問口吻。"
+    },
+    {
+     "id": "ya",
+     "src": "呀！來了來了。這位是……機器人嗎？",
+     "ref": "來了來了。這位是……機器人嗎？",
+     "lead_ignore": true,
+     "n_want": 2,
+     "emotion": "慈祥和藹的長輩口吻，開心驚喜、輕快明朗、起音俐落，親切溫暖，語氣明朗親切、起音俐落平順。開頭「呀」輕快驚喜、語氣上揚明快。句尾自然上揚，帶疑問口吻。"
+    },
+    {
+     "id": "drop",
+     "src": "來了來了。這位是……機器人嗎？",
+     "ref": "來了來了。這位是……機器人嗎？",
+     "lead_ignore": false,
+     "n_want": 2,
+     "emotion": "慈祥和藹的長輩口吻，開心驚喜、輕快明朗、起音俐落，親切溫暖，語氣明朗親切、起音俐落平順。句尾自然上揚，帶疑問口吻。"
+    }
+   ]
+  },
+  {
+   "id": "sq-m1/d9cbb0adbecc",
+   "kind": "hey",
+   "speaker": "npc",
+   "npc": "圖書館員",
+   "face": null,
+   "voice": "npc_woman_A",
+   "f0": [
+    150,
+    235
+   ],
+   "text": "哎呀，這下我敢抬頭見老同事了。",
+   "voice_text": "哎呀，這下我敢抬頭見老同事了。",
+   "emotion_trace": {
+    "base": "npc:圖書館員",
+    "mods": [
+     "hey"
+    ]
+   },
+   "current_duration_s": 3.31,
+   "dur_max": 6.42,
+   "dur_basis": {
+    "nchar": 13,
+    "window": 2,
+    "samples": 9,
+    "median_s": 4.01,
+    "factor": 1.6
+   },
+   "max_takes": 8,
+   "emotion_tier2": null,
+   "style_test": false,
+   "schemes": [
+    {
+     "id": "eiya",
+     "src": "欸呀！這下我敢抬頭見老同事了。",
+     "ref": "這下我敢抬頭見老同事了。",
+     "lead_ignore": true,
+     "n_want": 2,
+     "emotion": "慈祥和藹的長輩口吻，開心驚喜、輕快明朗、起音俐落，親切溫暖，語氣明朗親切、起音俐落平順。開頭「欸呀」輕快驚喜、語氣上揚明快。"
+    },
+    {
+     "id": "ya",
+     "src": "呀！這下我敢抬頭見老同事了。",
+     "ref": "這下我敢抬頭見老同事了。",
+     "lead_ignore": true,
+     "n_want": 2,
+     "emotion": "慈祥和藹的長輩口吻，開心驚喜、輕快明朗、起音俐落，親切溫暖，語氣明朗親切、起音俐落平順。開頭「呀」輕快驚喜、語氣上揚明快。"
+    },
+    {
+     "id": "drop",
+     "src": "這下我敢抬頭見老同事了。",
+     "ref": "這下我敢抬頭見老同事了。",
+     "lead_ignore": false,
+     "n_want": 2,
+     "emotion": "慈祥和藹的長輩口吻，開心驚喜、輕快明朗、起音俐落，親切溫暖，語氣明朗親切、起音俐落平順。"
+    }
+   ]
+  },
+  {
+   "id": "sq-m1/cb6530dfb4af",
+   "kind": "hey",
+   "speaker": "npc",
+   "npc": "圖書館員",
+   "face": null,
+   "voice": "npc_woman_A",
+   "f0": [
+    150,
+    235
+   ],
+   "text": "哎呀，我明明記得，是 1982。",
+   "voice_text": "哎呀，我明明記得，是 1982。",
+   "emotion_trace": {
+    "base": "npc:圖書館員",
+    "mods": [
+     "hey"
+    ]
+   },
+   "current_duration_s": 4.01,
+   "dur_max": 5.71,
+   "dur_basis": {
+    "nchar": 12,
+    "window": 2,
+    "samples": 9,
+    "median_s": 3.57,
+    "factor": 1.6
+   },
+   "max_takes": 8,
+   "emotion_tier2": null,
+   "style_test": false,
+   "schemes": [
+    {
+     "id": "eiya",
+     "src": "欸呀！我明明記得，是 1982。",
+     "ref": "我明明記得，是 1982。",
+     "lead_ignore": true,
+     "n_want": 2,
+     "emotion": "慈祥和藹的長輩口吻，開心驚喜、輕快明朗、起音俐落，親切溫暖，語氣明朗親切、起音俐落平順。開頭「欸呀」輕快驚喜、語氣上揚明快。"
+    },
+    {
+     "id": "ya",
+     "src": "呀！我明明記得，是 1982。",
+     "ref": "我明明記得，是 1982。",
+     "lead_ignore": true,
+     "n_want": 2,
+     "emotion": "慈祥和藹的長輩口吻，開心驚喜、輕快明朗、起音俐落，親切溫暖，語氣明朗親切、起音俐落平順。開頭「呀」輕快驚喜、語氣上揚明快。"
+    },
+    {
+     "id": "drop",
+     "src": "我明明記得，是 1982。",
+     "ref": "我明明記得，是 1982。",
+     "lead_ignore": false,
+     "n_want": 2,
+     "emotion": "慈祥和藹的長輩口吻，開心驚喜、輕快明朗、起音俐落，親切溫暖，語氣明朗親切、起音俐落平順。"
+    },
+    {
+     "id": "yi",
+     "src": "咦，我明明記得，是 1982。",
+     "ref": "我明明記得，是 1982。",
+     "lead_ignore": true,
+     "n_want": 2,
+     "emotion": "慈祥和藹的長輩口吻，回憶中帶著疑惑、輕快明朗、起音俐落，親切溫暖，語氣明朗親切、起音俐落平順。開頭「咦」帶著疑惑、語氣上揚。"
+    }
+   ]
+  }
+ ]
+}
