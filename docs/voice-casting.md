@@ -3,6 +3,7 @@
 > 目標：幫《直到你找到我》的角色台詞做 AI 語音，先讓製作人**確認每個角色的聲音**。本輪只做研究與試聽樣本，**不量產、不改遊戲程式**。
 > 腳本在 [`scripts/colab/voice/`](../scripts/colab/voice/)；產出（試聽頁、MP3、原始 WAV、`candidates.json`）放在 `/tmp/seo-journey-audio/voice/`，**不進版控**。
 > 查證日期：2026-11-28。授權與能力皆讀官方 repo／Hugging Face model card，非二手部落格。
+> **量產結果見 [§12](#12-第五輪量產798-句語音進遊戲)（798/798 句有語音，已進遊戲）。**
 > **第二輪（粵語污染修正、自動守門、VoxCPM2 對照）見 [§9](#9-第二輪文字預處理口音提示詞自動守門與-voxcpm2-對照)。第一輪的結論（§1–§8）中，「台灣華語腔提示詞有效」「Whisper 語種／CER 可當機器推薦」已被實測推翻，以 §9 為準。**
 
 ## 1. 結論（先說）
@@ -549,3 +550,71 @@ python3 scripts/colab/voice/produce/build_page_r4.py --work /tmp/seo-journey-aud
 python3 scripts/colab/voice/produce/calibrate_anchors.py --pool <pool.json> --anchors scripts/colab/voice/anchors --out calibration.json   # 本機校準（需 torch、transformers）
 python3 scripts/colab/voice/r3/tests_r3_common.py && python3 scripts/colab/voice/produce/tests_emotion.py && bash scripts/colab/voice/r3/tests_colab_session.sh
 ```
+
+## 12. 第五輪：量產（798 句語音進遊戲）
+
+> 腳本：[`scripts/colab/voice/produce/`](../scripts/colab/voice/produce/)（說明見該資料夾 README）、[`scripts/colab/voice/r3/`](../scripts/colab/voice/r3/)、[`scripts/colab/voice/pins/`](../scripts/colab/voice/pins/)。成品：`public/audio/voice/<sceneId>/<key>.mp3`＋`manifest.json`。試聽頁（不進版控）：小驗證 `/tmp/seo-journey-audio/voice-r5/index.html`、量產抽查 `/tmp/seo-journey-audio/voice-final/index.html`。
+> 起因：Gemini 聽完第四輪。選角不變（8 個錨點不換）；先修管線，再做 22 句小驗證，通過才跑全量。
+
+### 12.1 管線修正
+
+| # | 問題 | 修法 | 測試 |
+| --- | --- | --- | --- |
+| 1 | OpenCC 不轉「姊」，「學姊」被念成「學子」，而 pypinyin 也把「姊」轉成 zi，拼音 CER 抓不到 | `prep_text` 與 `norm_text` 共用 `CHAR_MAP`：妳→你、**姊→姐**、牠→它、祂→他；拼音比對的 ref 一律是 prep_text 之後的文字；`must_have_phrases` 加「學姊」（轉寫裡沒有 xue jie 就擋） | 單元測試 4 句含姊 |
+| 2 | `lead`（pyin 啟發式）實聽誤判率 100% | 只記錄（`lead_s` 照寫進 sidecar／report），`fails` 不再加 `lead` | 單元測試 lead 3.5 s 仍通過 |
+| 3 | 翔 | `voices_r3.json` 的 kuro_A 正式採用「偏低沉、略帶沙啞的少年男中音」描述（原描述留在 `design_variants.base_r4`）；F0 維持 [95, 255] | 測試檢查描述與 F0 |
+| 4 | 含英文詞句子的拼音 CER 漏洞：「做 FAQ 的價值」被念成「作為 F-一-Q 的價值」、robots.txt 念糊，兩句 CER 都是 0 | 新的有序全域對齊（`r3_common._align`／`cer_detail`）：中文字逐字比拼音、依序對齊，英文詞是一個「槽」（可吃掉 0～字母數個單位，Disallow→「第四捞」、FAQ→「F一Q」不算錯），超過額度或在槽的前後多插字算**英文邊界錯 `cer_edge`**，必須為 0（否則 `cer_edge` 失敗）；全大寫縮寫與檔名／網域在轉寫裡找不到對應（共有字母不到一半）→ `english_warn`，進人工複核清單，不擋 | 單元測試：FAQ（作為 F一Q → 邊界錯 1）、robots.txt（珠寶 TTXT → english_warn）、上一輪的 LCP 與 Disallow 案例、順序對調、首尾多插字；用第四輪 80 個 take 回放：只有那個 FAQ take 新增邊界錯，沒有誤殺 |
+| 5 | 英文檔名與網域（劇本 9 句） | `prep_text` 把字母之間的「.」展開（`voices_r3.json` 的 `dot_style`）。**r5 小驗證用 ASR 比較**：念「點」3/3 都辨識成「点」＋txt／com（`robots点TXT`、`LLMS点TST`、`google bot点com`）；念「dot」只有 1/3 辨識得出（`robots到tax t`、`GILMS到tax t`）→ 採用「**點**」。兩種都在 r5 試聽頁 | r5 小驗證 |
+| 6 | F0 範圍 | 晴 [200, 335]、NPC 少年（籃球社隊長）[110, 225]；天文社社長用 `speaker_map.json` 的 `npcs.<名牌>.f0` 覆寫為 [125, 310]（沿用 npc_boy_A 描述與錨點） | 單元測試邊界；乾跑測試確認 gate 收到覆寫 |
+| 7 | 句尾「啦」被聽成「了」 | 只有 ref 最後一個字是「啦」（拼音 la）且 hyp 最後一個音節是 le 時不計錯，記 `tail_la_as_le: true`；句中的啦／了、原文是「了」「拉」的都照樣擋 | 6 個單元測試 |
+| 8 | 圖書館員「哎呀」開頭仍嘆氣 | `prep_text`：句首「哎呀」後面接 ，／……／— → 送「哎呀！」（遊戲顯示文字不變）；hey 規則改為「開頭「哎呀」輕快驚喜、語氣上揚明快。」並 `suppresses: inner_pause` | 單元測試；r5 小驗證 7/7 通過（第一個或第二個 take 就過） |
+| 9 | 極短句 | 去標點 ≤ 1 字（`gates.tiny_chars`）跳過語種、F0、說話人守門（CER、雜訊事件照守）。劇本符合的有 2 句：「嗯。」與「……我？」 | 單元測試 |
+| 10 | 人工指定版本 | `produce/pins.json` ＋ `pins/*.mp3`（單檔 < 200KB）。VM 不生成，finalize 直接採用、轉檔與響度照正式流程。已 pin：w1/784e070e9823、end-true/45a07461dbcf、sq-m2/d26559546567、sq-h2/d4e9eb68d7dc | `tests_finalize.py` |
+
+**OpenCC 不轉、可能讓 TTS 念錯的字（全劇本掃描）**：劇本 1,143 個不同漢字中，t2s 後仍不在 GB2312 的只有「**牠**」（3 句，已轉「它」）與「**欸**」（2 句，sq-x1，ASR 轉寫正確，維持原字）；「**姊**」（4 句）與「妳」（7 句）見上。另外「著」（12 句，t2s 保留；`tw2s` 會換成「着」，但「著名」類的讀音會變，沒換）與「抬」（`tw2s` 異體，無讀音差異）；其餘字沒有發現問題。
+
+### 12.2 小驗證（22 句，L4，3.4 分鐘，約 0.2 CU）
+
+21/22 通過、40 個 take（1.82/句）。各類都至少 1 句通過，FAQ 與姊的通過版轉寫正確 → 繼續量產。
+
+| 類別 | 通過 | 備註 |
+| --- | --- | --- |
+| 含「姊」4 句 | 3/4 | 3 個通過版轉寫都是「學姐」；沒過的 end-true「凜學姊也要抱」只死在句中「啦→了」＋「凜→領」（失敗版轉寫的「學姐」都對） |
+| 「哎呀」7 句 | 7/7 | 4 句首個 take 就過 |
+| robots.txt／llms.txt／googlebot.com × (dot, 點) | 6/6 | 見 12.1 #5 |
+| FAQ | 1/1 | 轉寫「做FAQ的价值」 |
+| 晴「啦」結尾 2 句 | 2/2 | faf5b6b172db 通過時轉寫「了」→ `tail_la_as_le` |
+| 翔 2 句 | 2/2 | F0 204.7／107.5 Hz |
+
+### 12.3 量產結果
+
+- **798/798 句有語音，key 全部與 `voiceKey.ts` 一致（798/798）**。通過 771（含小驗證沿用的 15 句）、pin 4、needs_review 23、未配音 0。
+- VM：L4（bfloat16、一批 8 句）一次取得，主跑 60.5 分鐘，1,231 個 take（1.58/句；含小驗證共 1,257），生成 2.11 s／take、評測 0.76 s／take。33 句靠收斂版情緒指令通過。
+- **通過率（含 pin）**：晴 95.5%（198 句，needs_review 9）、凜 96.3%（246，9）、未來 98.2%（218，4）、翔 98.0%（51，1）、千尋 100%（36）、料理社社長／籃球社隊長／圖書館員／天文社社長 100%。
+- **needs_review 23 句**：用最接近的失敗版頂替，清單在 [`produce/review_flags.json`](../scripts/colab/voice/produce/review_flags.json)。最接近版的失敗原因：只有 f0_high 14（CER 都是 0，只是音高超過上限；晴 8、凜 6）、cer 4、cer＋f0_high 2、cer_edge 2（JSON-LD 被 ASR 寫成「jason LD」，字母數超過槽的額度，應是 ASR 的偏見）、speaker 1。沒有任何句子屬於硬失敗（粵語／非中文／偵測不到音高／過長），所以沒有「未配音」。
+- **人工複核**：english_warn 11 句（全是 SEO／AEO／GEO 縮寫被 ASR 轉成 ICU、AU、绩优…，這類縮寫 ASR 本來就辨識不穩）；tail_la_as_le 4 句（啦被聽成了）。
+- **大小**：19.93 MB（798 個 mp3，單聲道 24 kHz 48 kbps，總長 3,242 秒；`du` 21 MB）。**響度 −17.3～−16.5 LUFS，true peak 最高 −2.0 dBTP**（編碼後實測，798/798 在區間內）；359 句過了溫和壓縮＋軟限幅。有 2 句（「週六。兩點。櫻丘。」「傳單，給你。當反面教材吧。」）三檔壓縮都不夠（−17.7／−18.0），後處理新增第四檔（`postprocess_r4.PRESETS`）後兩句都在區間內。
+- **踩到的坑**：`run_produce.sh` 的 `WORK="…$([ … ] && echo -smoke)"` 在 `set -e` 下，量產模式（非煙霧）時整個賦值失敗、腳本靜默退出（log 是空的），加 `|| true`。
+- **花費**：`colab usage` 餘額 268.81 → 266.27，**A＋B＋C 共約 2.5 CU**（預算 8）。沒有使用 HF token（模型皆公開）；結束時 `colab sessions` 為空。
+
+### 12.4 遊戲端
+
+- 授權標示：標題畫面左下、設定面板底部、音樂鑑賞底部、README、CONTRIBUTING 都加了「角色語音：Qwen3-TTS 生成（Apache-2.0）」。
+- 檢查：`npm run typecheck`、`npx vitest run`（29 檔 301 項，含 `voiceAssets.test.ts` 對 798 個條目逐一驗證音檔存在）、`npm run build`（首包 gzip：index 205 KB＋jsx-runtime 10 KB＋CSS 20 KB ≈ 235 KB < 250 KB；語音按需載入）、`npm run e2e`（全程通關 167 個語音檔被請求、0 HTTP 錯誤；已新增「全程至少請求過語音檔」的斷言）。另有 `e2e/voice.mjs`：推進時請求並播放語音、自動模式持續推進、對話紀錄重播按鈕可播放與停止、語音關閉後連 manifest 都不請求。
+
+### 12.5 重現
+
+```bash
+PRODUCE_R5=1 REFRESH_LINES=0 COLAB_GPU_FALLBACK=L4,T4 scripts/colab/voice/produce/run_produce.sh   # 22 句小驗證 → /tmp/seo-journey-audio/voice-r5/work
+python3 scripts/colab/voice/produce/build_page_r5.py r5 --work /tmp/seo-journey-audio/voice-r5/work --out /tmp/seo-journey-audio/voice-r5
+REFRESH_LINES=0 COLAB_GPU_FALLBACK=L4,A100,T4 CU_BUDGET=7 scripts/colab/voice/produce/run_produce.sh  # 量產 → public/audio/voice/
+python3 scripts/colab/voice/produce/build_page_r5.py final --work /tmp/seo-journey-audio/voice-produce --public public/audio/voice --out /tmp/seo-journey-audio/voice-final
+```
+
+### 12.6 已知限制
+
+- **我聽不到聲音**。守門與 ASR 只能擋「念錯」；台灣腔、情緒、音色一致性、needs_review 的 f0_high 是否刺耳，要看 `voice-final` 抽查頁用耳朵判斷。
+- english_warn 的判斷是「轉寫與縮寫共有的字母不到一半」，ASR 本身對縮寫的轉寫不穩，所以這個清單是複核線索，不是錯誤清單。
+- `cer_edge` 偶爾會誤殺 ASR 把英文詞拼得比字母數更長的句子（JSON-LD→jason LD 兩句，已落在 needs_review）。
+- 「凜」（lǐn）常被 ASR 聽成「領／李」，含「凜」的句子（6 句）較容易在短句上失敗。
+- 報告中的成功率是機器指標；人耳抽查頁沒有經過我以外的人驗證。

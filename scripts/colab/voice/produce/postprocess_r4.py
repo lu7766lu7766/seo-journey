@@ -26,6 +26,8 @@ PRESETS = [
     ("threshold=-20dB:ratio=2.5:attack=2:release=80:makeup=1", -3.0, "attack=1:release=20"),
     ("threshold=-24dB:ratio=3.5:attack=1:release=70:makeup=1", -4.0, "attack=1:release=15"),
     ("threshold=-24dB:ratio=4:attack=0.5:release=50:makeup=1", -6.0, "attack=0.5:release=10"),
+    # 第四檔（第五輪）：量產 798 句裡有 2 句（「週六。兩點。櫻丘。」「傳單，給你。當反面教材吧。」）三檔都壓不夠（−17.7／−18.0 LUFS），再重一點
+    ("threshold=-30dB:ratio=6:attack=0.3:release=40:makeup=1", -9.0, "attack=0.3:release=8"),
 ]
 
 

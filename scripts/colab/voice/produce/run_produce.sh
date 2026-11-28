@@ -30,7 +30,7 @@ VALIDATE="${PRODUCE_VALIDATE:-0}"
 R5="${PRODUCE_R5:-0}"
 CU_BUDGET="${CU_BUDGET:-7}"
 PROGRESS_EVERY_MIN="${PROGRESS_EVERY_MIN:-20}"
-if [ "${R5}" = 1 ]; then WORK="${OUT_BASE}/voice-r5/work"; elif [ "${VALIDATE}" = 1 ]; then WORK="${OUT_BASE}/voice-r4/work"; else WORK="${OUT_BASE}/voice-produce$([ "${SMOKE}" = 1 ] && echo -smoke)"; fi
+if [ "${R5}" = 1 ]; then WORK="${OUT_BASE}/voice-r5/work"; elif [ "${VALIDATE}" = 1 ]; then WORK="${OUT_BASE}/voice-r4/work"; else WORK="${OUT_BASE}/voice-produce$([ "${SMOKE}" = 1 ] && echo -smoke || true)"; fi  # `|| true`：set -e 下假的命令替換會讓整個賦值失敗（第五輪第一次跑正式量產才踩到）
 SUBSET=0; if [ "${SMOKE}" = 1 -o "${VALIDATE}" = 1 -o "${R5}" = 1 ]; then SUBSET=1; fi
 PUBLIC="${PUBLIC_VOICE_DIR:-$([ "${SUBSET}" = 1 ] && echo "${WORK}/public-voice" || echo "${REPO}/public/audio/voice")}"
 COLAB_CFG="${COLAB_CFG:-${OUT_BASE}/colab-voice-r3.json}"
