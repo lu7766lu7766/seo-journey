@@ -3,7 +3,7 @@
 > 目標：幫《直到你找到我》的角色台詞做 AI 語音，先讓製作人**確認每個角色的聲音**。本輪只做研究與試聽樣本，**不量產、不改遊戲程式**。
 > 腳本在 [`scripts/colab/voice/`](../scripts/colab/voice/)；產出（試聽頁、MP3、原始 WAV、`candidates.json`）放在 `/tmp/seo-journey-audio/voice/`，**不進版控**。
 > 查證日期：2026-11-28。授權與能力皆讀官方 repo／Hugging Face model card，非二手部落格。
-> **量產結果見 [§12](#12-第五輪量產798-句語音進遊戲)（798/798 句有語音，已進遊戲）。**
+> **量產結果見 [§12](#12-第五輪量產798-句語音進遊戲)（798/798 句有語音，已進遊戲）。第六輪補抽（22 句多候選＋人耳挑選＋套用腳本）見 [§13](#13-第六輪補抽22-句候選人耳挑選套用腳本)。**
 > **第二輪（粵語污染修正、自動守門、VoxCPM2 對照）見 [§9](#9-第二輪文字預處理口音提示詞自動守門與-voxcpm2-對照)。第一輪的結論（§1–§8）中，「台灣華語腔提示詞有效」「Whisper 語種／CER 可當機器推薦」已被實測推翻，以 §9 為準。**
 
 ## 1. 結論（先說）
@@ -618,3 +618,79 @@ python3 scripts/colab/voice/produce/build_page_r5.py final --work /tmp/seo-journ
 - `cer_edge` 偶爾會誤殺 ASR 把英文詞拼得比字母數更長的句子（JSON-LD→jason LD 兩句，已落在 needs_review）。
 - 「凜」（lǐn）常被 ASR 聽成「領／李」，含「凜」的句子（6 句）較容易在短句上失敗。
 - 報告中的成功率是機器指標；人耳抽查頁沒有經過我以外的人驗證。
+
+## 13. 第六輪補抽：22 句候選、人耳挑選、套用腳本
+
+> 腳本：[`scripts/colab/voice/produce/`](../scripts/colab/voice/produce/)（`r6_plan.py`／`produce_r6.py`／`run_r6.sh`／`finalize_r6.py`／`build_page_r6.py`／`apply_picks.py`，說明見該資料夾 README「第六輪新增」）。試聽頁（不進版控）：`/tmp/seo-journey-audio/voice-r6/index.html`（單檔、mp3 base64 內嵌、4.0 MB）；候選 mp3：`/tmp/seo-journey-audio/voice-r6/cand/<sceneId>/<key>__c<N>.mp3`。
+> 起因：Gemini 實聽第五輪 147 檔，其餘可上線，另有句子要重抽。自動守門抓不到這些問題（縮寫念錯、www 漏念、音高刺耳、嘆氣拖沓），所以這輪的做法是：**每句生成多個通過守門的候選 → Gemini 用耳朵挑 → `apply_picks.py` 把選定版本寫進遊戲**。**本輪沒有套用**：`public/audio/voice` 與 `manifest.json` 沒有被動過。
+> 清單實際是 **22 句**（縮寫 10、www 1、音高 5、嘆氣 1、哎呀 5；任務說 21 句，逐句列出來是 22）。
+
+### 13.1 文字前處理修正（`r3_common.prep_text`，遊戲顯示的文字不變）
+
+| # | 問題 | 修法 | 測試 |
+| --- | --- | --- | --- |
+| 1 | 全大寫縮寫被當成一個英文字念：SEO→ICU／SU／S-A、AEO→「哎呦」／AU、INP→IMP | 白名單內的縮寫（**SEO、AEO、GEO、LCP、INP、CLS、FAQ**）展開成字母之間有分隔的寫法；樣式由 `voices_r3.json` 的 `acronym_style` 決定（`space`＝`S E O`、`comma`＝`S、E、O`；並列時 `SEO、AEO、GEO` → `S、E、O，A、E、O，G、E、O`，縮寫之間改逗號，字母串才分得出邊界）。`produce.py` 與 r6 都讀這個設定 | `tests_r3_common.py` 17 個前處理案例（含不展開的詞）、`tests_produce.py`（798 句乾跑確認各句送字） |
+| 2 | `……！笨蛋` 去掉省略號後剩 `！笨蛋`，句首的「！」誘發大喘氣 | 省略號處理之後移除句首孤立標點 `^[！!？?，、]+`（容許前面的「『；整句只剩標點時不動）。劇本有 6 句受影響 | 單元測試（含 `「！好」`、整句只剩標點） |
+| 3 | 連續驚嘆號 | `！！`→`！`（`？！` 不動）。劇本有 3 句 | 單元測試 |
+| 4 | www 漏念 | 展開成 `W W W`／`W、W、W`，樣式沿用 #1（r6 選 `comma`） | 單元測試、乾跑 |
+| 5 | 拼音 CER 誤殺「著」：t2s 保留「著」、pypinyin 給 zhu，ASR 寫成「着」(zhe) | 參考字是「著／着」時，轉寫的 zhe／zhuo／zhu／zhao 任一個都算對（`syl_match`）；只放寬這兩個字 | `你看著我說` vs `你看着我说`／`你看著我说`＝0；`你看只我说`、`注意看`→`着意看` 仍擋；`著名…穿著…著急` 全對 |
+
+**哪些縮寫展開、哪些不展開**（劇本全部大寫縮寫出現次數）：
+
+| 縮寫（次數） | 決定 | 理由 |
+| --- | --- | --- |
+| SEO 7、AEO 7、GEO 6、LCP 5、CLS 3、FAQ 3、INP 2 | **展開** | 實聽念錯（ICU／哎呦／IMP）或 ASR 辨識不穩；這些是劇本主題詞，一定要逐字母清楚 |
+| AI 8、JSON 2（JSON-LD）、LD 2 | 不展開 | 常見詞，TTS 本來就念得自然；展開成「A I」「J S O N」反而僵硬。「JSON-LD」整串也不動 |
+| MB 3、DNS 1、IP 1、HS 2、OAI 2 | 不展開 | 第五輪實聽沒有被挑出；`OAI-SearchBot`、`GPTBot` 等是混合大小寫的專有名稱，規則只吃全大寫獨立縮寫 |
+| www | 展開（#4） | 實聽漏念 |
+
+全劇本套用展開後有 **28 句**的送字不同（縮寫＋www），之後重跑量產會自動生效；現行 798 個 mp3 不受影響（pins 與已完成的句子不重做）。
+
+### 13.2 縮寫分隔方式比較（「S E O」空白 vs「S、E、O」頓號）
+
+用 SEO／AEO 句做 A/B（`style_test_ids` 9 句，GEO 的 ASR 常誤寫成「集郵」不拿來判斷、LCP／INP 句不參與）：前 2 輪每句每種樣式各 2 個 take（各 18 個 take），以「ASR 轉寫裡聽得到 SEO／AEO 字樣」的比例選；同分比通過率；再同分選空白。
+
+| 樣式 | take 數 | ASR 聽到縮寫 | 通過守門 |
+| --- | --- | --- | --- |
+| `S E O`（空白） | 18 | 12／20（60%） | 13／18（72%） |
+| `S、E、O`（頓號） | 18 | **14／20（70%）** | 12／18（67%） |
+
+**選頓號（`acronym_style: "comma"`）**。這個差距很小（20 個縮寫裡差 2 個），**不能當成強證據**：句首的「SEO 評審…」（festival 三句）兩種樣式的 ASR 都寫成 CEO／四欧／思欧（聽起來像 S-O），而句中、AEO 與 `w4/82634510a82b` 的 SEO 多半聽得到。最終哪種念得清楚，要靠耳朵；試聽頁只放選定樣式的候選（落選樣式的 take 沒有保留音檔，指標在 `work/report.json` 的 `style_takes`）。若 Gemini 覺得頓號不自然，改 `voices_r3.json` 的 `acronym_style` 為 `space` 後重跑 `r6_plan.py` 與 `run_r6.sh` 即可。
+
+### 13.3 22 句的計畫與結果
+
+分類與做法（計畫在 [`r6_plan.json`](../scripts/colab/voice/produce/r6_plan.json)，測試逐項檢查）：
+
+| 類別 | 句子 | 做法 | 候選 |
+| --- | --- | --- | --- |
+| 縮寫念錯 10 | festival/87befd36491a、a100a77df946、af3037071ad0、prologue/c587b685729c（情緒指令補「白鷺凜」三個字逐字念清楚）、prologue/ff0cf7ca858e（SEO、AEO、GEO 並列）、w4/82634510a82b、prologue/b4366dd1deb6（句首 AEO）、festival/daea77960c5b、prologue/60ad7e916ee1、w4/5a2482e27e35（INP） | 縮寫展開（13.1 #1），情緒指令不變 | 各 3 個（ff0cf7ca858e 2 個＋1 個補位） |
+| www 漏念 1 | sq-r1/17971bceba30 | W、W、W；F0 ≤ 270；情緒指令加「句尾的 W W W 三個字母逐個念清楚」 | 3 |
+| 音高刺耳 5 | date-hare-3/a045334a4d8b、end-blackhat/9cf492ef3e9d（F0 ≤ 335）、w6/28667a2a70cb、sq-r3/3a19c7c2b32c、end-rin/2a08cbccb4d2（F0 ≤ 270） | 情緒指令改用**收斂版**（保留情緒與語速，只把音高壓在穩定中音域）；end-rin 另補「開頭微微一愣、害羞又嘴上逞強、吐字清楚流暢」；句首「！」與「！！」已由 13.1 處理；連續 f0_high 失敗後加第二階「整句音高放在偏低的位置」 | a045／9cf4／2a08／3a19 各 3 個；w6/28667a2a70cb 2 個＋1 個補位 |
+| 嘆氣拖沓 1 | sq-h3/70c378ea7166（晴） | `hare.sad` 改成「低落坦誠但語速平穩適中、句尾乾淨收尾」（emotion_map 全域；festival/daea77960c5b 也是 hare.sad，會用到新版）；時長上限 5.5 秒 | 3 個（4.0／3.9／4.7 秒；現行 8.19 秒；其中兩個 ASR 把「夏川」聽成「下川」，請聽） |
+| 圖書館員「哎呀」5 | sq-m1/9e97af91dfa1、c4dc84c8a3b7、076a06239f18、d9cbb0adbecc、cb6530dfb4af | 每句 3 種送字：**「欸呀！」／「呀！」／整個拿掉「哎呀，」**，每種 2 個；cb6530dfb4af 另加第 4 種「咦，」（回憶疑惑語氣的情緒指令）；情緒指令拿掉「語速從容」，改成「開心驚喜、輕快明朗、起音俐落」 | 每句 6 個（cb6530dfb4af 8 個） |
+
+- **時長守門**：任何候選（去頭尾靜音後）時長不可超過「同角色、字數相近（去標點後差 ≤ 2，樣本不足 4 則放寬）句子的現行成品時長中位數 × 1.6」，sq-h3 直接 5.5 秒；計畫裡每句有 `dur_max` 與依據（`dur_basis`）。哎呀句的語氣詞（欸呀／呀／咦）不計入 CER（`strip_lead_interj`，轉寫開頭最多 3 個語氣詞字；「拿掉」方案用嚴格比對，TTS 自己多念的哎呀會被擋）。
+- **候選數**：目標 83 個，**81 個通過全部守門**，2 個是補位（守門未過、試聽頁標「守門未過（補位）」）：prologue/ff0cf7ca858e 2＋1（三個縮寫並列、逐字母念很長：兩次共 32 個 take 只有 2 個 ≤ 9.5 秒且過守門）、w6/28667a2a70cb 2＋1（凜驚慌句的音高幾乎都 ≥ 290 Hz，第一次 16 個 take 全數 f0_high，第二階「音高偏低」指令反而更高 320～423 Hz；補抽 24 個 take 改用「壓低音量、沉穩克制的慌張辯解」才出現 2 個 ≤ 270 Hz 的 take）。其餘 20 句全數湊齊。
+- **跑的方式**：L4（bfloat16、一批 12 句）一次取得；主跑 198 個 take、12.6 分鐘（生成 2.84 s／take、評測 0.97 s／take）；補抽（只補湊不滿的 4 個方案、固定頓號樣式）47 個 take、6.2 分鐘。沒有用 HF token（模型皆公開）。`colab sessions` 結束時為空。
+- **CU**：`colab usage` 餘額 266.27 → 265.81（主跑）→ 265.31（補抽），**共 0.96 CU**（預算 1.2）。
+- 響度 −16.9～−16.6 LUFS、TP 最高 −2.1 dBTP（83/83 在區間內）；候選時長沒有超過 `dur_max` 的。
+
+### 13.4 套用腳本 `apply_picks.py`
+
+- 輸入 `picks.json`：`{"<sceneId>/<key>": "c2", "<sceneId>/<key>": "keep"}`；`keep` 保留現行。試聽頁每句有單選，按「產生 picks.json」即可複製。
+- 對每個 `cN`：① 候選的 128 kbps 來源檔（`cand/_src/…`，< 200KB）複製成 `scripts/colab/voice/pins/<scene>__<key>.mp3` 並寫進 `produce/pins.json`（之後重跑量產會保留）；② 用量產的 `postprocess_r4.to_mp3` 轉成 `public/audio/voice/<scene>/<key>.mp3`（試聽頁上的候選就是同一個函式、同一個輸入的輸出，所以聽到的就是上線的）；③ 更新 `manifest.json`（格式不變）；④ 更新 `review_flags.json`：needs_review／english_warn／tail_la_as_le 的條目加 `status`（`resolved_r6`／`kept_r6`）與 `r6_pick`，並加進 `pinned`。
+- 安全：先驗證全部（id 與 key、候選與來源檔存在、pin < 200KB、成品響度在 −17.5～−16.0 LUFS 且 TP ≤ −2 dBTP）並全部轉進暫存資料夾成功，才一次寫入；任何錯誤結束碼 2、什麼都不寫。`--dry-run` 做完整驗證與轉檔但不寫入。選到「守門未過（補位）」的候選會警告但可套用。
+- **已對真實候選與 repo 路徑做過 dry-run**（範例 picks：4 句換版＋1 句 keep），repo 的 manifest、pins.json、review_flags.json、public 沒有被動到。範例檔：`/tmp/seo-journey-audio/voice-r6/picks.example.json`。
+- 單元測試 `tests_apply_picks.py`（暫存目錄；最後檢查 repo 真檔 SHA 不變）：dry-run 不寫入、套用後的音檔／manifest／pin 檔／pins.json（一筆一行、逐字節保留格式）／review_flags、keep、冪等、8 種錯誤情境都不寫、補位警告。
+
+### 13.5 測試
+
+`python3 r3/tests_r3_common.py`、`produce/tests_emotion.py`、`tests_produce.py`、`tests_finalize.py`、`tests_r6.py`（計畫 22 句／33 方案／83 候選、情緒指令無禁用字眼與否定句、時長上限可由 manifest 重算、樣式選擇與平手規則、假 TTS 跑完整主迴圈與 top-up）、`tests_apply_picks.py`、`tests_r6_e2e.py`（假 TTS → finalize → 試聽頁 → apply dry-run 的離線端到端）、`bash r3/tests_colab_session.sh`：全部通過。
+
+### 13.6 已知限制
+
+- **我聽不到聲音**。守門與 ASR 只能擋念錯；縮寫是否念清楚（尤其句首的 SEO）、是否還刺耳、「欸呀」是否自然，要靠 Gemini 的耳朵。
+- 縮寫樣式的 ASR 比較差距小（13.2）；兩種樣式沒有同時放進試聽頁。
+- w6/28667a2a70cb 的第一輪情緒指令（收斂版）16 個 take 沒有一個壓得進 ≤ 270 Hz，候選的情緒敘述已改成「壓低音量、沉穩克制」（保留慌張辯解的語氣但不是完全相同的措辭），請特別聽這句。
+- 試聽頁的 `現行` 版本是目前上線的（含 needs_review 的失敗版頂替）。
+

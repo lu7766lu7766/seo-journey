@@ -116,7 +116,7 @@ def main():
             design = v["design"] if tag in (None, "dot", "dian") else v["design_variants"][tag]
             emo, trace = emotion_for(emap, sp, ln["face"], ln["voiceText"], ln.get("name"))
             assert not banned_hits(emo, cfg["banned_words"]), f"{lid} 情緒指令含禁用字眼：{emo}"
-            tts = prep_text(ln["voiceText"], dot_style)
+            tts = prep_text(ln["voiceText"], dot_style, cfg.get("acronym_style"))  # 第六輪：全大寫縮寫逐字母展開（voices_r3.json 的 acronym_style：space／comma／null）
             nc = len(norm_text(tts))
             flat = norm_text(ln["voiceText"])
             items.append({"id": lid, "scene": scene, "key": ln["key"], "variant": tag, "speaker": sp, "npc": ln.get("name"), "voice": vid, "gate_voice": v, "dot_style": dot_style, "face": ln["face"], "text": ln["text"], "voice_text": ln["voiceText"], "text_tts": tts, "nchar": nc,

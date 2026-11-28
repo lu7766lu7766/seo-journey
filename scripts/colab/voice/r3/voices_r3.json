@@ -1,5 +1,5 @@
 {
- "_note": "第三輪聲音設定，第四輪修訂後量產也用這份。口音一律用 A（Gemini 實聽第二輪：A 最好、B≈C）、一律設計模式。base 描述只寫聲音本身，情緒放每句的情緒指令；所有描述與情緒指令一律用正向寫法，不得含「不…／別…／沒有…」這類否定句（第四輪：『不刻意嘆氣』反而誘發嘆氣；test_negation 會掃描）也不得含 banned_words。f0 為 yin 中位數允許區間（Hz）。anchor 是每個聲音的參考錨點音檔（../anchors/<id>.mp3），量產時 take 與錨點的說話人相似度必須 ≥ anchor_sim_min。第五輪：翔 kuro_A 正式採用 lowvoice 描述（原基準描述留在 design_variants.base_r4）；晴 F0 [200,335]、NPC 少年 [110,225]（天文社社長另在 speaker_map 覆寫為 [125,310]）；lead 只記錄不擋；must_have_phrases 加「學姊」（姊→姐 之後念成「學子」會被擋）；dot_style 決定 robots.txt 的「.」念成 dot 還是 點；gates.tiny_chars＝去標點 ≤ 此字數的極短句跳過語種／F0／說話人守門。",
+ "_note": "第三輪聲音設定，第四輪修訂後量產也用這份。口音一律用 A（Gemini 實聽第二輪：A 最好、B≈C）、一律設計模式。base 描述只寫聲音本身，情緒放每句的情緒指令；所有描述與情緒指令一律用正向寫法，不得含「不…／別…／沒有…」這類否定句（第四輪：『不刻意嘆氣』反而誘發嘆氣；test_negation 會掃描）也不得含 banned_words。f0 為 yin 中位數允許區間（Hz）。anchor 是每個聲音的參考錨點音檔（../anchors/<id>.mp3），量產時 take 與錨點的說話人相似度必須 ≥ anchor_sim_min。第五輪：翔 kuro_A 正式採用 lowvoice 描述（原基準描述留在 design_variants.base_r4）；晴 F0 [200,335]、NPC 少年 [110,225]（天文社社長另在 speaker_map 覆寫為 [125,310]）；lead 只記錄不擋；must_have_phrases 加「學姊」（姊→姐 之後念成「學子」會被擋）；dot_style 決定 robots.txt 的「.」念成 dot 還是 點；第六輪：acronym_style（space＝S E O／comma＝S、E、O／null＝不展開）決定 SEO、AEO、GEO、LCP、INP、CLS、FAQ 與 www 怎麼逐字母展開（r6 用 SEO／AEO 句的 ASR 比較選定 comma）；gates.tiny_chars＝去標點 ≤ 此字數的極短句跳過語種／F0／說話人守門。",
  "language": "Chinese",
  "accent_id": "A",
  "accent": "使用標準國語自然發音，語調偏向台灣日常輕柔口語，咬字清楚、捲舌輕巧，尾音柔和自然。",
@@ -253,5 +253,6 @@
    "takes": 8
   }
  ],
- "dot_style": "點"
+ "dot_style": "點",
+ "acronym_style": "comma"
 }

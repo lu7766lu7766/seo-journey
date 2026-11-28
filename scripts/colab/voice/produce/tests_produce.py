@@ -76,6 +76,14 @@ src = open(HERE + "/produce.py", encoding="utf-8").read()
 check('it["gate_voice"]' in src and 'v["f0"] = ent["f0"]' in src, "gate_voice／f0 覆寫")
 smap = json.load(open(HERE + "/speaker_map.json", encoding="utf-8"))
 check(smap["npcs"]["天文社社長"]["f0"] == [125, 310] and "f0" not in smap["npcs"]["籃球社隊長"] and V["npc_boy_A"]["f0"] == [110, 225] and V["hare_D"]["f0"] == [200, 335], "F0 設定")
+# 第六輪：縮寫逐字母展開（voices_r3.json 的 acronym_style）、連續驚嘆號、句首殘留標點、www
+check(cfg["acronym_style"] in ("space", "comma"), "acronym_style")
+for lid in ("festival/87befd36491a", "prologue/b4366dd1deb6", "w4/5a2482e27e35", "sq-r1/17971bceba30", "end-blackhat/9cf492ef3e9d", "end-rin/2a08cbccb4d2", "sq-r3/3a19c7c2b32c"):
+    t = by[lid]["text_tts"]
+    exp = {"festival/87befd36491a": "S、E、O 评审", "prologue/b4366dd1deb6": "A、E、O，是", "w4/5a2482e27e35": "L、C、P；", "sq-r1/17971bceba30": "W、W、W。", "end-blackhat/9cf492ef3e9d": "不行！快把", "end-rin/2a08cbccb4d2": "笨蛋。", "sq-r3/3a19c7c2b32c": "这，这是巡逻"}[lid]
+    check(exp in t and (lid != "end-rin/2a08cbccb4d2" or t.startswith("笨蛋")) and (lid != "sq-r3/3a19c7c2b32c" or t.startswith("这，这")), f"{lid} 送進 TTS：{t}")
+check("AI 灌出" in by["end-blackhat/c7d6f2113e6f"]["text_tts"] and "JSON-LD" in by["sq-m1/c120de437233"]["text_tts"] and "J、S" not in by["sq-m1/c120de437233"]["text_tts"], "AI／JSON-LD 不展開（常見詞，展開後反而不自然）")
+check("F、A、Q" in by["festival/de5778e57ece"]["text_tts"], "FAQ 展開")
 print("OK" if not bad else f"{bad} 個失敗")
 shutil.rmtree(td, ignore_errors=True)
 sys.exit(1 if bad else 0)

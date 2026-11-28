@@ -142,13 +142,47 @@ def hey_fix(s):
     return _HEY_RE.sub(lambda m: m.group(1) + "哎呀！", s)
 
 
-def prep_text(s, dot_style="dot"):
-    """送進 TTS 的台詞（遊戲顯示文字不變）：妳→你／姊→姐／牠→它 → 句首「哎呀，」→「哎呀！」 → 檔名網域的「.」→ dot（或 點） → 省略號／破折號 → 結巴頓號→逗號 → 數字轉中文 → 去 CJK 之間的空白 → t2s。"""
+# ---- 第六輪：全大寫縮寫逐字母念、www、連續驚嘆號、句首殘留標點
+# Gemini 實聽第五輪：SEO 念成 ICU／SU／S-A、AEO 念成「哎呦」／AU、INP 念成 IMP、www 漏念。TTS 把整串大寫縮寫當成一個英文字念，
+# 所以把「要逐字母念」的縮寫展開成字母之間有分隔的形式。展開哪些詞是白名單（不是所有大寫詞）：AI、JSON、IP、DNS、MB 之類常見詞展開後反而念得不自然，保持原樣。
+ACRONYMS = ("SEO", "AEO", "GEO", "LCP", "INP", "CLS", "FAQ")
+ACRO_STYLES = {"space": " ", "comma": "、"}  # "S E O"（空白）或 "S、E、O"（頓號）；用 SEO／AEO 句的 ASR 結果選一種寫進 voices_r3.json 的 acronym_style
+_ACRO_RE = re.compile(r"(?<![A-Za-z])(" + "|".join(ACRONYMS) + r")(?![A-Za-z])")
+_WWW_RE = re.compile(r"(?<![A-Za-z])[Ww]{3}(?![A-Za-z])")
+
+
+def expand_acronyms(s, style):
+    """白名單內的全大寫縮寫 → 字母之間加分隔（style 見 ACRO_STYLES）；www（不分大小寫）→ 同樣寫法的 W W W。style 為 None 不動。"""
+    if not style:
+        return s
+    sep = ACRO_STYLES[style]
+    if sep == "、":  # 並列縮寫（SEO、AEO、GEO）：縮寫之間原本的頓號改成逗號，否則 9 個字母連成一串分不出邊界
+        s = re.sub(r"(?<![A-Za-z])((?:" + "|".join(ACRONYMS) + r"))、(?=(?:" + "|".join(ACRONYMS) + r")(?![A-Za-z]))", r"\1，", s)
+    s = _ACRO_RE.sub(lambda m: sep.join(m.group(1)), s)
+    return _WWW_RE.sub(lambda m: sep.join("WWW"), s)
+
+
+_MULTI_EXCL_RE = re.compile(r"[！!]{2,}")
+_LEAD_PUNCT_RE = re.compile(r"^([\s「『]*)[！!？?，、]+\s*")
+
+
+def strip_lead_punct(s):
+    """去掉省略號之後句首殘留的孤立標點：「……！笨蛋」→ pause_marks 後剩「！笨蛋」，句首的「！」會誘發 TTS 大喘氣。整句只剩標點時不動。"""
+    t = _LEAD_PUNCT_RE.sub(r"\1", s)
+    return t if re.search(r"[A-Za-z0-9一-鿿]", t) else s
+
+
+def prep_text(s, dot_style="dot", acro_style=None):
+    """送進 TTS 的台詞（遊戲顯示文字不變）：妳→你／姊→姐／牠→它 → 連續驚嘆號歸一（！！→！）→ 句首「哎呀，」→「哎呀！」 → 檔名網域的「.」→ dot（或 點） → 省略號／破折號 → 句首殘留標點移除
+    → 結巴頓號→逗號 → 全大寫縮寫與 www 逐字母展開（acro_style：space／comma／None=不展開）→ 數字轉中文 → 去 CJK 之間的空白 → t2s。"""
     s = map_chars(s)
+    s = _MULTI_EXCL_RE.sub("！", s)
     s = hey_fix(s)
     s = expand_dots(s, dot_style)
     s = pause_marks(s)
-    s = re.sub(r"([^\s、，。！？…])、\1", r"\1，\1", s)  # 結巴「別、別」→「別，別」
+    s = strip_lead_punct(s.strip())
+    s = re.sub(r"([^\s、，。！？…])、\1", r"\1，\1", s)  # 結巴「別、別」→「別，別」（要在縮寫展開之前：「S、E、O」不能被它改掉）
+    s = expand_acronyms(s, acro_style)
     s = digits_to_cn(s)
     s = re.sub(r"(?<=[一-鿿]) +(?=[一-鿿])", "", s)
     return t2s(s).strip()
@@ -313,6 +347,30 @@ def _lcs(a, b):
     return prev[-1]
 
 
+# 「著」是多音字（zhe／zhuo／zhu／zhao），t2s 保留「著」、pypinyin 給 zhu，ASR 卻常寫成「着」（zhe）→ 誤殺（第六輪）。
+# 參考文字是「著／着」時，轉寫的 zhe／zhuo／zhu／zhao 任一個都算對；其餘字照舊逐字比拼音。
+ZHE_CHARS = "著着"
+ZHE_SYLLABLES = frozenset({"zhe", "zhuo", "zhu", "zhao"})
+
+
+def syl_match(item, hyp_syl):
+    """參考項目 ("c", 音節, 字) 與轉寫的一個音節是否相符（多音字「著」放寬）。"""
+    return item[1] == hyp_syl or (item[2] in ZHE_CHARS and hyp_syl in ZHE_SYLLABLES)
+
+
+# 句首語氣詞：圖書館員「哎呀，」改送「欸呀！」「呀！」「咦，」時，ASR 會把它寫成哎呀／唉呀／诶呀…，參考文字（只含後半句）沒有它，
+# 轉寫開頭最多 3 個語氣詞字元不計入 CER（只在 lead_ignore 時；「整個拿掉」的方案用嚴格比對，TTS 自己加出來的哎呀要被擋）
+INTERJ_CHARS = "哎欸诶唉爱矮艾埃啊呀咦咿呃呵哦嗯"
+
+
+def strip_lead_interj(hyp_n, ref_n="", max_chars=3):
+    """hyp_n、ref_n 已 norm_text。回傳 (去掉句首語氣詞的 hyp, 被去掉的字串)。參考文字本身就以該字開頭時不去。"""
+    k = 0
+    while k < min(max_chars, len(hyp_n)) and hyp_n[k] in INTERJ_CHARS and not (k < len(ref_n) and ref_n[k] == hyp_n[k]):
+        k += 1
+    return hyp_n[k:], hyp_n[:k]
+
+
 def _align(items, hyp):
     """有序全域對齊（第五輪）。中文字逐字比拼音（代換／漏字／多字各 1 個錯）；拉丁詞是一個「槽」，可吃掉 hyp 的任意 0～len(字母) 個單位而不算錯
     （Disallow→「第四捞」、FAQ→「F一Q」），超過額度的部分算錯，且是「英文邊界錯」。hyp 在槽的前後多插一個字（做 FAQ → 作為 F一Q 的「為」）同樣算邊界錯。
@@ -342,7 +400,7 @@ def _align(items, hyp):
                 it = items[i]
                 if it[0] == "c":
                     if j < m:
-                        relax(i + 1, j + 1, (cur[0] + (items[i][1] != hyp[j]), cur[1]), (i, j, "sub", 1))
+                        relax(i + 1, j + 1, (cur[0] + (not syl_match(items[i], hyp[j])), cur[1]), (i, j, "sub", 1))
                     relax(i + 1, j, (cur[0] + 1, cur[1]), (i, j, "del", 0))
                 else:
                     budget = len(it[1])
@@ -359,13 +417,16 @@ def _align(items, hyp):
     return cost[0], cost[1], gaps
 
 
-def cer_detail(ref, hyp):
-    """第五輪的拼音 CER 與英文檢查。ref 一律是 prep_text 之後送進 TTS 的文字。回傳 dict：
+def cer_detail(ref, hyp, lead_ignore=False):
+    """第五輪的拼音 CER 與英文檢查。ref 一律是 prep_text 之後送進 TTS 的文字（第六輪：句首語氣詞改送方案時是「去掉語氣詞的後半句」，並傳 lead_ignore=True，見 strip_lead_interj）。回傳 dict：
     cer（錯字數 / 參考中文字數）、edge_errors（英文詞前後的邊界錯：中文片段與英文槽之間多出的字，必須為 0）、
     english_warn（[{"token","heard"}]：全大寫縮寫或檔名／網域在轉寫裡找不到對應——轉寫裡與它共有的字母不到一半，例如 robots.txt 被念成「珠寶 TTXT」；只進人工複核，不擋）、
     tail_la_as_le（參考最後一個字是「啦」、轉寫最後一個音節是 le：TTS 常把句尾的啦弱化成輕聲的了，視為可接受，不計錯，但記錄供複核）、applied（白名單換算）、hyp_n。"""
     r = norm_text(ref)
     h, applied = apply_equiv(r, norm_text(hyp))
+    interj = ""
+    if lead_ignore:
+        h, interj = strip_lead_interj(h, r)
     hp = to_pinyin(h)
     items = _ref_items(ref)
     cjk = [it for it in items if it[0] == "c"]
@@ -388,7 +449,7 @@ def cer_detail(ref, hyp):
         if _lcs(it[1], letters) * 2 < len(it[1]):
             warn.append({"token": it[1], "acronym": it[2], "heard": h[a:b] if len(h) == len(hp) else "".join(gap)})
     total = len(cjk)
-    return {"cer": (errs / total) if total else 0.0, "edge_errors": edge, "english_warn": warn, "tail_la_as_le": tail, "applied": applied, "hyp_n": h}
+    return {"cer": (errs / total) if total else 0.0, "edge_errors": edge, "english_warn": warn, "tail_la_as_le": tail, "applied": applied, "hyp_n": h, "lead_interj": interj}
 
 
 def cer_pinyin(ref, hyp):
@@ -565,16 +626,18 @@ class Evaluator:
         tail_ratio = float(np.mean(rms[-3:]) / (np.median(speech) + 1e-9)) if len(speech) else 0.0
         return {"f0": f0_med, "f0_pyin": float(np.median(f0p[ok])) if n_voiced >= 3 else 0.0, "voiced_frames": n_voiced, "lead_pyin": lead_pyin, "tail_ratio": tail_ratio, "t_onset": t_onset}
 
-    def measure(self, wav, sr, ref_text, voice_id=None):
-        """一個 take 的完整機器指標。ref_text = 已 prep_text 的送進 TTS 的文字；voice_id 有錨點時另算 anchor_sim（與錨點音檔的說話人相似度）。"""
+    def measure(self, wav, sr, ref_text, voice_id=None, lead_ignore=False):
+        """一個 take 的完整機器指標。ref_text = 已 prep_text 的送進 TTS 的文字；voice_id 有錨點時另算 anchor_sim（與錨點音檔的說話人相似度）。
+        lead_ignore：轉寫開頭的語氣詞（哎呀／欸呀…）不計入 CER（第六輪，見 strip_lead_interj）；`asr_text` 仍是原始轉寫。"""
         w16 = self.to16k(wav, sr)
         dur = len(wav) / sr
         lang = self.detect_language(w16)
         hyp, first_tok, n_ts = self.transcribe(w16)
         sv_lang, sv_event, sv_emo, sv_text = self.sense_voice(w16)
         shape = self.pitch_and_shape(w16)
-        cer_char, applied, _ = cer_equiv(ref_text, hyp)
-        cd = cer_detail(ref_text, hyp)
+        hyp_cmp = strip_lead_interj(norm_text(hyp), norm_text(ref_text))[0] if lead_ignore else hyp
+        cer_char, applied, _ = cer_equiv(ref_text, hyp_cmp)
+        cd = cer_detail(ref_text, hyp, lead_ignore=lead_ignore)
         cer = cd["cer"]
         emb = self.embed(w16)
         lead_asr = None
@@ -589,6 +652,7 @@ class Evaluator:
             "cer_char": round(cer_char, 4),
             "cer_edge": cd["edge_errors"],
             "english_warn": cd["english_warn"],
+            "lead_interj": cd["lead_interj"],
             "tail_la_as_le": cd["tail_la_as_le"],
             "equiv_applied": applied,
             "lang_top": lang["top"],
