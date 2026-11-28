@@ -5,7 +5,9 @@
 ```bash
 PRODUCE_SMOKE=1 scripts/colab/voice/produce/run_produce.sh   # 煙霧測試：10 句，輸出到 /tmp/seo-journey-audio/voice-produce-smoke/public-voice
 PRODUCE_VALIDATE=1 scripts/colab/voice/produce/run_produce.sh # 第四輪驗證集（validate_ids.json）：輸出到 /tmp/seo-journey-audio/voice-r4/work；之後 python3 produce/build_page_r4.py 產生單檔試聽頁
-scripts/colab/voice/produce/run_produce.sh                    # 量產：輸出到 public/audio/voice/<sceneId>/<key>.mp3 並更新 manifest.json
+PRODUCE_R5=1 scripts/colab/voice/produce/run_produce.sh       # 第五輪小驗證（r5_ids.json 22 句）：輸出到 /tmp/seo-journey-audio/voice-r5/work；之後 python3 produce/build_page_r5.py r5 --work … --out …
+scripts/colab/voice/produce/run_produce.sh                    # 量產：輸出到 public/audio/voice/<sceneId>/<key>.mp3 並更新 manifest.json（CU_BUDGET=7、每 20 分鐘印一行進度，預估超出預算就停在可續跑的狀態）
+python3 scripts/colab/voice/produce/build_page_r5.py final --work /tmp/seo-journey-audio/voice-produce --out /tmp/seo-journey-audio/voice-final   # 人工抽查頁
 ```
 
 | 檔案 | 作用 |
@@ -44,3 +46,13 @@ Paraformer／SenseVoice 第二輪從 ModelScope 下載約 16 分鐘。現在 `r3
 - **收斂版情緒指令**：保留表情基底與情緒、語速，只把音高壓在穩定音域（`emotion_map.json` 的 `soften`）。
 - **「哎呀」開頭**：加「短促輕快、一帶而過」；英文縮寫與一般英文單字分開提示。
 - 本機測試：`python3 r3/tests_r3_common.py`、`python3 produce/tests_emotion.py`、`bash r3/tests_colab_session.sh`（需要 numpy、opencc-python-reimplemented、pypinyin、soundfile）。
+
+## 第五輪新增
+
+- **pins**（`pins.json` ＋ `../pins/*.mp3`）：`<sceneId>/<key>` → 人工指定的音檔（mp3，單檔 < 200KB）。VM 端不生成，`finalize_produce.py` 直接採用，轉檔與響度照正式流程。要換版本：把新檔放進 `../pins/`、在 `pins.json` 加一筆即可。
+- **全部 take 失敗的句子**：`finalize_produce.py` 用 `raw/review/<scene>/<key>__f1.mp3`（最接近的失敗版）頂替並寫進 `review_flags.json` 的 `needs_review`；若最接近的版本屬於硬失敗（粵語／非中文／偵測不到音高／過長）或 CER > 0.3，就不頂替、該句先不配音（`unvoiced`，遊戲本來就支援無語音）。
+- **人工複核清單** `review_flags.json`：`needs_review`、`unvoiced`、`english_warn`（全大寫縮寫或檔名／網域在轉寫裡找不到對應）、`tail_la_as_le`（句尾「啦」被聽成「了」，視為可接受）、`pinned`。
+- **守門變更**：`lead` 只記錄不擋；含英文詞的句子改成「中文片段依序對齊、英文詞前後不能多插字」（`cer_edge`）；句尾啦／了；去標點 ≤ 1 字的句子跳過語種、F0、說話人守門；`speaker_map.json` 的 `npcs.<名牌>.f0` 可覆寫單一 NPC 的 F0 區間（天文社社長 [125,310]）。
+- **送進 TTS 的文字**：姊→姐、牠→它、祂→他（OpenCC 不轉）；句首「哎呀，／哎呀……」→「哎呀！」；英文檔名網域的「.」展開成「點」（`voices_r3.json` 的 `dot_style`，r5 小驗證用 ASR 比較後選「點」）。
+- **driver**：`CU_BUDGET`（預設 7）、`PROGRESS_EVERY_MIN`（預設 20）；`PRODUCE_R5=1` 跑小驗證集。
+- 本機測試：`python3 r3/tests_r3_common.py`、`python3 produce/tests_emotion.py`、`python3 produce/tests_produce.py`（798 句乾跑，不需 GPU）、`python3 produce/tests_finalize.py`、`bash r3/tests_colab_session.sh`；Python 需要 numpy、opencc-python-reimplemented、pypinyin、soundfile、ffmpeg。

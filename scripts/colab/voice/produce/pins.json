@@ -1,0 +1,7 @@
+{
+  "_note": "人工指定版本（pin）：<sceneId>/<key> → 指定的音檔（pins/ 底下的 mp3，單檔 < 200KB，由 finalize_produce.py 直接採用，轉檔與響度照正式流程；量產時 produce.py 不再生成這些句子）。來源都是第四輪 /tmp/seo-journey-audio/voice-r4/work/raw/review 裡保留的失敗版（f1），經 Gemini 實聽確認可用；失敗原因只是守門誤判或不適用。",
+  "w1/784e070e9823": {"file": "w1__784e070e9823.mp3", "who": "hare", "text": "打擾了！結論先說：我帶了炸雞排，還有，舊公告頁搬家了！", "reason": "只死在 lead（pyin 啟發式誤判 0 秒起音為 1.3～3.5 秒），轉寫幾乎正確；Gemini 判定可用", "source": "voice-r4/work/raw/review/w1/784e070e9823__f1.mp3"},
+  "end-true/45a07461dbcf": {"file": "end-true__45a07461dbcf.mp3", "who": "hare", "text": "結論先說：今天起，404 社辦要吵翻天啦！", "reason": "F0 333 Hz（f0_high）＋「啦／了」；Gemini 判定可用", "source": "voice-r4/work/raw/review/end-true/45a07461dbcf__f1.mp3"},
+  "sq-m2/d26559546567": {"file": "sq-m2__d26559546567.mp3", "who": "天文社社長", "text": "我決定了！全擋！Disallow 到底！", "reason": "F0 306 Hz（f0_high，上限當時 225）；Gemini 判定可用", "source": "voice-r4/work/raw/review/sq-m2/d26559546567__f1.mp3"},
+  "sq-h2/d4e9eb68d7dc": {"file": "sq-h2__d4e9eb68d7dc.mp3", "who": "籃球社隊長", "text": "嗯。", "reason": "0.32 秒的單字，語種／F0／說話人守門不適用；Gemini 判定可用", "source": "voice-r4/work/raw/review/sq-h2/d4e9eb68d7dc__f1.mp3"}
+}

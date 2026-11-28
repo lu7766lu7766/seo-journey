@@ -103,6 +103,6 @@
     {"id": "long", "priority": 7, "min_chars": 30, "add": "長句，語速平穩，斷句自然。"},
     {"id": "acronym", "priority": 8, "regex": "(?<![A-Za-z])[A-Z]{2,}(?![A-Za-z])", "add": "英文縮寫逐字母清楚念出。"},
     {"id": "english_word", "priority": 9, "regex": "(?<![A-Za-z])(?=[A-Za-z]*[a-z])[A-Za-z]{2,}", "add": "英文單字以自然的英語發音念出。"},
-    {"id": "hey", "priority": 2, "regex": "^[…—\\s「『]*哎呀", "add": "「哎呀」短促輕快、一帶而過。"}
+    {"id": "hey", "priority": 2, "regex": "^[…—\\s「『]*哎呀", "suppresses": ["inner_pause"], "add": "開頭「哎呀」輕快驚喜、語氣上揚明快。"}
   ]
 }

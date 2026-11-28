@@ -62,10 +62,14 @@ check(emap["modifiers"][[r["id"] for r in emap["modifiers"]].index("english_word
 m2 = mods_of("先看 LCP 再看 Disallow。")
 check("acronym" in m2 and "english_word" in m2, f"同句有縮寫與英文單字時兩個提示都要有：{m2}")
 
-# ---- 「哎呀」開頭：短促輕快（正向寫法）
-for t in ("哎呀，來了來了。", "哎呀……英文頁那個，是我翻的。", "……哎呀，我明明記得，是 1982。"):
-    ins = emotion_for(emap, "npc", None, t, "圖書館員")[0]
-    check("「哎呀」短促輕快" in ins and "不拖" not in ins, f"哎呀規則：{t} → {ins}")
+# ---- 「哎呀」開頭（第五輪）：輕快驚喜、語氣上揚明快（正向寫法）；命中 hey 時不再加 inner_pause（句中遲疑停頓會把「哎呀」拖成嘆氣）
+HEY = "開頭「哎呀」輕快驚喜、語氣上揚明快。"
+for t in ("哎呀，來了來了。這位是……機器人嗎？", "哎呀……英文頁那個，是我翻的。", "……哎呀，我明明記得，是 1982。"):
+    ins, tr = emotion_for(emap, "npc", None, t, "圖書館員")
+    check(HEY in ins and "短促輕快" not in ins, f"哎呀規則：{t} → {ins}")
+    check("hey" in tr["mods"] and "inner_pause" not in tr["mods"], f"hey 命中就不加 inner_pause：{t} → {tr}")
+ins, tr = emotion_for(emap, "npc", None, "孩子，這位是……機器人嗎？", "圖書館員")
+check("inner_pause" in tr["mods"] and "hey" not in tr["mods"], f"沒有哎呀開頭時 inner_pause 照舊：{tr}")
 check("「哎呀」" not in emotion_for(emap, "npc", None, "孩子，哎呀你看這個。", "圖書館員")[0], "只有『哎呀』開頭才套用")
 
 # ---- 收斂版：保留情緒，只收斂音高

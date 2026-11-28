@@ -1,0 +1,526 @@
+{
+ "needs_review": [
+  {
+   "id": "date-hare-2/8e91c01da678",
+   "who": "hare",
+   "text": "……真的？",
+   "attempts": 6,
+   "voice": "hare_D",
+   "fails": [
+    "f0_high"
+   ],
+   "cer": 0.0,
+   "f0": 338.0,
+   "asr": "真的",
+   "review_file": "8e91c01da678__f1.mp3"
+  },
+  {
+   "id": "date-hare-3/a045334a4d8b",
+   "who": "hare",
+   "text": "被反將一軍！好，我說了！",
+   "attempts": 6,
+   "voice": "hare_D",
+   "fails": [
+    "f0_high"
+   ],
+   "cer": 0.0,
+   "f0": 416.4,
+   "asr": "被反降一军好我说了",
+   "review_file": "a045334a4d8b__f1.mp3"
+  },
+  {
+   "id": "date-rin-2/adc1c6c2f1ed",
+   "who": "rin",
+   "text": "……你泡的？",
+   "attempts": 6,
+   "voice": "rin_A",
+   "fails": [
+    "f0_high"
+   ],
+   "cer": 0.0,
+   "f0": 287.4,
+   "asr": "你泡的",
+   "review_file": "adc1c6c2f1ed__f1.mp3"
+  },
+  {
+   "id": "date-rin-3/9747da8ad654",
+   "who": "rin",
+   "text": "……謝謝。",
+   "attempts": 6,
+   "voice": "rin_A",
+   "fails": [
+    "f0_high"
+   ],
+   "cer": 0.0,
+   "f0": 274.0,
+   "asr": "谢谢",
+   "review_file": "9747da8ad654__f1.mp3"
+  },
+  {
+   "id": "date-rin-casual/93027417331b",
+   "who": "rin",
+   "text": "……嗯。約好了。",
+   "attempts": 6,
+   "voice": "rin_A",
+   "fails": [
+    "speaker"
+   ],
+   "cer": 0.0,
+   "f0": 209.3,
+   "asr": "嗯约好了",
+   "review_file": "93027417331b__f1.mp3"
+  },
+  {
+   "id": "end-blackhat/9cf492ef3e9d",
+   "who": "hare",
+   "text": "結論先說：這個不行！！快把「萬能流量包」丟進回收桶！",
+   "attempts": 6,
+   "voice": "hare_D",
+   "fails": [
+    "f0_high"
+   ],
+   "cer": 0.0,
+   "f0": 373.9,
+   "asr": "杰伦先说这个不行快把万能流量包丢进回收桶",
+   "review_file": "9cf492ef3e9d__f1.mp3"
+  },
+  {
+   "id": "end-rin/2a08cbccb4d2",
+   "who": "rin",
+   "text": "……！笨蛋。這種話，要事先預告。",
+   "attempts": 6,
+   "voice": "rin_A",
+   "fails": [
+    "cer"
+   ],
+   "cer": 0.1,
+   "f0": 255.9,
+   "asr": "啊笨蛋这种话要事先预告",
+   "review_file": "2a08cbccb4d2__f1.mp3"
+  },
+  {
+   "id": "end-true/d3e07ca47215",
+   "who": "hare",
+   "text": "結論先說：我們贏啦——！來抱抱！凜學姊也要抱！",
+   "attempts": 6,
+   "voice": "hare_D",
+   "fails": [
+    "cer"
+   ],
+   "cer": 0.1176,
+   "f0": 290.4,
+   "asr": "杰论先说我们赢了来抱抱领学姐也要抱",
+   "review_file": "d3e07ca47215__f1.mp3"
+  },
+  {
+   "id": "end-true/e8979bcc8644",
+   "who": "rin",
+   "text": "我、我是學生會長，公開場合不適合——……三秒。只准三秒。",
+   "attempts": 6,
+   "voice": "rin_A",
+   "fails": [
+    "f0_high"
+   ],
+   "cer": 0.0,
+   "f0": 272.0,
+   "asr": "我我是学生会长公开场合不适合三秒只准三秒",
+   "review_file": "e8979bcc8644__f1.mp3"
+  },
+  {
+   "id": "festival/0d144d716f42",
+   "who": "hare",
+   "text": "社長加油——！",
+   "attempts": 6,
+   "voice": "hare_D",
+   "fails": [
+    "f0_high"
+   ],
+   "cer": 0.0,
+   "f0": 385.0,
+   "asr": "社长加油",
+   "review_file": "0d144d716f42__f1.mp3"
+  },
+  {
+   "id": "sq-h1/5071be6fb8f6",
+   "who": "hare",
+   "text": "……社長，妳這樣說，我會哭喔。",
+   "attempts": 6,
+   "voice": "hare_D",
+   "fails": [
+    "f0_high"
+   ],
+   "cer": 0.0,
+   "f0": 347.5,
+   "asr": "社长你这样说我会哭哦",
+   "review_file": "5071be6fb8f6__f1.mp3"
+  },
+  {
+   "id": "sq-h2/23cd82067ce5",
+   "who": "hare",
+   "text": "這是……稱讚嗎？",
+   "attempts": 6,
+   "voice": "hare_D",
+   "fails": [
+    "f0_high"
+   ],
+   "cer": 0.0,
+   "f0": 374.1,
+   "asr": "这是称赞吗",
+   "review_file": "23cd82067ce5__f1.mp3"
+  },
+  {
+   "id": "sq-h2/453de5dda3a1",
+   "who": "hare",
+   "text": "等等——隊長，你剛剛，結論先說了！",
+   "attempts": 6,
+   "voice": "hare_D",
+   "fails": [
+    "f0_high"
+   ],
+   "cer": 0.0,
+   "f0": 344.8,
+   "asr": "等等队长你刚刚结论先说了",
+   "review_file": "453de5dda3a1__f1.mp3"
+  },
+  {
+   "id": "sq-m1/884e498f25ce",
+   "who": "mirai",
+   "text": "這張照片，沒有網路版本。",
+   "attempts": 6,
+   "voice": "mirai_A",
+   "fails": [
+    "cer"
+   ],
+   "cer": 0.1,
+   "f0": 246.8,
+   "asr": "这张照片没有网络版本",
+   "review_file": "884e498f25ce__f1.mp3"
+  },
+  {
+   "id": "sq-m1/c120de437233",
+   "who": "mirai",
+   "text": "頁面標題、內文、頁尾、JSON-LD，全部要一致。",
+   "attempts": 6,
+   "voice": "mirai_A",
+   "fails": [
+    "cer_edge"
+   ],
+   "cer": 0.0769,
+   "f0": 246.9,
+   "asr": "页面标题内文页尾jason LD全部要一致",
+   "review_file": "c120de437233__f1.mp3"
+  },
+  {
+   "id": "sq-m2/d68a94025733",
+   "who": "mirai",
+   "text": "OAI-SearchBot，替 ChatGPT 搜尋找資料，並附上引用。",
+   "attempts": 6,
+   "voice": "mirai_A",
+   "fails": [
+    "cer",
+    "f0_high"
+   ],
+   "cer": 0.0909,
+   "f0": 299.8,
+   "asr": "oai search bot t chat GBT搜寻找资料并附上引用",
+   "review_file": "d68a94025733__f1.mp3"
+  },
+  {
+   "id": "sq-r1/17971bceba30",
+   "who": "rin",
+   "text": "像 http 與 https，或有沒有 www。",
+   "attempts": 6,
+   "voice": "rin_A",
+   "fails": [
+    "f0_high"
+   ],
+   "cer": 0.0,
+   "f0": 305.1,
+   "asr": "像http与htt PS或有没有WW",
+   "review_file": "17971bceba30__f1.mp3"
+  },
+  {
+   "id": "sq-r3/3a19c7c2b32c",
+   "who": "rin",
+   "text": "！這、這是巡邏。檢查花圃……生態。",
+   "attempts": 6,
+   "voice": "rin_A",
+   "fails": [
+    "cer",
+    "f0_high"
+   ],
+   "cer": 0.0909,
+   "f0": 346.0,
+   "asr": "啊这这是巡逻检查花圃生态",
+   "review_file": "3a19c7c2b32c__f1.mp3"
+  },
+  {
+   "id": "w1/dd07af2ae7a4",
+   "who": "rin",
+   "text": "……備品。你敢笑，就罰你抄規則三遍。",
+   "attempts": 6,
+   "voice": "rin_A",
+   "fails": [
+    "f0_high"
+   ],
+   "cer": 0.0,
+   "f0": 270.4,
+   "asr": "备品你敢笑就罚你抄规则三遍",
+   "review_file": "dd07af2ae7a4__f1.mp3"
+  },
+  {
+   "id": "w3/d8cf52c3e5d7",
+   "who": "mirai",
+   "text": "JSON-LD 是寫給機器看的電子名片。像填表單：身分對不對、名字一不一致、逗號漏了沒。",
+   "attempts": 6,
+   "voice": "mirai_A",
+   "fails": [
+    "cer_edge"
+   ],
+   "cer": 0.0323,
+   "f0": 276.4,
+   "asr": "jason LD是写给机器看的电子名片像填表单身份对不对名字一不一致逗号漏了没",
+   "review_file": "d8cf52c3e5d7__f1.mp3"
+  },
+  {
+   "id": "w4/c696124f4647",
+   "who": "kuro",
+   "text": "哈哈，識貨！等著看數據暴漲吧！",
+   "attempts": 6,
+   "voice": "kuro_A",
+   "fails": [
+    "cer"
+   ],
+   "cer": 0.0833,
+   "f0": 212.0,
+   "asr": "哈哈识货等着看数据暴涨吧",
+   "review_file": "c696124f4647__f1.mp3"
+  },
+  {
+   "id": "w6/28667a2a70cb",
+   "who": "rin",
+   "text": "剛、剛剛只是在確認毛巾的材質！不准說出去！",
+   "attempts": 6,
+   "voice": "rin_A",
+   "fails": [
+    "f0_high"
+   ],
+   "cer": 0.0,
+   "f0": 410.6,
+   "asr": "刚刚刚只是在确认毛巾的材质不准说出去",
+   "review_file": "28667a2a70cb__f1.mp3"
+  },
+  {
+   "id": "w6/616afba9025b",
+   "who": "hare",
+   "text": "哇，你濕答答的！結論先說：快喝這杯熱可可，別感冒了！",
+   "attempts": 6,
+   "voice": "hare_D",
+   "fails": [
+    "f0_high"
+   ],
+   "cer": 0.0,
+   "f0": 361.3,
+   "asr": "哇你湿哒哒的杰伦先说快喝这杯热可可别感冒了",
+   "review_file": "616afba9025b__f1.mp3"
+  }
+ ],
+ "unvoiced": [],
+ "english_warn": [
+  {
+   "id": "festival/87befd36491a",
+   "who": "rin",
+   "text": "SEO 評審白鷺凜講評：索引與標題規範皆已達標。",
+   "warn": [
+    {
+     "token": "SEO",
+     "acronym": true,
+     "heard": "ICU"
+    }
+   ],
+   "asr": "icu评审白鹿领奖评索引与标题规范皆已达标"
+  },
+  {
+   "id": "festival/a100a77df946",
+   "who": "rin",
+   "text": "SEO 評審白鷺凜講評：基礎技術與規則，尚未紮穩。",
+   "warn": [
+    {
+     "token": "SEO",
+     "acronym": true,
+     "heard": "ICU"
+    }
+   ],
+   "asr": "icu评审白鹿领奖评基础技术与规则尚未扎稳"
+  },
+  {
+   "id": "festival/af3037071ad0",
+   "who": "rin",
+   "text": "SEO 評審白鷺凜講評：爬取順暢、速度優秀、結構嚴謹。",
+   "warn": [
+    {
+     "token": "SEO",
+     "acronym": true,
+     "heard": "ICO"
+    }
+   ],
+   "asr": "ico评审白鹿领奖评爬取顺畅速度优秀结构严谨"
+  },
+  {
+   "id": "festival/daea77960c5b",
+   "who": "hare",
+   "text": "AEO 評審夏川晴講評：讀者要的結論，藏得有點深。",
+   "warn": [
+    {
+     "token": "AEO",
+     "acronym": true,
+     "heard": "AU"
+    }
+   ],
+   "asr": "AU评审夏川请讲评读者要的结论藏的有点深"
+  },
+  {
+   "id": "festival/e1f2858cd782",
+   "who": "mirai",
+   "text": "GEO 評審星野未來講評：可信度合格。",
+   "warn": [
+    {
+     "token": "GEO",
+     "acronym": true,
+     "heard": "绩优"
+    }
+   ],
+   "asr": "绩优评审星野未来讲评可信度合格"
+  },
+  {
+   "id": "festival/e527f209f942",
+   "who": "mirai",
+   "text": "GEO 評審星野未來講評：作者與原創依據不足，尚難被引用。",
+   "warn": [
+    {
+     "token": "GEO",
+     "acronym": true,
+     "heard": "集邮"
+    }
+   ],
+   "asr": "集邮评审星野未来讲评作者与原创依据不足尚难被引用"
+  },
+  {
+   "id": "prologue/60ad7e916ee1",
+   "who": "hare",
+   "text": "順帶一提，AEO 評審就是我喔！大家加油～",
+   "warn": [
+    {
+     "token": "AEO",
+     "acronym": true,
+     "heard": "AU"
+    }
+   ],
+   "asr": "顺带一题AU评审就是我哦大家加油"
+  },
+  {
+   "id": "prologue/b4366dd1deb6",
+   "who": "sensei",
+   "text": "AEO，是讓館員能直接翻到那一頁，當場回答問題。",
+   "warn": [
+    {
+     "token": "AEO",
+     "acronym": true,
+     "heard": "哎呦"
+    }
+   ],
+   "asr": "哎呦是让管员能直接翻到那一页当场回答问题"
+  },
+  {
+   "id": "prologue/c587b685729c",
+   "who": "rin",
+   "text": "我是學生會長白鷺凜，本次的 SEO 評審。",
+   "warn": [
+    {
+     "token": "SEO",
+     "acronym": true,
+     "heard": "SU"
+    }
+   ],
+   "asr": "我是学生会长白鹿里本次的SU评审"
+  },
+  {
+   "id": "w4/82634510a82b",
+   "who": "hare",
+   "text": "我還替它寫了圖片說明：「社團 社辦 網站 SEO 最強」！",
+   "warn": [
+    {
+     "token": "SEO",
+     "acronym": true,
+     "heard": "ICU"
+    }
+   ],
+   "asr": "我还替他写了图片说明社团设备网站icu最强"
+  },
+  {
+   "id": "w5/986cba77533b",
+   "who": "mirai",
+   "text": "進入 GEO 課程。生成式搜尋會綜合多個來源寫答案，並附上引用。",
+   "warn": [
+    {
+     "token": "GEO",
+     "acronym": true,
+     "heard": "GU"
+    }
+   ],
+   "asr": "进入gu课程生成式搜寻会综合多个来源写答案并附上引用"
+  }
+ ],
+ "tail_la_as_le": [
+  {
+   "id": "date-hare-1/e596746e3e71",
+   "who": "hare",
+   "text": "跟你說話，我就不會一直說個不停。……大概啦。",
+   "asr": "跟你说话我就不会一直说个不停大概了"
+  },
+  {
+   "id": "date-hare-2/faf5b6b172db",
+   "who": "hare",
+   "text": "別、別突然講這麼溫柔的話啦！",
+   "asr": "别别突然讲这么温柔的话了"
+  },
+  {
+   "id": "sq-h2/727b237ac3e6",
+   "who": "hare",
+   "text": "那是熱情加成啦！",
+   "asr": "那是热情加成了"
+  },
+  {
+   "id": "sq-h2/aa18a2a6e185",
+   "who": "hare",
+   "text": "舊頁累積了很多連結，排得比較前。大家就跑錯場館啦！",
+   "asr": "就业累积了很多连结排的比较前大家就跑错场馆了"
+  }
+ ],
+ "pinned": [
+  {
+   "id": "end-true/45a07461dbcf",
+   "who": "hare",
+   "text": "結論先說：今天起，404 社辦要吵翻天啦！",
+   "file": "end-true__45a07461dbcf.mp3"
+  },
+  {
+   "id": "sq-h2/d4e9eb68d7dc",
+   "who": "籃球社隊長",
+   "text": "嗯。",
+   "file": "sq-h2__d4e9eb68d7dc.mp3"
+  },
+  {
+   "id": "sq-m2/d26559546567",
+   "who": "天文社社長",
+   "text": "我決定了！全擋！Disallow 到底！",
+   "file": "sq-m2__d26559546567.mp3"
+  },
+  {
+   "id": "w1/784e070e9823",
+   "who": "hare",
+   "text": "打擾了！結論先說：我帶了炸雞排，還有，舊公告頁搬家了！",
+   "file": "w1__784e070e9823.mp3"
+  }
+ ]
+}

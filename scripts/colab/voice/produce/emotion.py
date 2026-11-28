@@ -36,6 +36,8 @@ def _mods(emap, speaker, voice_text, npc_name):
             continue
         hits.append(r)
     hits.sort(key=lambda r: r["priority"])
+    suppressed = {x for r in hits for x in r.get("suppresses", [])}  # 例如 hey 命中時不再加 inner_pause（第五輪：句中遲疑停頓會把「哎呀」拖成嘆氣）
+    hits = [r for r in hits if r["id"] not in suppressed]
     return hits[: emap["max_modifiers"]]
 
 

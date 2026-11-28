@@ -2,6 +2,7 @@
 
 輸入（/content）：voice-lines.json、voices_r3.json、speaker_map.json、emotion_map.json、emotion.py、asr_equiv.json、r3_common.py、anchors/<voice_id>.mp3（說話人錨點），
               選用：done.json（本機已有的 id 清單，這些句子不重做）、ids.json（只做這些 id，煙霧測試用）
+第五輪新增：pins.json（人工指定版本，這些 id 不生成）；ids.json 的 "<id>@dot"／"<id>@dian" 是檔名網域的 dot／點對照；speaker_map 的 npcs.<名牌>.f0 覆寫該 NPC 的 F0 區間。
 輸出（/content/produce_out）：
   wav/<sceneId>/<key>.wav ＋ .json    通過守門的音檔與機器指標（每句一個 sidecar）
   failed/<sceneId>/<key>.json         重抽 N 次仍未通過的句子的記錄（沒有 wav；最接近的 take 在 review/）
@@ -80,9 +81,18 @@ def main():
     done_local = set(json.load(open("/content/done.json"))) if os.path.exists("/content/done.json") else set()
     state = json.load(open(f"{OUT}/state.json", encoding="utf-8")) if os.path.exists(f"{OUT}/state.json") else {"lines": {}}
     done_ids = done_local | {i for i, v in state["lines"].items() if v["status"] == "done"}
+    # 人工指定版本（pins.json）：這些句子不生成，由本機 finalize 直接採用指定的音檔
+    pins = {}
+    for d in ("/content", os.path.dirname(os.path.abspath(__file__))):
+        if os.path.exists(f"{d}/pins.json"):
+            pins = {k: v for k, v in json.load(open(f"{d}/pins.json", encoding="utf-8")).items() if not k.startswith("_")}
+            break
+    done_ids |= set(pins)
+    dot_default = cfg.get("dot_style", "dot")
 
-    # ids.json 的項目可以是 "<sceneId>/<key>"，或 "<sceneId>/<key>@<variant>"：用該聲音 voices_r3.json 的 design_variants[variant] 取代基底描述做 A/B 對照
-    #（輸出在 <sceneId>@<variant>/ 底下，不進 manifest；第四輪翔的「偏低沉」聲音描述對照用）
+    # ids.json 的項目可以是 "<sceneId>/<key>"，或 "<sceneId>/<key>@<variant>"：
+    #   variant 是 "dot"／"dian"（第五輪）→ 檔名網域的「.」念成 dot／點（對照用），其餘用該聲音 voices_r3.json 的 design_variants[variant] 取代基底描述做 A/B 對照
+    #（輸出在 <sceneId>@<variant>/ 底下，不進 manifest）
     want = [(i.split("@")[0], (i.split("@") + [None])[1]) for i in sorted(only)] if only is not None else None
     items, unmapped = [], []
     for ln in lines:
@@ -99,14 +109,17 @@ def main():
                 vid = ent["voice"]
             else:
                 vid = smap["speakers"][sp]
-            v = voices[vid]
-            design = v["design"] if tag is None else v["design_variants"][tag]
+            v = dict(voices[vid])
+            if sp == "npc" and ent.get("f0"):
+                v["f0"] = ent["f0"]  # per-NPC 的 F0 區間覆寫（天文社社長），其餘沿用該聲音設定
+            dot_style = {"dot": "dot", "dian": "點"}.get(tag, dot_default)
+            design = v["design"] if tag in (None, "dot", "dian") else v["design_variants"][tag]
             emo, trace = emotion_for(emap, sp, ln["face"], ln["voiceText"], ln.get("name"))
             assert not banned_hits(emo, cfg["banned_words"]), f"{lid} 情緒指令含禁用字眼：{emo}"
-            tts = prep_text(ln["voiceText"])
+            tts = prep_text(ln["voiceText"], dot_style)
             nc = len(norm_text(tts))
             flat = norm_text(ln["voiceText"])
-            items.append({"id": lid, "scene": scene, "key": ln["key"], "variant": tag, "speaker": sp, "npc": ln.get("name"), "voice": vid, "face": ln["face"], "text": ln["text"], "voice_text": ln["voiceText"], "text_tts": tts, "nchar": nc,
+            items.append({"id": lid, "scene": scene, "key": ln["key"], "variant": tag, "speaker": sp, "npc": ln.get("name"), "voice": vid, "gate_voice": v, "dot_style": dot_style, "face": ln["face"], "text": ln["text"], "voice_text": ln["voiceText"], "text_tts": tts, "nchar": nc,
                           "emotion_instruct": emo, "emotion_trace": trace, "instruct": build_instruct(design, accent, emo), "instruct_soft": build_instruct(design, accent, soft_emotion(emap, sp, ln["face"], ln["voiceText"], ln.get("name"))), "soften": False, "cap": dur_cap(gates, nc),
                           "must": [p for p in must_phrases if p in ln["voiceText"]], "catch": any(flat == norm_text(p) for p in must_phrases),
                           "takes": [], "passed": False, "best": None, "fail_takes": []})
@@ -182,7 +195,7 @@ def main():
                 continue
             prog["eval_s"] += time.time() - t1
             emb = m.pop("_emb")
-            ok, fails = gate(m, gates, voices[it["voice"]], it["nchar"], catchphrase=it["catch"], must_have=it["must"])
+            ok, fails = gate(m, gates, it["gate_voice"], it["nchar"], catchphrase=it["catch"], must_have=it["must"])
             m.pop("_hyp_norm", None)
             m.update({"attempt": len(it["takes"]) + 1, "softened": it["soften"], "seed": seed, "passed": ok, "fails": fails, "penalty": round(penalty(m, fails), 2), "center_sim": center_sim(it["voice"], emb)})
             it["takes"].append({"attempt": m["attempt"], "softened": it["soften"], "passed": ok, "fails": fails, "cer": m["cer"], "cer_char": m["cer_char"], "f0": m["f0_median_hz"], "dur": m["duration_s"], "anchor_sim": m["anchor_sim"], "asr": m["asr_text"]})
@@ -237,7 +250,7 @@ def main():
                         new_files.append(f"review/{it['scene']}/{fn}")
                 write_json(f"{rd}/{it['key']}.json", {"id": it["id"], "status": "done" if ok else "failed", "text": it["voice_text"], "text_tts": it["text_tts"], "voice": it["voice"], "kept": kept})
                 new_files.append(f"review/{it['scene']}/{it['key']}.json")
-            side = {k: it[k] for k in ("id", "scene", "key", "variant", "speaker", "npc", "voice", "face", "text", "voice_text", "text_tts", "emotion_instruct", "emotion_trace", "must")}
+            side = {k: it[k] for k in ("id", "scene", "key", "variant", "speaker", "npc", "voice", "face", "text", "voice_text", "text_tts", "emotion_instruct", "emotion_trace", "must", "dot_style")}
             side.update({"anchor": voices[it["voice"]].get("anchor"), "softened": bool(it["best"][2].get("softened")), "status": "done" if ok else "failed", "attempts": len(it["takes"]), "takes": it["takes"], "metrics": m, "sample_rate": sr, "instruct": it["instruct"]})
             write_json(f"{d}/{it['key']}.json", side)
             new_files += ([f"{sub}/{it['scene']}/{it['key']}.wav"] if ok else []) + [f"{sub}/{it['scene']}/{it['key']}.json"]
@@ -273,8 +286,16 @@ def main():
             b["reasons"].update(t["fails"])
     for b in by_voice.values():
         b["reasons"] = dict(b["reasons"])
+    flags = {"english_warn": [], "tail_la_as_le": []}  # 通過的 take 帶這些旗標 → 進人工複核清單（本機 finalize 會從 sidecar 重新彙整）
+    for it in todo:
+        if it["passed"]:
+            mm = it["best"][2]
+            if mm.get("english_warn"):
+                flags["english_warn"].append({"id": it["id"], "warn": mm["english_warn"]})
+            if mm.get("tail_la_as_le"):
+                flags["tail_la_as_le"].append(it["id"])
     elapsed = time.time() - prog["started"]
-    report = {"requested": total_requested, "attempted": len(todo), "passed": prog["done_this_run"], "softened_passed": sum(1 for it in todo if it["passed"] and it["best"][2].get("softened")), "failed": failed, "by_voice": by_voice, "takes": prog["takes"],
+    report = {"review_flags": flags, "pinned_skipped": sorted(pins), "requested": total_requested, "attempted": len(todo), "passed": prog["done_this_run"], "softened_passed": sum(1 for it in todo if it["passed"] and it["best"][2].get("softened")), "failed": failed, "by_voice": by_voice, "takes": prog["takes"],
               "gen_s_per_take": round(prog["gen_s"] / max(1, prog["takes"]), 2), "eval_s_per_take": round(prog["eval_s"] / max(1, prog["takes"]), 2), "takes_per_line": round(prog["takes"] / max(1, len(todo)), 2),
               "elapsed_s": round(elapsed, 1), "load_s": prog.get("load_s"), "unmapped_npc": unmapped, "max_attempts": max_att, "chunk": CHUNK, "gpu": prog.get("gpu"), "precision": tts.precision, "fp32_fallback": tts.fallback_fp32, "batch": batch_n, "free_vram_gb": prog.get("free_vram_gb")}
     write_json(f"{OUT}/report.json", report)
