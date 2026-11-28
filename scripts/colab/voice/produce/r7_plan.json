@@ -1,0 +1,267 @@
+{
+ "version": 7,
+ "token": "SEO",
+ "n_want": 3,
+ "prune_after_rounds": 2,
+ "dot_style": "點",
+ "lines": [
+  {
+   "id": "festival/87befd36491a",
+   "speaker": "rin",
+   "npc": null,
+   "face": "think",
+   "voice": "rin_A",
+   "f0": [
+    170,
+    270
+   ],
+   "text": "SEO 評審白鷺凜講評：索引與標題規範皆已達標。",
+   "voice_text": "SEO 評審白鷺凜講評：索引與標題規範皆已達標。",
+   "current_duration_s": 5.47,
+   "dur_max": 7.54,
+   "dur_basis": {
+    "nchar": 21,
+    "window": 2,
+    "samples": 60,
+    "median_s": 4.71,
+    "factor": 1.6
+   },
+   "kind": "lead_acronym",
+   "max_takes": 9,
+   "schemes": [
+    {
+     "id": "pre",
+     "label": "(a) 前綴「本次的，」再裁切",
+     "src": "本次的，SEO 評審白鷺凜講評：索引與標題規範皆已達標。",
+     "ref": "SEO 評審白鷺凜講評：索引與標題規範皆已達標。",
+     "acro": "comma",
+     "prefix": "本次的，",
+     "trim": true,
+     "lead_ignore": false,
+     "n_want": 3,
+     "emotion": "沉著思考的語氣，語速稍慢，停頓分明。英文縮寫逐字母清楚念出。"
+    },
+    {
+     "id": "um",
+     "label": "(c) 語氣字「嗯，」再裁切",
+     "src": "嗯，SEO 評審白鷺凜講評：索引與標題規範皆已達標。",
+     "ref": "SEO 評審白鷺凜講評：索引與標題規範皆已達標。",
+     "acro": "comma",
+     "prefix": "嗯，",
+     "trim": true,
+     "lead_ignore": false,
+     "n_want": 3,
+     "emotion": "沉著思考的語氣，語速稍慢，停頓分明。英文縮寫逐字母清楚念出。"
+    },
+    {
+     "id": "dash",
+     "label": "(b) S-E-O",
+     "src": "S-E-O 評審白鷺凜講評：索引與標題規範皆已達標。",
+     "ref": "SEO 評審白鷺凜講評：索引與標題規範皆已達標。",
+     "acro": null,
+     "prefix": null,
+     "trim": false,
+     "lead_ignore": false,
+     "n_want": 3,
+     "emotion": "沉著思考的語氣，語速稍慢，停頓分明。英文縮寫逐字母清楚念出。"
+    },
+    {
+     "id": "dots",
+     "label": "(b) S. E. O.",
+     "src": "S. E. O. 評審白鷺凜講評：索引與標題規範皆已達標。",
+     "ref": "SEO 評審白鷺凜講評：索引與標題規範皆已達標。",
+     "acro": null,
+     "prefix": null,
+     "trim": false,
+     "lead_ignore": false,
+     "n_want": 3,
+     "emotion": "沉著思考的語氣，語速稍慢，停頓分明。英文縮寫逐字母清楚念出。"
+    },
+    {
+     "id": "split",
+     "label": "(c) S，E，O（逗號隔開）",
+     "src": "S，E，O 評審白鷺凜講評：索引與標題規範皆已達標。",
+     "ref": "SEO 評審白鷺凜講評：索引與標題規範皆已達標。",
+     "acro": null,
+     "prefix": null,
+     "trim": false,
+     "lead_ignore": false,
+     "n_want": 3,
+     "emotion": "沉著思考的語氣，語速稍慢，停頓分明。英文縮寫逐字母清楚念出。"
+    }
+   ]
+  },
+  {
+   "id": "festival/a100a77df946",
+   "speaker": "rin",
+   "npc": null,
+   "face": "angry",
+   "voice": "rin_A",
+   "f0": [
+    170,
+    270
+   ],
+   "text": "SEO 評審白鷺凜講評：基礎技術與規則，尚未紮穩。",
+   "voice_text": "SEO 評審白鷺凜講評：基礎技術與規則，尚未紮穩。",
+   "current_duration_s": 4.86,
+   "dur_max": 7.54,
+   "dur_basis": {
+    "nchar": 21,
+    "window": 2,
+    "samples": 60,
+    "median_s": 4.71,
+    "factor": 1.6
+   },
+   "kind": "lead_acronym",
+   "max_takes": 9,
+   "schemes": [
+    {
+     "id": "pre",
+     "label": "(a) 前綴「本次的，」再裁切",
+     "src": "本次的，SEO 評審白鷺凜講評：基礎技術與規則，尚未紮穩。",
+     "ref": "SEO 評審白鷺凜講評：基礎技術與規則，尚未紮穩。",
+     "acro": "comma",
+     "prefix": "本次的，",
+     "trim": true,
+     "lead_ignore": false,
+     "n_want": 3,
+     "emotion": "嚴厲而克制的不悅，語氣堅定、咬字有力，語速中等偏穩。英文縮寫逐字母清楚念出。"
+    },
+    {
+     "id": "um",
+     "label": "(c) 語氣字「嗯，」再裁切",
+     "src": "嗯，SEO 評審白鷺凜講評：基礎技術與規則，尚未紮穩。",
+     "ref": "SEO 評審白鷺凜講評：基礎技術與規則，尚未紮穩。",
+     "acro": "comma",
+     "prefix": "嗯，",
+     "trim": true,
+     "lead_ignore": false,
+     "n_want": 3,
+     "emotion": "嚴厲而克制的不悅，語氣堅定、咬字有力，語速中等偏穩。英文縮寫逐字母清楚念出。"
+    },
+    {
+     "id": "dash",
+     "label": "(b) S-E-O",
+     "src": "S-E-O 評審白鷺凜講評：基礎技術與規則，尚未紮穩。",
+     "ref": "SEO 評審白鷺凜講評：基礎技術與規則，尚未紮穩。",
+     "acro": null,
+     "prefix": null,
+     "trim": false,
+     "lead_ignore": false,
+     "n_want": 3,
+     "emotion": "嚴厲而克制的不悅，語氣堅定、咬字有力，語速中等偏穩。英文縮寫逐字母清楚念出。"
+    },
+    {
+     "id": "dots",
+     "label": "(b) S. E. O.",
+     "src": "S. E. O. 評審白鷺凜講評：基礎技術與規則，尚未紮穩。",
+     "ref": "SEO 評審白鷺凜講評：基礎技術與規則，尚未紮穩。",
+     "acro": null,
+     "prefix": null,
+     "trim": false,
+     "lead_ignore": false,
+     "n_want": 3,
+     "emotion": "嚴厲而克制的不悅，語氣堅定、咬字有力，語速中等偏穩。英文縮寫逐字母清楚念出。"
+    },
+    {
+     "id": "split",
+     "label": "(c) S，E，O（逗號隔開）",
+     "src": "S，E，O 評審白鷺凜講評：基礎技術與規則，尚未紮穩。",
+     "ref": "SEO 評審白鷺凜講評：基礎技術與規則，尚未紮穩。",
+     "acro": null,
+     "prefix": null,
+     "trim": false,
+     "lead_ignore": false,
+     "n_want": 3,
+     "emotion": "嚴厲而克制的不悅，語氣堅定、咬字有力，語速中等偏穩。英文縮寫逐字母清楚念出。"
+    }
+   ]
+  },
+  {
+   "id": "festival/af3037071ad0",
+   "speaker": "rin",
+   "npc": null,
+   "face": "smile",
+   "voice": "rin_A",
+   "f0": [
+    170,
+    270
+   ],
+   "text": "SEO 評審白鷺凜講評：爬取順暢、速度優秀、結構嚴謹。",
+   "voice_text": "SEO 評審白鷺凜講評：爬取順暢、速度優秀、結構嚴謹。",
+   "current_duration_s": 5.9,
+   "dur_max": 8.0,
+   "dur_basis": {
+    "nchar": 22,
+    "window": 2,
+    "samples": 51,
+    "median_s": 5.0,
+    "factor": 1.6
+   },
+   "kind": "lead_acronym",
+   "max_takes": 9,
+   "schemes": [
+    {
+     "id": "pre",
+     "label": "(a) 前綴「本次的，」再裁切",
+     "src": "本次的，SEO 評審白鷺凜講評：爬取順暢、速度優秀、結構嚴謹。",
+     "ref": "SEO 評審白鷺凜講評：爬取順暢、速度優秀、結構嚴謹。",
+     "acro": "comma",
+     "prefix": "本次的，",
+     "trim": true,
+     "lead_ignore": false,
+     "n_want": 3,
+     "emotion": "淡淡的笑意，語氣放鬆但仍端正，語速中等。英文縮寫逐字母清楚念出。"
+    },
+    {
+     "id": "um",
+     "label": "(c) 語氣字「嗯，」再裁切",
+     "src": "嗯，SEO 評審白鷺凜講評：爬取順暢、速度優秀、結構嚴謹。",
+     "ref": "SEO 評審白鷺凜講評：爬取順暢、速度優秀、結構嚴謹。",
+     "acro": "comma",
+     "prefix": "嗯，",
+     "trim": true,
+     "lead_ignore": false,
+     "n_want": 3,
+     "emotion": "淡淡的笑意，語氣放鬆但仍端正，語速中等。英文縮寫逐字母清楚念出。"
+    },
+    {
+     "id": "dash",
+     "label": "(b) S-E-O",
+     "src": "S-E-O 評審白鷺凜講評：爬取順暢、速度優秀、結構嚴謹。",
+     "ref": "SEO 評審白鷺凜講評：爬取順暢、速度優秀、結構嚴謹。",
+     "acro": null,
+     "prefix": null,
+     "trim": false,
+     "lead_ignore": false,
+     "n_want": 3,
+     "emotion": "淡淡的笑意，語氣放鬆但仍端正，語速中等。英文縮寫逐字母清楚念出。"
+    },
+    {
+     "id": "dots",
+     "label": "(b) S. E. O.",
+     "src": "S. E. O. 評審白鷺凜講評：爬取順暢、速度優秀、結構嚴謹。",
+     "ref": "SEO 評審白鷺凜講評：爬取順暢、速度優秀、結構嚴謹。",
+     "acro": null,
+     "prefix": null,
+     "trim": false,
+     "lead_ignore": false,
+     "n_want": 3,
+     "emotion": "淡淡的笑意，語氣放鬆但仍端正，語速中等。英文縮寫逐字母清楚念出。"
+    },
+    {
+     "id": "split",
+     "label": "(c) S，E，O（逗號隔開）",
+     "src": "S，E，O 評審白鷺凜講評：爬取順暢、速度優秀、結構嚴謹。",
+     "ref": "SEO 評審白鷺凜講評：爬取順暢、速度優秀、結構嚴謹。",
+     "acro": null,
+     "prefix": null,
+     "trim": false,
+     "lead_ignore": false,
+     "n_want": 3,
+     "emotion": "淡淡的笑意，語氣放鬆但仍端正，語速中等。英文縮寫逐字母清楚念出。"
+    }
+   ]
+  }
+ ]
+}

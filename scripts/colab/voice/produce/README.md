@@ -79,3 +79,28 @@ python3 scripts/colab/voice/produce/apply_picks.py --picks picks.json --dry-run 
 
 - **文字前處理**（`r3_common.prep_text`）：全大寫縮寫（SEO、AEO、GEO、LCP、INP、CLS、FAQ）與 `www` 逐字母展開（`voices_r3.json` 的 `acronym_style`：`space`＝`S E O`、`comma`＝`S、E、O`）；連續驚嘆號 `！！→！`；省略號之後句首殘留的孤立標點移除。拼音 CER 對「著／着」放寬（zhe／zhuo／zhu／zhao）；`cer_detail(..., lead_ignore=True)` 忽略轉寫開頭最多 3 個語氣詞字（哎呀、欸呀…）。
 - 本機測試：`python3 r3/tests_r3_common.py`、`produce/tests_emotion.py`、`tests_produce.py`、`tests_finalize.py`、`tests_r6.py`、`tests_apply_picks.py`、`tests_r6_e2e.py`（約 1.5 分鐘，跑完整離線管線）、`bash r3/tests_colab_session.sh`。
+
+## 第七輪新增（festival 三句句首 SEO）
+
+SEO 在**句首**時 TTS 念成「四歐／思歐／CO」。5 種送字方案比較（`S-E-O`／`S. E. O.`／`S，E，O`，以及「本次的，」「嗯，」前綴再裁切），結果與限制見 `docs/voice-casting.md` §14。
+
+```bash
+python3 scripts/colab/voice/produce/r7_plan.py                      # 產生 r7_plan.json（3 句 × 5 方案，每個 3 個候選）
+PYTHON=<有 numpy／opencc／pypinyin 的 python> COLAB_GPU_FALLBACK=L4,A100,T4 CU_BUDGET=0.5 scripts/colab/voice/produce/run_r7.sh   # → /tmp/seo-journey-audio/voice-r7/{work,cand,index.html 的原料}
+python3 scripts/colab/voice/produce/build_page_r7.py --cand /tmp/seo-journey-audio/voice-r7/cand --out /tmp/seo-journey-audio/voice-r7   # 單檔試聽頁
+python3 scripts/colab/voice/produce/apply_picks.py --picks picks.json --cand /tmp/seo-journey-audio/voice-r7/cand --dry-run              # 驗證；拿掉 --dry-run 才寫入
+# 補跑指定方案（第一次的 pre／um 因為 to16k 漏傳 sr 全部例外）：
+R7_SCHEMES=pre,um R7_TAG=_2 R7_TAKE_OFFSET=100 scripts/colab/voice/produce/run_r7.sh
+```
+
+| 檔案 | 作用 |
+| --- | --- |
+| `r7_plan.py` / `r7_plan.json` | 3 句 × 5 方案的送字、情緒指令（沿用第六輪）、F0／時長上限 |
+| `produce_r7.py` | VM 端：生成 → 裁切方案先 `lead_trim.trim_prefix`（被裁掉的前綴段另做 ASR，含字母＝切到 S）→ 第六輪全部守門＋句首守門（ASR 開頭必須是 SEO）→ 每個方案的成功率統計；一個方案試滿 2 輪都沒有句首念對就放棄；`R7_SCHEMES`／`R7_TAKE_OFFSET` |
+| `../r3/lead_trim.py` | 前綴裁切（numpy only）：靜音間隙偵測、切點在間隙正中央、回報間隙與兩側餘裕 |
+| `finalize_r7.py` | 每句留 3 個最好的候選（通過守門 → 方案成功率 → CER → 說話人；同方案最多 2 個；只收句首念對的），轉 mp3＋`_src`＋`_raw`（裁切前原檔，不去靜音）；合併 `report*.json` |
+| `build_page_r7.py` | 單檔試聽頁：各方案成功率表、每個候選的方案／ASR／裁切點／波形圖／裁切前原檔，可勾選產生 picks.json |
+
+- **正式規則**：`voices_r3.json` 的 `lead_acronym_style: "dash"`（句首的 SEO 寫成 `S-E-O`），`prep_text(…, lead_acro="dash")`；`gate(…, head_token="SEO")` 要求 ASR 開頭是 SEO（`produce.py` 對句首是 SEO 的句子自動帶入）。
+- **driver 的 CU**：生成結束後輪詢 exec 偶爾等滿 90 秒逾時，VM 會多開約 5 分鐘（≈ 0.1 CU），`CU_BUDGET` 要預留。
+- 本機測試：`python3 r3/tests_r3_common.py`、`produce/tests_r7.py`、`produce/tests_produce.py`；第六輪的 `tests_r6.py`／`tests_apply_picks.py`／`tests_produce.py` 在第六輪套用後已改成不依賴「現行 manifest 與 pins 還是第五輪狀態」。

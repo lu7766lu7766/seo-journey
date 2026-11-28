@@ -25,8 +25,10 @@ def check(c, msg):
 
 # ---------------------------------------------------------------- 計畫
 plan = json.load(open(os.path.join(HERE, "r6_plan.json"), encoding="utf-8"))
-r = subprocess.run([sys.executable, os.path.join(HERE, "r6_plan.py"), "--check"], capture_output=True, text=True)
-check(r.returncode == 0, "r6_plan.json 與重算不一致：" + r.stdout + r.stderr[-300:])
+# 第六輪已套用（public/audio/voice/manifest.json 的 19 句時長已經換成新版）→ r6_plan.json 是「生成當時」的凍結紀錄：時長相關欄位（current_duration_s／dur_max／dur_basis）
+# 不再和目前的 manifest 比，其餘（送字方案、情緒指令、F0、分類）仍必須與重算結果一致
+_strip = lambda p: [{k: v for k, v in l.items() if k not in ("current_duration_s", "dur_max", "dur_basis")} for l in p["lines"]]  # noqa: E731
+check(_strip(r6_plan.build_plan()) == _strip(json.load(open(os.path.join(HERE, "r6_plan.json"), encoding="utf-8"))), "r6_plan.json（扣掉時長欄位）與重算不一致")
 cfg = load_json("voices_r3.json")
 lines = r6_plan.lines_by_id()
 man = json.load(open(os.path.join(HERE, "..", "..", "..", "..", "public/audio/voice/manifest.json"), encoding="utf-8"))
@@ -64,15 +66,12 @@ for lid in r6_plan.HEY:
         check("語速從容" not in s["emotion"] and "開心驚喜、輕快明朗、起音俐落" in s["emotion"] or (s["id"] == "yi" and "回憶中帶著疑惑" in s["emotion"] and "語速從容" not in s["emotion"]), f"{lid}/{s['id']}：{s['emotion']}")
         check(s["ref"] == body and s["src"] == {"eiya": "欸呀！", "ya": "呀！", "drop": "", "yi": "咦，"}[s["id"]] + body, f"{lid}/{s['id']} 送字：{s['src']}")
         check(s["lead_ignore"] == (s["id"] != "drop"), "drop 方案用嚴格比對，其餘忽略句首語氣詞")
-# 時長上限：同角色同字數中位數 × 1.6（可由 manifest 重算）
-import statistics
+# 時長上限：同角色同字數中位數 × 1.6（凍結紀錄的內部一致性：dur_max = 中位數 × 1.6、樣本數 ≥ 4；不再用目前的 manifest 重算，見上面的說明）
 for l in plan["lines"]:
     if l["kind"] == "sigh":
         continue
     b = l["dur_basis"]
-    who = lines[l["id"]].get("name") or lines[l["id"]]["speaker"]
-    near = [man[i]["duration"] for i, ln in lines.items() if i != l["id"] and (ln.get("name") or ln["speaker"]) == who and abs(len(norm_text(prep_text(ln["voiceText"], plan["dot_style"]))) - b["nchar"]) <= (b["window"] or 99)]
-    check(abs(statistics.median(near) * 1.6 - l["dur_max"]) < 0.011 and b["samples"] >= 4, f"{l['id']} dur_max 重算：{l['dur_max']} vs {statistics.median(near) * 1.6}")
+    check(abs(b["median_s"] * 1.6 - l["dur_max"]) < 0.02 and b["samples"] >= 4 and b["factor"] == 1.6, f"{l['id']} dur_max 與 dur_basis 一致：{l['dur_max']} vs {b}")
 check(len(plan["style_test_ids"]) == 9 and "w4/5a2482e27e35" not in plan["style_test_ids"], "縮寫樣式 A/B 用 SEO／AEO 句（9 句）")
 
 # ---------------------------------------------------------------- 縮寫樣式的選擇

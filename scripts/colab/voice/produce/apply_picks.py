@@ -15,7 +15,8 @@
 安全：先驗證全部（id 與 key、候選檔存在、pin < 200KB、轉出的成品響度在 −17.5～−16.0 LUFS 且 TP ≤ −2 dBTP）、全部轉進暫存資料夾成功，才一次寫入；任何錯誤 → 結束碼 2、什麼都不寫。
 --dry-run 做完整驗證與轉檔（在暫存資料夾）並列出變更，但不寫入 repo。
 
-用法：python3 apply_picks.py --picks picks.json [--cand /tmp/seo-journey-audio/voice-r6/cand] [--dry-run]
+用法：python3 apply_picks.py --picks picks.json [--cand /tmp/seo-journey-audio/voice-r6/cand | /tmp/seo-journey-audio/voice-r7/cand] [--dry-run]
+      第七輪（festival 三句句首 SEO）的候選清單格式與第六輪相同（另有 round=7、trim、head_asr、raw_file 欄位），只要 --cand 指到 voice-r7/cand 即可；pin 說明與 review_flags 狀態依清單的 round 寫成 r7。
       其餘路徑預設指向 repo（public/audio/voice、scripts/colab/voice/pins、produce/pins.json、produce/review_flags.json、scripts/audio/voice-lines.json）；單元測試用 --public 等參數指到暫存資料夾。
 """
 
@@ -35,6 +36,7 @@ from postprocess_r4 import BAND, TP_MAX, to_mp3  # noqa: E402
 
 PIN_MAX_BYTES = 200_000
 FLAG_LISTS = ("needs_review", "english_warn", "tail_la_as_le")
+ROUND_CN = {6: "六", 7: "七"}
 
 
 def load_json(p):
@@ -69,7 +71,9 @@ def validate(picks, a, lines, tmp):
             errors.append(f"{lid}：key 與 voiceKey 規則不一致（劇本改過？）")
             continue
         if pick == "keep":
-            steps.append({"id": lid, "pick": "keep", "ln": ln})
+            sp = cand_root / lid.split("/")[0] / f"{lid.split('/')[1]}.json"
+            rnd = load_json(sp).get("round", 6) if sp.exists() else 6  # keep 的輪次：候選清單有就用它的，否則第六輪
+            steps.append({"id": lid, "pick": "keep", "ln": ln, "round": rnd})
             continue
         if not (isinstance(pick, str) and pick[:1] == "c" and pick[1:].isdigit()):
             errors.append(f"{lid}：值必須是 'cN' 或 'keep'，不是 {pick!r}")
@@ -103,7 +107,7 @@ def validate(picks, a, lines, tmp):
         if not (BAND[0] <= st["lufs"] <= BAND[1] and st["true_peak_dbtp"] <= TP_MAX):
             errors.append(f"{lid}/{pick}：成品響度 {st['lufs']} LUFS／TP {st['true_peak_dbtp']} dBTP 不在區間")
             continue
-        steps.append({"id": lid, "pick": pick, "ln": ln, "cand": cand, "src": src, "out": out, "stats": st, "scene": sc, "key": key})
+        steps.append({"id": lid, "pick": pick, "ln": ln, "cand": cand, "src": src, "out": out, "stats": st, "scene": sc, "key": key, "round": side.get("round", 6)})
     return errors, warnings, steps
 
 
@@ -111,13 +115,13 @@ def update_flags(flags, steps, pins_file_of):
     """回傳新的 flags（不改傳入物件）。"""
     f = json.loads(json.dumps(flags))
     for s in steps:
-        lid, pick = s["id"], s["pick"]
-        status = "kept_r6" if pick == "keep" else "resolved_r6"
+        lid, pick, rnd = s["id"], s["pick"], s.get("round", 6)
+        status = f"kept_r{rnd}" if pick == "keep" else f"resolved_r{rnd}"
         for kind in FLAG_LISTS:
             for ent in f.get(kind, []):
-                if ent["id"] == lid and not (pick == "keep" and ent.get("status") == "resolved_r6"):  # 已經換版的句子，之後選 keep 不覆寫成 kept（現行版已經是換過的）
+                if ent["id"] == lid and not (pick == "keep" and str(ent.get("status", "")).startswith("resolved_r")):  # 已經換版的句子，之後選 keep 不覆寫成 kept（現行版已經是換過的）
                     ent["status"] = status
-                    ent["r6_pick"] = pick
+                    ent[f"r{rnd}_pick"] = pick
         if pick != "keep":
             ln = s["ln"]
             pinned = [x for x in f.get("pinned", []) if x["id"] != lid]
@@ -129,7 +133,7 @@ def update_flags(flags, steps, pins_file_of):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="套用 picks.json（第六輪補抽）")
     ap.add_argument("--picks", required=True)
-    ap.add_argument("--cand", default="/tmp/seo-journey-audio/voice-r6/cand")
+    ap.add_argument("--cand", default="/tmp/seo-journey-audio/voice-r6/cand", help="候選目錄（含 <scene>/<key>.json 與 _src/）；第七輪用 /tmp/seo-journey-audio/voice-r7/cand。候選清單的 round 欄位決定 pin 的說明與 review_flags 的 status（resolved_r6／resolved_r7）")
     ap.add_argument("--public", default=str(REPO / "public/audio/voice"))
     ap.add_argument("--pins-dir", default=str(HERE.parent / "pins"))
     ap.add_argument("--pins-json", default=str(HERE / "pins.json"))
@@ -167,8 +171,8 @@ def main(argv=None):
             continue
         c, st = s["cand"], s["stats"]
         new_manifest[lid] = {"src": f"/audio/voice/{s['scene']}/{s['key']}.mp3", "duration": st["duration_s"]}
-        new_pins[lid] = {"file": pins_file_of[lid], "who": s["ln"].get("name") or s["ln"]["speaker"], "text": s["ln"]["voiceText"], "reason": f"第六輪補抽：Gemini 實聽挑選 {s['pick']}（方案 {c['scheme']}；ASR「{c['asr_text']}」）",
-                         "source": f"voice-r6/cand/_src/{s['scene']}/{s['key']}__{s['pick']}.mp3", "round": 6, "scheme": c["scheme"]}
+        new_pins[lid] = {"file": pins_file_of[lid], "who": s["ln"].get("name") or s["ln"]["speaker"], "text": s["ln"]["voiceText"], "reason": f"第{ROUND_CN.get(s['round'], s['round'])}輪補抽：Gemini 實聽挑選 {s['pick']}（方案 {c['scheme']}；ASR「{c['asr_text']}」）",
+                         "source": f"voice-r{s['round']}/cand/_src/{s['scene']}/{s['key']}__{s['pick']}.mp3", "round": s["round"], "scheme": c["scheme"]}
         rows.append((lid, s["pick"], c["scheme"], manifest.get(lid, {}).get("duration"), st["duration_s"], f"{st['lufs']} LUFS／{st['true_peak_dbtp']} dBTP"))
     new_flags = update_flags(flags, steps, pins_file_of) if flags else flags
     print(f"{'DRY-RUN：' if a.dry_run else ''}{len(steps)} 句（換版 {sum(1 for r in rows if r[1] != 'keep')}、保留 {sum(1 for r in rows if r[1] == 'keep')}）")

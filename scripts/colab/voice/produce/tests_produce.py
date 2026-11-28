@@ -4,6 +4,8 @@
   * 送進 TTS 的文字（姊→姐、哎呀！、dot／點）、哎呀句的情緒指令（沒有 inner_pause）、r5_ids.json 的每個 id 都存在。
 """
 import json, os, shutil, subprocess, sys, tempfile
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "r3"))
+from r3_common import prep_text  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 R3 = os.path.join(HERE, "..", "r3")
@@ -51,7 +53,8 @@ for lid in ("end-blackhat/d26e92f9e606", "end-hare/6b99d348ea91", "end-true/d3e0
     check("姐" in by[lid]["text_tts"] and "姊" not in by[lid]["text_tts"] and "學姊" in by[lid]["must"], f"{lid} 姊→姐／must：{by[lid]['text_tts']} {by[lid]['must']}")
 # 哎呀：送「哎呀！」，沒有 inner_pause
 hey = [i for i in items if lines[i["id"]]["voiceText"].lstrip("…—「『 ").startswith("哎呀")]
-check(len(hey) == 7, f"哎呀 7 句：{len(hey)}")
+hey_all = [i for i, l in lines.items() if l["voiceText"].lstrip("…—「『 ").startswith("哎呀")]
+check(len(hey_all) == 7 and len(hey) == len([i for i in hey_all if i not in pins]), f"哎呀 7 句（其中已 pin 的不生成）：{len(hey)}／{len(hey_all)}")
 for it in hey:
     check(it["text_tts"].startswith("哎呀！"), f"哎呀！：{it['text_tts']}")
     check("hey" in it["emotion_trace"]["mods"] and "inner_pause" not in it["emotion_trace"]["mods"], f"hey 不加 inner_pause：{it['emotion_trace']}")
@@ -66,7 +69,7 @@ check("robots dot txt" in sb["sq-m2/56a1ad0d4bd4@dot"]["text_tts"] and "robots �
 r5 = json.load(open(HERE + "/r5_ids.json"))
 check(all(i.split("@")[0] in lines for i in r5) and len(r5) == 22, "r5_ids.json")
 sub, _ = dry(r5)
-check(len(sub) == 22, f"r5 乾跑 {len(sub)} 句")
+check(len(sub) == len([i for i in r5 if i.split("@")[0] not in pins]), f"r5 乾跑 {len(sub)} 句（22 句扣掉已 pin 的）")
 # 翔 lowvoice 為正式描述
 cfg = json.load(open(R3 + "/voices_r3.json", encoding="utf-8"))
 V = {v["id"]: v for v in cfg["voices"]}
@@ -79,11 +82,18 @@ check(smap["npcs"]["天文社社長"]["f0"] == [125, 310] and "f0" not in smap["
 # 第六輪：縮寫逐字母展開（voices_r3.json 的 acronym_style）、連續驚嘆號、句首殘留標點、www
 check(cfg["acronym_style"] in ("space", "comma"), "acronym_style")
 for lid in ("festival/87befd36491a", "prologue/b4366dd1deb6", "w4/5a2482e27e35", "sq-r1/17971bceba30", "end-blackhat/9cf492ef3e9d", "end-rin/2a08cbccb4d2", "sq-r3/3a19c7c2b32c"):
-    t = by[lid]["text_tts"]
-    exp = {"festival/87befd36491a": "S、E、O 评审", "prologue/b4366dd1deb6": "A、E、O，是", "w4/5a2482e27e35": "L、C、P；", "sq-r1/17971bceba30": "W、W、W。", "end-blackhat/9cf492ef3e9d": "不行！快把", "end-rin/2a08cbccb4d2": "笨蛋。", "sq-r3/3a19c7c2b32c": "这，这是巡逻"}[lid]
+    t = by[lid]["text_tts"] if lid in by else prep_text(lines[lid]["voiceText"], cfg["dot_style"], cfg["acronym_style"])  # 第六輪套用後，這幾句是 pin（produce.py 不生成）→ 直接用 prep_text 算出「重跑時會送進 TTS 的文字」
+    exp = {"festival/87befd36491a": "S-E-O 评审", "prologue/b4366dd1deb6": "A、E、O，是", "w4/5a2482e27e35": "L、C、P；", "sq-r1/17971bceba30": "W、W、W。", "end-blackhat/9cf492ef3e9d": "不行！快把", "end-rin/2a08cbccb4d2": "笨蛋。", "sq-r3/3a19c7c2b32c": "这，这是巡逻"}[lid]
     check(exp in t and (lid != "end-rin/2a08cbccb4d2" or t.startswith("笨蛋")) and (lid != "sq-r3/3a19c7c2b32c" or t.startswith("这，这")), f"{lid} 送進 TTS：{t}")
 check("AI 灌出" in by["end-blackhat/c7d6f2113e6f"]["text_tts"] and "JSON-LD" in by["sq-m1/c120de437233"]["text_tts"] and "J、S" not in by["sq-m1/c120de437233"]["text_tts"], "AI／JSON-LD 不展開（常見詞，展開後反而不自然）")
 check("F、A、Q" in by["festival/de5778e57ece"]["text_tts"], "FAQ 展開")
+# 第七輪：句首的 SEO 寫成 S-E-O，並加「ASR 開頭必須是 SEO」的守門（voices_r3.json 的 lead_acronym_style）
+check(cfg["lead_acronym_style"] == "dash", "lead_acronym_style = dash")
+seo_lead = [i for i, l in lines.items() if l["voiceText"].lstrip("「『 ").startswith("SEO") and not l["voiceText"].lstrip("「『 ").startswith("SEO、")]
+check({i["id"] for i in items if i["head_token"]} == {i for i in seo_lead if i in by}, f"head_token 只在句首是 SEO 的句子：{sorted(i['id'] for i in items if i['head_token'])}")
+check(all(by[i]["head_token"] == "SEO" and by[i]["text_tts"].startswith("S-E-O ") for i in ("festival/87befd36491a", "festival/a100a77df946", "festival/af3037071ad0")), "festival 三句：S-E-O 開頭、head_token=SEO")
+check(all(i["head_token"] is None for i in items if i["id"] not in seo_lead), "其他句子沒有 head_token")
+check(by["w4/82634510a82b"]["head_token"] is None and "S、E、O" in by["w4/82634510a82b"]["text_tts"], "句中的 SEO 維持 S、E、O、沒有開頭守門") if "w4/82634510a82b" in by else None
 print("OK" if not bad else f"{bad} 個失敗")
 shutil.rmtree(td, ignore_errors=True)
 sys.exit(1 if bad else 0)

@@ -254,5 +254,6 @@
   }
  ],
  "dot_style": "點",
- "acronym_style": "comma"
+ "acronym_style": "comma",
+ "lead_acronym_style": "dash"
 }
