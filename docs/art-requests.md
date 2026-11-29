@@ -1098,32 +1098,36 @@ smiling, smirk, upturned mouth corners, happy expression, cheerful face, looking
 
 ---
 
-### 8.3 2026-11-29：角色表情立繪一致性重繪（索老師 `smile`、星野未來 6 張、白鷺凜 3 張）
+### 8.3 2026-11-29：角色表情立繪一致性重繪（索老師 `smile`、星野未來 6 張、白鷺凜 3 張，含導演二輪驗收精修）
 
 - **日期**：2026-11-29
-- **狀態**：✅ **已完成**（共重繪 10 張，全數通過 `0px` 外框偏移、0 像素 Alpha 差異檢查、`npm run art:check`、`npm run typecheck` 與 `npx vitest run`）
-- **重繪原因**：
-  1. `sensei/smile`（1 張）：舊版左眼半瞇較小、雙眼形狀與開合度不對稱。基準為 `sensei/normal`（並維持與 `sad`／`think` 相同的黑框眼鏡鎖定）。
-  2. `mirai/{angry,blush,happy,sad,smile,surprised}`（6 張）：舊版出現瞳色偏紫／偏黃綠、`happy` 左眼瞳孔變成黃色大星星、`sad` 整臉過度腮紅、`surprised` 眼型偏離與畫風漂移。基準為 `mirai/normal`、`mirai/think`（銀白淡紫漸層長髮、青色星形髮夾、上靛紫下水藍漸層瞳）。
-  3. `rin/{happy,sad,surprised}`（3 張）：舊版相較於 `rin/normal`／`rin/smile` 線條變粗、眼型萌系化（`happy` 紫藍閃亮大眼、`sad` 臉頰怪異漂浮淚滴、`surprised` 瞳孔縮成極小黑點＋大面積臉紅），與韓漫細潔線條與深藍杏眼基準不符。
+- **狀態**：✅ **已完成**（共重繪 10 張，全數通過虹膜 LAB `ΔE < 8`、2× 放大並排檢查、`0px` 外框偏移、0 像素 Alpha 差異、`npm run art:check`、`npm run typecheck` 與 `npx vitest run`）
+- **重繪與二輪精修原因**：
+  1. `sensei/smile`（1 張）：舊版左眼半瞇較小、雙眼形狀與開合度不對稱。第一輪重繪即通過驗收（與 `normal`／`sad`／`think` 共用精準鏡框鎖定），二輪保持不動。
+  2. `mirai/{angry,blush,happy,sad,smile,surprised}`（6 張）：舊版瞳色漂移、星星眼與錯誤大腮紅；初版重繪後經 2× 放大驗收發現 6 張虹膜均比 `normal` 深暗（`ΔE = 10.80–21.68`），且 `angry` 左瀏海有灰線、`sad` 略顯想睡。
+  3. `rin/{happy,sad,surprised}`（3 張）：舊版粗描邊與怪淚滴／針孔瞳；初版重繪後經 2× 放大驗收發現瞳孔偏平塗亮藍（`sad` `ΔE = 23.79`、`surprised` `ΔE = 19.76`）、`surprised` 右眼偏小不對稱、`sad` 眼神偏生氣。
 - **執行環境、模型與授權**：
-  - **執行環境**：Google Colab L4 GPU（22.0 GB VRAM，獨立設定檔與 session `expr-redraw`，完成後已停機確認 0 殘留 session），實際花費 **1.92 compute units**（`264.74 -> 262.82` CU）。
-  - **模型**：`cagliostrolab/animagine-xl-4.0`（Hugging Face 公開模型，`diffusers 0.42.1` `AutoPipelineForInpainting` fp16 + `EulerAncestralDiscreteScheduler`，全程未使用任何存取權杖／token）。
-  - **授權**：**CreativeML Open RAIL++-M**（`openrail++`，繼承自 Stable Diffusion XL 1.0，允許商業使用；遵守條款不產生違法或侵害內容）。
-- **工作流程與重點調整**：
-  1. 以各角色 `normal.webp` 為唯一母圖，在中性灰底裁切臉部 `360×360` 區塊並 Lanczos 放大至 `1024×1024`（`sensei` `(120,60,480,420)`、`mirai` `(110,50,470,410)`、`rin` `(100,50,460,410)`）。
-  2. 製作保護眼鏡框、鼻樑、鼻尖、瀏海與外輪廓的局部羽化遮罩（`sensei` 延續 `sad`/`think` 的鏡框鎖定；`mirai`/`rin` 依有無腮紅區分 `std`/`blush`/`happy`/`sad` 遮罩）。
-  3. 歷經 4 輪生成與逐輪聯絡表審查（R1 60 張 → R2 60 張縮短提示詞至 CLIP ≤76 tokens 並定案 `sensei/smile` → R3 54 張校正 `mirai` 藍紫水藍漸層瞳色與 `rin` 正藍色瞳並定案 `mirai` 5 張與 `rin/happy` → R4 20 張修正 `rin/sad`、`rin/surprised` 暖膚色唇並拋光 `mirai/surprised`）。
-  4. 以羽化遮罩貼回原版 `normal.webp`（保留原始 Alpha 通道），經 `node scripts/process-art.mjs` 產出 `600×1000` 透明 WebP（品質 `0.88`）。
-- **最終採用參數與檔案大小**：
-  - `public/art/sensei/smile.webp`：R2 `c1`（`strength=0.64`, `seed=1011`, `guidance=6.8`），64,416 bytes，`0px` 偏移
-  - `public/art/mirai/angry.webp`：R3 `c2`（`strength=0.60`, `seed=1702`, `guidance=6.6`），79,102 bytes，`0px` 偏移
-  - `public/art/mirai/blush.webp`：R3 `c1`（`strength=0.56`, `seed=2701`, `guidance=6.6`），79,216 bytes，`0px` 偏移
-  - `public/art/mirai/happy.webp`：R3 `c1`（`strength=0.58`, `seed=3401`, `guidance=6.6`），79,184 bytes，`0px` 偏移
-  - `public/art/mirai/sad.webp`：R3 `c2`（`strength=0.58`, `seed=4702`, `guidance=6.6`），79,152 bytes，`0px` 偏移
-  - `public/art/mirai/smile.webp`：R3 `c2`（`strength=0.56`, `seed=5702`, `guidance=6.6`），79,242 bytes，`0px` 偏移
-  - `public/art/mirai/surprised.webp`：R4 `c2`（`strength=0.62`, `seed=6712`, `guidance=6.8`），78,998 bytes，`0px` 偏移
-  - `public/art/rin/happy.webp`：R3 `c3`（`strength=0.58`, `seed=7801`, `guidance=6.5`），52,778 bytes，`0px` 偏移
-  - `public/art/rin/sad.webp`：R4 `c5`（`strength=0.66`, `seed=8311`, `guidance=6.6`），52,684 bytes，`0px` 偏移
-  - `public/art/rin/surprised.webp`：R4 `c4`（`strength=0.64`, `seed=9212`, `guidance=6.8`），52,534 bytes，`0px` 偏移
-- **離線審查頁**：`/tmp/seo-journey-art/expr-review.html`（內嵌 100 張 base64 圖片，含全表情一覽與「基準／舊圖／新圖」全身與臉部放大對比）。
+  - **執行環境**：Google Colab L4 GPU（22.0 GB VRAM，獨立設定檔，session `expr-redraw` 與 `expr-redraw-v2` 均已於完成後 `colab stop` 停機確認 0 殘留 session）。
+    - 一輪（R1–R4）：`264.74 -> 262.82`，花費 **1.92 compute units**。
+    - 二輪（R5，待外部 `voice-clone` 釋放 GPU 後執行 32 張）：等待輪詢期間因帳號另有執行中 session 而扣除部分餘額，實際釋放空閒起算為 `262.19 -> 261.89`，本批 GPU 生成花費約 **0.30 compute units**（兩輪自身花費合計約 **2.22 CU**，遠低於 4.0 CU 上限）。
+  - **模型與授權（均為公開模型，全程未使用任何 token）**：
+    - `cagliostrolab/animagine-xl-4.0`（`diffusers 0.42.1` `AutoPipelineForInpainting` fp16 + `EulerAncestralDiscreteScheduler`）— **CreativeML Open RAIL++-M**（`openrail++`，允許商業使用）。
+    - `h94/IP-Adapter`（`sdxl_models/ip-adapter-plus_sdxl_vit-h.safetensors` + `models/image_encoder`）— **Apache License 2.0**（允許商業使用）。
+- **二輪精修流程（風格鎖定＋虹膜忠實度控制）**：
+  1. 以各角色 `normal.webp` 臉部 `360×360 -> 1024×1024` 裁切圖同時作為 `AutoPipelineForInpainting` 基底與 **IP-Adapter-Plus 風格參考圖**（`ip_scale = 0.38–0.45`）。
+  2. 對已滿意表情結構的 5 張（`mirai/{blush,happy,smile,surprised}`、`rin/happy`）直接於本機執行 **CIE LAB 色彩匹配＋原圖虹膜精準移植（LAB + TX）**，完整還原 `normal` 虹膜漸層、黑瞳孔與亮白高光，僅由新圖眼瞼自然遮擋上下緣。
+  3. 對待修正表情的 4 張（`mirai/angry`、`mirai/sad`、`rin/sad`、`rin/surprised`）設計針對性遮罩（`mirai_angry_clean` 鎖定左側銀白瀏海像素避免雜線、`mirai_sad_full`/`rin_sad_full` 開放內挑八字眉區與垂眼角、`rin_full_surprised` 開放 3/4 透視對稱大眼），在 L4 以 IP-Adapter 生成每張 8 候選（共 32 張），挑選最貼合情緒與對稱度之候選後同樣套用 **LAB + TX 虹膜移植**，經 `node scripts/process-art.mjs` 產出 `600×1000` 透明 WebP（品質 `0.88`）。
+- **最終採用參數、檔案大小與虹膜 LAB `ΔE`（對照各角色 `normal.webp`，目標 `< 8`）**：
+  - `public/art/sensei/smile.webp`：R2 `c1`（`strength=0.64`, `seed=1011`, `guidance=6.8`），`64,416` bytes，`0px` 偏移（一輪定稿通過）
+  - `public/art/mirai/angry.webp`：R5 IP-Adapter `c1`（`strength=0.56`, `seed=1111`, `ip=0.45` + LAB/TX），`79,136` bytes，`0px` 偏移，**`ΔE = 0.74`**
+  - `public/art/mirai/blush.webp`：R3 `c1`（`strength=0.56`, `seed=2701`）+ 本機 LAB/TX，`78,664` bytes，`0px` 偏移，**`ΔE = 1.75`**
+  - `public/art/mirai/happy.webp`：R3 `c1`（`strength=0.58`, `seed=3401`）+ 本機 LAB/TX，`78,722` bytes，`0px` 偏移，**`ΔE = 1.51`**
+  - `public/art/mirai/sad.webp`：R5 IP-Adapter `c5`（`strength=0.72`, `seed=4311`, `ip=0.38` + LAB/TX），`79,136` bytes，`0px` 偏移，**`ΔE = 1.19`**
+  - `public/art/mirai/smile.webp`：R3 `c2`（`strength=0.56`, `seed=5702`）+ 本機 LAB/TX，`78,662` bytes，`0px` 偏移，**`ΔE = 0.62`**
+  - `public/art/mirai/surprised.webp`：R4 `c2`（`strength=0.62`, `seed=6712`）+ 本機 LAB/TX，`78,574` bytes，`0px` 偏移，**`ΔE = 0.99`**
+  - `public/art/rin/happy.webp`：R3 `c3`（`strength=0.58`, `seed=7801`）+ 本機 LAB/TX，`52,376` bytes，`0px` 偏移，**`ΔE = 2.65`**
+  - `public/art/rin/sad.webp`：R5 IP-Adapter `c5`（`strength=0.72`, `seed=8311`, `ip=0.40` + LAB/TX），`52,626` bytes，`0px` 偏移，**`ΔE = 2.05`**
+  - `public/art/rin/surprised.webp`：R5 IP-Adapter `c7`（`strength=0.66`, `seed=9312`, `ip=0.45` + LAB/TX），`52,516` bytes，`0px` 偏移，**`ΔE = 2.24`**
+- **2× 放大並排與離線審查頁**：
+  - 2× 並排圖：`/tmp/seo-journey-art/v2/sheets/compare_2x_mirai.png`、`/tmp/seo-journey-art/v2/sheets/compare_2x_rin.png`
+  - 離線審查頁：`/tmp/seo-journey-art/expr-review.html`（內嵌 100 張 base64 圖片，含全表情總覽、2× 臉部放大與「基準／舊圖／新圖」`ΔE` 檢驗）。
