@@ -1,0 +1,1057 @@
+{
+ "char": "kuro",
+ "crop": [
+  100,
+  175,
+  460,
+  535
+ ],
+ "face_zoom": [
+  130,
+  170,
+  400,
+  440
+ ],
+ "bases": {
+  "normal": "public/art/kuro/normal.webp",
+  "sad": "public/art/kuro/sad.webp"
+ },
+ "iris": {
+  "mode": "gray",
+  "windows": [
+   [
+    206,
+    274,
+    250,
+    312
+   ],
+   [
+    296,
+    270,
+    342,
+    308
+   ]
+  ],
+  "lum": [
+   58,
+   125
+  ],
+  "max_chroma": 45
+ },
+ "masks": {
+  "kuro_shock": {
+   "base": "normal",
+   "add": [
+    [
+     "ellipse",
+     194,
+     258,
+     258,
+     314
+    ],
+    [
+     "ellipse",
+     284,
+     258,
+     352,
+     312
+    ],
+    [
+     "ellipse",
+     234,
+     356,
+     324,
+     412
+    ]
+   ],
+   "protect": [
+    [
+     "polygon",
+     [
+      [
+       244,
+       252
+      ],
+      [
+       298,
+       252
+      ],
+      [
+       298,
+       274
+      ],
+      [
+       289,
+       284
+      ],
+      [
+       295,
+       296
+      ],
+      [
+       303,
+       306
+      ],
+      [
+       305,
+       313
+      ],
+      [
+       286,
+       309
+      ],
+      [
+       268,
+       301
+      ],
+      [
+       256,
+       293
+      ],
+      [
+       250,
+       284
+      ],
+      [
+       244,
+       270
+      ]
+     ]
+    ],
+    [
+     "polygon",
+     [
+      [
+       240,
+       298
+      ],
+      [
+       262,
+       298
+      ],
+      [
+       252,
+       316
+      ]
+     ]
+    ],
+    [
+     "rect",
+     0,
+     0,
+     600,
+     250
+    ]
+   ]
+  },
+  "kuro_shock_sweat": {
+   "base": "normal",
+   "add": [
+    [
+     "ellipse",
+     194,
+     258,
+     258,
+     314
+    ],
+    [
+     "ellipse",
+     284,
+     258,
+     352,
+     312
+    ],
+    [
+     "ellipse",
+     234,
+     356,
+     324,
+     412
+    ],
+    [
+     "ellipse",
+     212,
+     316,
+     252,
+     356
+    ]
+   ],
+   "protect": [
+    [
+     "polygon",
+     [
+      [
+       244,
+       252
+      ],
+      [
+       298,
+       252
+      ],
+      [
+       298,
+       274
+      ],
+      [
+       289,
+       284
+      ],
+      [
+       295,
+       296
+      ],
+      [
+       303,
+       306
+      ],
+      [
+       305,
+       313
+      ],
+      [
+       286,
+       309
+      ],
+      [
+       268,
+       301
+      ],
+      [
+       256,
+       293
+      ],
+      [
+       250,
+       284
+      ],
+      [
+       244,
+       270
+      ]
+     ]
+    ],
+    [
+     "polygon",
+     [
+      [
+       240,
+       298
+      ],
+      [
+       262,
+       298
+      ],
+      [
+       252,
+       316
+      ]
+     ]
+    ],
+    [
+     "rect",
+     0,
+     0,
+     600,
+     250
+    ]
+   ]
+  },
+  "kuro_smug_mouth": {
+   "base": "normal",
+   "add": [
+    [
+     "ellipse",
+     238,
+     356,
+     332,
+     406
+    ],
+    [
+     "ellipse",
+     300,
+     342,
+     338,
+     372
+    ]
+   ],
+   "protect": [
+    [
+     "rect",
+     0,
+     0,
+     600,
+     340
+    ],
+    [
+     "rect",
+     236,
+     340,
+     296,
+     354
+    ]
+   ]
+  },
+  "kuro_smug_full": {
+   "base": "normal",
+   "add": [
+    [
+     "ellipse",
+     238,
+     356,
+     332,
+     406
+    ],
+    [
+     "ellipse",
+     300,
+     342,
+     338,
+     372
+    ],
+    [
+     "ellipse",
+     198,
+     270,
+     254,
+     310
+    ],
+    [
+     "ellipse",
+     286,
+     266,
+     350,
+     306
+    ]
+   ],
+   "protect": [
+    [
+     "polygon",
+     [
+      [
+       244,
+       252
+      ],
+      [
+       298,
+       252
+      ],
+      [
+       298,
+       274
+      ],
+      [
+       289,
+       284
+      ],
+      [
+       295,
+       296
+      ],
+      [
+       303,
+       306
+      ],
+      [
+       305,
+       313
+      ],
+      [
+       286,
+       309
+      ],
+      [
+       268,
+       301
+      ],
+      [
+       256,
+       293
+      ],
+      [
+       250,
+       284
+      ],
+      [
+       244,
+       270
+      ]
+     ]
+    ],
+    [
+     "polygon",
+     [
+      [
+       240,
+       298
+      ],
+      [
+       262,
+       298
+      ],
+      [
+       252,
+       316
+      ]
+     ]
+    ],
+    [
+     "rect",
+     0,
+     0,
+     600,
+     250
+    ],
+    [
+     "rect",
+     236,
+     310,
+     296,
+     354
+    ]
+   ]
+  },
+  "kuro_sad_fix": {
+   "base": "sad",
+   "add": [
+    [
+     "ellipse",
+     286,
+     266,
+     350,
+     306
+    ],
+    [
+     "ellipse",
+     244,
+     314,
+     292,
+     356
+    ]
+   ],
+   "protect": [
+    [
+     "rect",
+     0,
+     0,
+     600,
+     250
+    ],
+    [
+     "polygon",
+     [
+      [
+       244,
+       252
+      ],
+      [
+       298,
+       252
+      ],
+      [
+       298,
+       274
+      ],
+      [
+       289,
+       284
+      ],
+      [
+       270,
+       290
+      ],
+      [
+       256,
+       283
+      ],
+      [
+       250,
+       270
+      ]
+     ]
+    ]
+   ]
+  },
+  "shock_eyes": {
+   "base": "normal",
+   "add": [
+    [
+     "ellipse",
+     194,
+     258,
+     258,
+     314
+    ],
+    [
+     "ellipse",
+     284,
+     258,
+     352,
+     312
+    ]
+   ],
+   "protect": [
+    [
+     "polygon",
+     [
+      [
+       244,
+       252
+      ],
+      [
+       298,
+       252
+      ],
+      [
+       298,
+       274
+      ],
+      [
+       289,
+       284
+      ],
+      [
+       295,
+       296
+      ],
+      [
+       303,
+       306
+      ],
+      [
+       305,
+       313
+      ],
+      [
+       286,
+       309
+      ],
+      [
+       268,
+       301
+      ],
+      [
+       256,
+       293
+      ],
+      [
+       250,
+       284
+      ],
+      [
+       244,
+       270
+      ]
+     ]
+    ],
+    [
+     "polygon",
+     [
+      [
+       240,
+       298
+      ],
+      [
+       262,
+       298
+      ],
+      [
+       252,
+       316
+      ]
+     ]
+    ],
+    [
+     "rect",
+     0,
+     0,
+     600,
+     250
+    ]
+   ]
+  },
+  "shock_eyes_hi": {
+   "base": "normal",
+   "add": [
+    [
+     "ellipse",
+     192,
+     248,
+     260,
+     314
+    ],
+    [
+     "ellipse",
+     282,
+     248,
+     352,
+     312
+    ]
+   ],
+   "protect": [
+    [
+     "polygon",
+     [
+      [
+       244,
+       252
+      ],
+      [
+       298,
+       252
+      ],
+      [
+       298,
+       274
+      ],
+      [
+       289,
+       284
+      ],
+      [
+       295,
+       296
+      ],
+      [
+       303,
+       306
+      ],
+      [
+       305,
+       313
+      ],
+      [
+       286,
+       309
+      ],
+      [
+       268,
+       301
+      ],
+      [
+       256,
+       293
+      ],
+      [
+       250,
+       284
+      ],
+      [
+       244,
+       270
+      ]
+     ]
+    ],
+    [
+     "polygon",
+     [
+      [
+       240,
+       298
+      ],
+      [
+       262,
+       298
+      ],
+      [
+       252,
+       316
+      ]
+     ]
+    ],
+    [
+     "rect",
+     0,
+     0,
+     600,
+     240
+    ]
+   ]
+  },
+  "shock_mouth": {
+   "base": "normal",
+   "add": [
+    [
+     "ellipse",
+     234,
+     356,
+     324,
+     412
+    ]
+   ],
+   "protect": [
+    [
+     "rect",
+     0,
+     0,
+     600,
+     340
+    ]
+   ]
+  },
+  "shock_sweat": {
+   "base": "normal",
+   "add": [
+    [
+     "ellipse",
+     304,
+     298,
+     346,
+     342
+    ]
+   ],
+   "protect": [
+    [
+     "rect",
+     0,
+     0,
+     600,
+     250
+    ]
+   ]
+  },
+  "kuro_sad_fix2": {
+   "base": "sad",
+   "add": [
+    [
+     "ellipse",
+     286,
+     266,
+     350,
+     306
+    ],
+    [
+     "ellipse",
+     234,
+     306,
+     296,
+     362
+    ]
+   ],
+   "protect": [
+    [
+     "rect",
+     0,
+     0,
+     600,
+     250
+    ],
+    [
+     "polygon",
+     [
+      [
+       244,
+       252
+      ],
+      [
+       298,
+       252
+      ],
+      [
+       298,
+       274
+      ],
+      [
+       289,
+       284
+      ],
+      [
+       270,
+       290
+      ],
+      [
+       256,
+       283
+      ],
+      [
+       250,
+       270
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ "rounds": {
+  "r1": [
+   {
+    "expr": "shock",
+    "mask": "kuro_shock",
+    "init": "normal",
+    "ip": "normal",
+    "ip_scale": 0.38,
+    "guidance": 6.6,
+    "steps": 30,
+    "prompt": "shocked startled expression, both eyes wide open symmetrical, normal-sized grey irises small black pupils, raised eyebrows, small open mouth gasp, 1boy, dark grey-blue hair, grey eyes, clean thin lineart, soft cel shading",
+    "neg": "green eyes, blue eyes, brown eyes, thick outlines, blurry, lowres, asymmetrical eyes, uneven eyes, deformed mouth, tiny pupils, blush, angry, smile",
+    "strengths": [
+     0.66,
+     0.74,
+     0.82
+    ],
+    "seeds": [
+     101,
+     102
+    ]
+   },
+   {
+    "expr": "shock",
+    "mask": "kuro_shock",
+    "init": "normal",
+    "ip": "normal",
+    "ip_scale": 0.38,
+    "guidance": 6.6,
+    "steps": 30,
+    "prompt": "shocked face, eyes wide open both equal size, round grey irises with highlights, eyebrows raised high, mouth open in surprise showing teeth and tongue, 1boy, dark grey-blue hair, grey eyes, clean thin lineart, soft cel shading",
+    "neg": "green eyes, blue eyes, brown eyes, thick outlines, blurry, lowres, asymmetrical eyes, uneven eyes, deformed mouth, tiny pupils, pinprick pupils, blush, angry, smile",
+    "strengths": [
+     0.7,
+     0.78
+    ],
+    "seeds": [
+     111,
+     112
+    ]
+   },
+   {
+    "expr": "shock",
+    "mask": "kuro_shock_sweat",
+    "init": "normal",
+    "ip": "normal",
+    "ip_scale": 0.38,
+    "guidance": 6.6,
+    "steps": 30,
+    "prompt": "shocked startled expression, both eyes wide open symmetrical, normal-sized grey irises small black pupils, raised eyebrows, open mouth, single sweat drop on cheek, 1boy, dark grey-blue hair, grey eyes, clean thin lineart, soft cel shading",
+    "neg": "green eyes, blue eyes, brown eyes, thick outlines, blurry, lowres, asymmetrical eyes, uneven eyes, deformed mouth, tiny pupils, blush, angry, smile, many sweat drops",
+    "strengths": [
+     0.68,
+     0.76
+    ],
+    "seeds": [
+     121,
+     122
+    ]
+   },
+   {
+    "expr": "smug",
+    "mask": "kuro_smug_mouth",
+    "init": "normal",
+    "ip": "normal",
+    "ip_scale": 0.38,
+    "guidance": 6.6,
+    "steps": 30,
+    "prompt": "smug smirk, one corner of mouth raised, closed lips with slight teeth showing, confident cocky expression, 1boy, dark grey-blue hair, grey eyes, clean thin lineart, soft cel shading",
+    "neg": "green eyes, blue eyes, brown eyes, thick outlines, blurry, lowres, asymmetrical eyes, uneven eyes, deformed mouth, wide grin, big teeth, open mouth, symmetrical smile, blush",
+    "strengths": [
+     0.6,
+     0.7,
+     0.8
+    ],
+    "seeds": [
+     201,
+     202
+    ]
+   },
+   {
+    "expr": "smug",
+    "mask": "kuro_smug_full",
+    "init": "normal",
+    "ip": "normal",
+    "ip_scale": 0.38,
+    "guidance": 6.6,
+    "steps": 30,
+    "prompt": "smug smirk, one corner of mouth raised, slightly narrowed confident eyes, half-lidded cocky look, subtle teeth, 1boy, dark grey-blue hair, grey eyes, clean thin lineart, soft cel shading",
+    "neg": "green eyes, blue eyes, brown eyes, thick outlines, blurry, lowres, asymmetrical eyes, uneven eyes, deformed mouth, wide grin, big teeth, open mouth, symmetrical smile, blush, closed eyes",
+    "strengths": [
+     0.62,
+     0.72,
+     0.8
+    ],
+    "seeds": [
+     211,
+     212
+    ]
+   },
+   {
+    "expr": "smug",
+    "mask": "kuro_smug_full",
+    "init": "normal",
+    "ip": "normal",
+    "ip_scale": 0.38,
+    "guidance": 6.6,
+    "steps": 30,
+    "prompt": "cocky smug face, asymmetrical smirk with right side of mouth lifted, one eyebrow slightly raised, narrowed eyes, no teeth, 1boy, dark grey-blue hair, grey eyes, clean thin lineart, soft cel shading",
+    "neg": "green eyes, blue eyes, brown eyes, thick outlines, blurry, lowres, asymmetrical eyes, uneven eyes, deformed mouth, wide grin, big teeth, open mouth, blush, closed eyes",
+    "strengths": [
+     0.66,
+     0.76
+    ],
+    "seeds": [
+     221,
+     222
+    ]
+   },
+   {
+    "expr": "sad",
+    "mask": "kuro_sad_fix",
+    "init": "sad",
+    "ip": "sad",
+    "ip_scale": 0.38,
+    "guidance": 6.6,
+    "steps": 30,
+    "prompt": "sad expression, grey eyes with dark pupils, clean straight nose bridge line, 1boy, dark grey-blue hair, grey eyes, clean thin lineart, soft cel shading",
+    "neg": "green eyes, blue eyes, brown eyes, thick outlines, blurry, lowres, asymmetrical eyes, uneven eyes, deformed mouth, green pupils, teal eyes, broken nose line, smile, angry",
+    "strengths": [
+     0.5,
+     0.6,
+     0.7,
+     0.78
+    ],
+    "seeds": [
+     301,
+     302
+    ]
+   }
+  ],
+  "r2": [
+   {
+    "expr": "shockeyes",
+    "mask": "shock_eyes",
+    "init": "normal",
+    "ip": "normal",
+    "ip_scale": 0.2,
+    "guidance": 6.8,
+    "steps": 30,
+    "prompt": "shocked, wide open eyes, both eyes round and equal size, large grey irises, small black pupils, sanpaku, raised eyebrows, 1boy, dark grey-blue hair, grey eyes, clean thin lineart, soft cel shading",
+    "neg": "angry, furrowed brows, frown, narrowed eyes, half-closed eyes, squint, asymmetrical eyes, tiny pupils, pinprick pupils, thick outlines, blurry, lowres, green eyes, blue eyes",
+    "strengths": [
+     0.88,
+     0.95,
+     1.0
+    ],
+    "seeds": [
+     401,
+     402
+    ]
+   },
+   {
+    "expr": "shockeyes",
+    "mask": "shock_eyes_hi",
+    "init": "normal",
+    "ip": "normal",
+    "ip_scale": 0.2,
+    "guidance": 6.8,
+    "steps": 30,
+    "prompt": "shocked, wide open eyes, both eyes round and equal size, large grey irises, small black pupils, sanpaku, raised eyebrows, 1boy, dark grey-blue hair, grey eyes, clean thin lineart, soft cel shading",
+    "neg": "angry, furrowed brows, frown, narrowed eyes, half-closed eyes, squint, asymmetrical eyes, tiny pupils, pinprick pupils, thick outlines, blurry, lowres, green eyes, blue eyes",
+    "strengths": [
+     0.88,
+     0.95,
+     1.0
+    ],
+    "seeds": [
+     411,
+     412
+    ]
+   },
+   {
+    "expr": "shockeyes",
+    "mask": "shock_eyes_hi",
+    "init": "normal",
+    "ip": "normal",
+    "ip_scale": 0.3,
+    "guidance": 6.8,
+    "steps": 30,
+    "prompt": "shocked, wide open eyes, both eyes round and equal size, large grey irises, small black pupils, raised eyebrows, 1boy, dark grey-blue hair, grey eyes, clean thin lineart, soft cel shading",
+    "neg": "angry, furrowed brows, frown, narrowed eyes, half-closed eyes, squint, asymmetrical eyes, tiny pupils, pinprick pupils, thick outlines, blurry, lowres, green eyes, blue eyes",
+    "strengths": [
+     0.95
+    ],
+    "seeds": [
+     421,
+     422
+    ]
+   },
+   {
+    "expr": "shockmouth",
+    "mask": "shock_mouth",
+    "init": "normal",
+    "ip": "normal",
+    "ip_scale": 0.3,
+    "guidance": 6.8,
+    "steps": 30,
+    "prompt": "shocked, small open mouth gasp, upper teeth visible, natural lips, no tongue, 1boy, dark grey-blue hair, grey eyes, clean thin lineart, soft cel shading",
+    "neg": "tongue out, smile, grin, thick outlines, blurry, lowres, fangs, huge mouth",
+    "strengths": [
+     0.72,
+     0.84
+    ],
+    "seeds": [
+     431,
+     432,
+     433
+    ]
+   },
+   {
+    "expr": "shocksweat",
+    "mask": "shock_sweat",
+    "init": "normal",
+    "ip": "normal",
+    "ip_scale": 0.3,
+    "guidance": 6.8,
+    "steps": 30,
+    "prompt": "single sweat drop on cheek, sweatdrop, 1boy, dark grey-blue hair, grey eyes, clean thin lineart, soft cel shading",
+    "neg": "blush, many drops, tears, thick outlines, blurry, lowres",
+    "strengths": [
+     0.8,
+     0.92
+    ],
+    "seeds": [
+     441,
+     442,
+     443
+    ]
+   },
+   {
+    "expr": "sad",
+    "mask": "kuro_sad_fix2",
+    "init": "sad",
+    "ip": "sad",
+    "ip_scale": 0.3,
+    "guidance": 6.8,
+    "steps": 30,
+    "prompt": "sad expression, grey eyes, thin clean nose bridge line, smooth skin, 1boy, dark grey-blue hair, grey eyes, clean thin lineart, soft cel shading",
+    "neg": "green eyes, teal eyes, thick black stroke on face, broken nose line, smile, angry, thick outlines, blurry, lowres",
+    "strengths": [
+     0.88,
+     0.95
+    ],
+    "seeds": [
+     501,
+     502,
+     503,
+     504
+    ]
+   },
+   {
+    "expr": "smug",
+    "mask": "kuro_smug_mouth",
+    "init": "normal",
+    "ip": "normal",
+    "ip_scale": 0.38,
+    "guidance": 6.8,
+    "steps": 30,
+    "prompt": "smug smirk, one corner of mouth raised high, lips closed, slight teeth showing at the corner, 1boy, dark grey-blue hair, grey eyes, clean thin lineart, soft cel shading",
+    "neg": "wide grin, big teeth, open mouth, symmetrical smile, blush, thick outlines, blurry, lowres",
+    "strengths": [
+     0.7,
+     0.8
+    ],
+    "seeds": [
+     601,
+     602,
+     603
+    ]
+   }
+  ]
+ }
+}

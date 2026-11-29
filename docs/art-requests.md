@@ -1131,3 +1131,23 @@ smiling, smirk, upturned mouth corners, happy expression, cheerful face, looking
 - **2× 放大並排與離線審查頁**：
   - 2× 並排圖：`/tmp/seo-journey-art/v2/sheets/compare_2x_mirai.png`、`/tmp/seo-journey-art/v2/sheets/compare_2x_rin.png`
   - 離線審查頁：`/tmp/seo-journey-art/expr-review.html`（內嵌 100 張 base64 圖片，含全表情總覽、2× 臉部放大與「基準／舊圖／新圖」`ΔE` 檢驗）。
+
+### 8.4 2026-11-29：翔（`kuro`）`shock`、`smug` 表情立繪修正＋`sad` 修正候選
+
+- **日期**：2026-11-29
+- **狀態**：✅ **`shock`、`smug` 已替換**；`sad` 另產修正候選（**未覆蓋** `public/art/kuro/sad.webp`，待使用者決定）。`npm run art:check` 71/71、`npm run typecheck`、`npx vitest run`（301 項）全過。
+- **瑕疵與處理**（基準：`kuro/normal.webp`；以 normal 為底只重畫臉，帽子、頭髮、身體、外輪廓與 Alpha 全部沿用 normal）：
+  1. `shock`：舊圖右眼變巨大白眼＋小點瞳孔、左眼近乎正常、嘴巴左側糊成一團黑、整臉紅暈偏雜。新版把眼、嘴、汗滴拆成三個遮罩，各取最佳候選分區合成：兩眼一致睜大、瞳孔與灰瞳正常大小、眉毛上揚、嘴張成自然驚訝口型（露上排牙、無舌頭）、保留一顆汗滴、無紅暈。
+  2. `smug`：舊圖咧嘴太寬且歪、牙齒畫法怪。新版只重畫嘴：閉口、單邊嘴角上揚的壞笑；眼神沿用 normal（銳利微瞇）。
+  3. `sad`（使用者未點名）：舊圖鼻樑有一條孤立斷線、畫面右眼虹膜偏綠。以現有 sad 為底只重畫右眼與鼻樑，產出候選 `/tmp/seo-journey-art/kuro/sad_candidate.webp`：鼻樑改成連貫細線＋白色高光、右眼虹膜改回灰色；缺點是鼻頭陰影變淡。是否採用待使用者決定，採用的話把它複製成 `public/art/kuro/sad.webp` 即可（沿用 sad 原外框，已驗證 0 偏移）。
+- **執行環境、模型與授權（均為公開模型，全程未使用任何 token）**：
+  - Google Colab L4（session `kuro-redraw`，已 `colab stop`、`colab sessions` 確認 0 殘留）。兩批共 78 張候選（r1 38 張廣掃、r2 40 張針對性重跑；r2 第一次因 `colab exec` 無限期卡住而中止，驅動腳本已加硬逾時＋重試，重開 session 後完成）。
+  - **花費約 0.79 CU**（帳號餘額 `259.03 -> 258.24`，含載入與等待；預算上限 1.5 CU）。
+  - `cagliostrolab/animagine-xl-4.0`（CreativeML Open RAIL++-M，可商用）＋`h94/IP-Adapter` SDXL Plus（Apache-2.0）。
+- **最終採用參數**：
+  - `shock`：眼 `shock_eyes_hi`（`strength=0.95`、`seed=411`、`ip=0.20`；IP 調低是因為 normal 的怒目會把表情拉回去）＋嘴 `shock_mouth`（`strength=0.84`、`seed=433`、`ip=0.30`）＋汗滴 `shock_sweat`（`strength=0.80`、`seed=441`、`ip=0.30`），合成順序汗滴→嘴→眼；虹膜用手動橢圓（`228,301,10,11.5;316,299.5,10,11.5`）做 LAB 匹配。`48,138` bytes，**`0px` 偏移、Alpha 差異 `0`、虹膜 `ΔE = 1.7`**（轉 WebP 後以自動偵測量測；合成當下 0.48）。
+  - `smug`：`kuro_smug_mouth`（`strength=0.80`、`seed=601`、`ip=0.38`），眼睛逐像素沿用 normal。`47,740` bytes，**`0px` 偏移、Alpha 差異 `0`、虹膜 `ΔE = 0.24`**。
+  - `sad` 候選：`kuro_sad_fix2`（`strength=0.95`、`seed=504`、`ip=0.30`），`43,588` bytes，對照原 sad `0px` 偏移、Alpha 差異 `0`、虹膜 `ΔE = 6.6`（< 8）。
+- **還不滿意的地方**：`smug` 沒有露齒（可選項）、眼睛沒有再瞇一點（沿用 normal）；`shock` 汗滴顏色偏膚色、不夠透亮；`sad` 候選鼻頭陰影變淡。
+- **可重用管線**：整理在 `scripts/colab/art/`（`README.md` 有用法、參數與遮罩作法），規格檔 `specs/kuro.json`；`.claude/skills/seo-journey-director/references/art.md` 已指向它。
+- **審查頁與並排圖**：離線審查頁 `/tmp/seo-journey-art/kuro/review_單檔版.html`（圖片全部 base64 內嵌，含 normal、舊 shock／smug／sad、新 shock／smug、sad 候選、驗收數據與 2× 並排）；2× 並排圖 `/tmp/seo-journey-art/kuro/verify/compare_2x.png`。
