@@ -1,0 +1,683 @@
+{
+ "_note": "複製模式試產（第一階段）的選句。每句 CANDIDATES 個候選：前兩個 temperature 0.9（預設）、第三個 0.7（比較取樣溫度對一致性與咬字的影響）。",
+ "candidates": 3,
+ "temperatures": [
+  0.9,
+  0.9,
+  0.7
+ ],
+ "lines": [
+  {
+   "id": "date-hare-1/d39dedad0e1f",
+   "voice": "hare_D",
+   "why": "激動＋口頭禪「結論先說」",
+   "tags": [
+    "驚嘆"
+   ],
+   "nchar": 12,
+   "text": "結論先說：今天要吃遍整條街！"
+  },
+  {
+   "id": "sq-h1/787f9eccd394",
+   "voice": "hare_D",
+   "why": "低落（難過）＋驚嘆號",
+   "tags": [
+    "驚嘆"
+   ],
+   "nchar": 15,
+   "text": "但網站搜不到食譜。一個字都搜不到！"
+  },
+  {
+   "id": "sq-h3/3c3d6efd7991",
+   "voice": "hare_D",
+   "why": "低落、短平句",
+   "tags": [],
+   "nchar": 10,
+   "text": "八千字。我自己都看不完。"
+  },
+  {
+   "id": "sq-h3/f7077a263e08",
+   "voice": "hare_D",
+   "why": "短句＋驚嘆",
+   "tags": [
+    "短句",
+    "驚嘆"
+   ],
+   "nchar": 4,
+   "text": "老師！偷聽！"
+  },
+  {
+   "id": "sq-h2/8de0b4140742",
+   "voice": "hare_D",
+   "why": "低落短句（省略號開頭）",
+   "tags": [
+    "短句"
+   ],
+   "nchar": 5,
+   "text": "……嗯。我試試看。"
+  },
+  {
+   "id": "festival/cd5395a6398d",
+   "voice": "hare_D",
+   "why": "句首 AEO＋口頭禪",
+   "tags": [
+    "句首縮寫",
+    "縮寫",
+    "驚嘆"
+   ],
+   "nchar": 18,
+   "text": "AEO 評審夏川晴講評：結論先說，超級清楚！"
+  },
+  {
+   "id": "sq-h3/54c85f070d54",
+   "voice": "hare_D",
+   "why": "含 FAQ 的問句",
+   "tags": [
+    "縮寫",
+    "驚嘆"
+   ],
+   "nchar": 22,
+   "text": "對了！聽說加 FAQ 標記，搜尋結果會跳出一排問答框？"
+  },
+  {
+   "id": "w4/82634510a82b",
+   "voice": "hare_D",
+   "why": "句中 SEO（引號內）",
+   "tags": [
+    "縮寫",
+    "驚嘆"
+   ],
+   "nchar": 21,
+   "text": "我還替它寫了圖片說明：「社團 社辦 網站 SEO 最強」！"
+  },
+  {
+   "id": "end-hare/6b99d348ea91",
+   "voice": "hare_D",
+   "why": "長句：低落轉激動、含「學姊」",
+   "tags": [
+    "驚嘆"
+   ],
+   "nchar": 27,
+   "text": "雨夜你去找凜學姊了吧？我有看到你的傘。……但結論是，現在你在這裡！"
+  },
+  {
+   "id": "w2/982258f73931",
+   "voice": "hare_D",
+   "why": "驚喜＋省略號停頓",
+   "tags": [
+    "驚嘆"
+   ],
+   "nchar": 19,
+   "text": "我自己都嚇到！……答案先給，細節後補，原來這麼爽！"
+  },
+  {
+   "id": "festival/87befd36491a",
+   "voice": "rin_A",
+   "why": "句首 SEO（festival 三句之一）",
+   "tags": [
+    "句首縮寫",
+    "縮寫"
+   ],
+   "nchar": 21,
+   "text": "SEO 評審白鷺凜講評：索引與標題規範皆已達標。"
+  },
+  {
+   "id": "festival/a100a77df946",
+   "voice": "rin_A",
+   "why": "句首 SEO（festival 三句之一，嚴肅語氣）",
+   "tags": [
+    "句首縮寫",
+    "縮寫"
+   ],
+   "nchar": 21,
+   "text": "SEO 評審白鷺凜講評：基礎技術與規則，尚未紮穩。"
+  },
+  {
+   "id": "festival/af3037071ad0",
+   "voice": "rin_A",
+   "why": "句首 SEO（festival 三句之一）",
+   "tags": [
+    "句首縮寫",
+    "縮寫"
+   ],
+   "nchar": 22,
+   "text": "SEO 評審白鷺凜講評：爬取順暢、速度優秀、結構嚴謹。"
+  },
+  {
+   "id": "date-rin-2/edbc07d0b912",
+   "voice": "rin_A",
+   "why": "低落、說理",
+   "tags": [],
+   "nchar": 19,
+   "text": "會長不能出錯。一個錯字，大家就不再相信公告。"
+  },
+  {
+   "id": "end-rin/5adca69f913d",
+   "voice": "rin_A",
+   "why": "激動（害羞辯解）",
+   "tags": [
+    "驚嘆"
+   ],
+   "nchar": 14,
+   "text": "我、我沒有臉紅！是夕陽！夕陽的問題！"
+  },
+  {
+   "id": "date-rin-3/9747da8ad654",
+   "voice": "rin_A",
+   "why": "短句（省略號開頭）",
+   "tags": [
+    "短句"
+   ],
+   "nchar": 2,
+   "text": "……謝謝。"
+  },
+  {
+   "id": "end-blackhat/8258a8a74158",
+   "voice": "rin_A",
+   "why": "憤怒短句",
+   "tags": [
+    "短句",
+    "驚嘆"
+   ],
+   "nchar": 4,
+   "text": "禁止販售！"
+  },
+  {
+   "id": "w4/20a89ba76282",
+   "voice": "rin_A",
+   "why": "含 LCP 的長說明句",
+   "tags": [
+    "縮寫"
+   ],
+   "nchar": 29,
+   "text": "大圖要壓縮並寫寬高才不亂跳；首屏主圖別延遲載入，才不拖慢 LCP。"
+  },
+  {
+   "id": "sq-r3/64d2c16fabea",
+   "voice": "rin_A",
+   "why": "含 CLS 的思考句",
+   "tags": [
+    "縮寫"
+   ],
+   "nchar": 18,
+   "text": "還有：照片一載入，文字就往下彈。那是 CLS。"
+  },
+  {
+   "id": "sq-r3/9dc0951d8f4f",
+   "voice": "rin_A",
+   "why": "低落、書名號與數字",
+   "tags": [],
+   "nchar": 22,
+   "text": "……《青葉街角貓咪觀察日記》。寫了三年。讀者，大約八個。"
+  },
+  {
+   "id": "end-mirai/7bf5bc0f6d87",
+   "voice": "mirai_A",
+   "why": "口頭禪「已讀取」＋省略號",
+   "tags": [],
+   "nchar": 14,
+   "text": "已讀取。……不對。這不是讀取。是……收到了。"
+  },
+  {
+   "id": "festival/e30d0f29ba97",
+   "voice": "mirai_A",
+   "why": "句首 GEO",
+   "tags": [
+    "句首縮寫",
+    "縮寫"
+   ],
+   "nchar": 23,
+   "text": "GEO 評審星野未來講評：原創資料、來源可信、實體明確。"
+  },
+  {
+   "id": "w5/986cba77533b",
+   "voice": "mirai_A",
+   "why": "含 GEO 的長說明句",
+   "tags": [
+    "縮寫"
+   ],
+   "nchar": 27,
+   "text": "進入 GEO 課程。生成式搜尋會綜合多個來源寫答案，並附上引用。"
+  },
+  {
+   "id": "w5/fc4c78d802f8",
+   "voice": "mirai_A",
+   "why": "同時含 AEO 與 GEO",
+   "tags": [
+    "縮寫"
+   ],
+   "nchar": 28,
+   "text": "答案先行，人類好讀，機器也更容易讀對。這是 AEO 與 GEO 的交集。"
+  },
+  {
+   "id": "date-mirai-3/e90d799a5f9e",
+   "voice": "mirai_A",
+   "why": "驚訝（句首驚嘆號）",
+   "tags": [
+    "驚嘆"
+   ],
+   "nchar": 12,
+   "text": "！這是……非常高規格的引用承諾。"
+  },
+  {
+   "id": "sq-m2/91a8d556abce",
+   "voice": "mirai_A",
+   "why": "短句",
+   "tags": [
+    "短句"
+   ],
+   "nchar": 4,
+   "text": "推論正確。"
+  },
+  {
+   "id": "date-mirai-2/a0e7ca0d826c",
+   "voice": "mirai_A",
+   "why": "極短疑問（省略號開頭）",
+   "tags": [
+    "短句"
+   ],
+   "nchar": 1,
+   "text": "……我？"
+  },
+  {
+   "id": "sq-m3/bde2097f91ff",
+   "voice": "mirai_A",
+   "why": "低落、自我懷疑",
+   "tags": [],
+   "nchar": 20,
+   "text": "根據我的資料……我不知道，自己是原創，還是複製品。"
+  },
+  {
+   "id": "w6/9777bf482eab",
+   "voice": "mirai_A",
+   "why": "低落＋停頓",
+   "tags": [],
+   "nchar": 22,
+   "text": "數據只能告訴我這些。……還有，我有點不安。這個，沒有資料。"
+  },
+  {
+   "id": "end-mirai/616f8bb7bcb3",
+   "voice": "mirai_A",
+   "why": "開心、少見的情緒起伏",
+   "tags": [],
+   "nchar": 23,
+   "text": "我保存了這個紀錄。這是第一次，我為「別人的引用」而高興。"
+  },
+  {
+   "id": "prologue/fc7a18fe0010",
+   "voice": "sensei_A",
+   "why": "含 SEO（句中）",
+   "tags": [
+    "縮寫"
+   ],
+   "nchar": 25,
+   "text": "把網站想成一本書。SEO，是讓它進圖書館的目錄，被找得到。"
+  },
+  {
+   "id": "sq-h3/74f108eb2500",
+   "voice": "sensei_A",
+   "why": "含 FAQ",
+   "tags": [
+    "縮寫"
+   ],
+   "nchar": 18,
+   "text": "做 FAQ 的價值，是內容結構清楚，方便回答。"
+  },
+  {
+   "id": "end-bad/b34a1db30bb3",
+   "voice": "sensei_A",
+   "why": "低落（道歉）",
+   "tags": [],
+   "nchar": 15,
+   "text": "抱歉啊。是我這個顧問，沒有撐到最後。"
+  },
+  {
+   "id": "end-normal/18e14c7cefda",
+   "voice": "sensei_A",
+   "why": "激動（舉杯）",
+   "tags": [
+    "驚嘆"
+   ],
+   "nchar": 16,
+   "text": "幹得好！這杯咖啡，敬我們活下來的社辦！"
+  },
+  {
+   "id": "sq-h3/6b4d759ccad0",
+   "voice": "sensei_A",
+   "why": "短句",
+   "tags": [
+    "短句"
+   ],
+   "nchar": 5,
+   "text": "別太晚回家。"
+  },
+  {
+   "id": "w1/14e450eed1dc",
+   "voice": "sensei_A",
+   "why": "檔名 robots.txt",
+   "tags": [],
+   "nchar": 22,
+   "text": "robots.txt 是社辦門口的「謝絕參觀」牌子。"
+  },
+  {
+   "id": "prologue/a6619acf8198",
+   "voice": "sensei_A",
+   "why": "自我介紹、長句",
+   "tags": [],
+   "nchar": 24,
+   "text": "歡迎來到網站研究社。我是顧問索千尋，咖啡續杯中，請見諒。"
+  },
+  {
+   "id": "w2/79c14d022a95",
+   "voice": "sensei_A",
+   "why": "長句、比喻",
+   "tags": [],
+   "nchar": 28,
+   "text": "想像你去買珍珠奶茶，店員先聊三分鐘天氣，才告訴你「半糖少冰好了」。"
+  },
+  {
+   "id": "end-blackhat/62a21f83deac",
+   "voice": "kuro_A",
+   "why": "激動（驚慌）",
+   "tags": [
+    "驚嘆"
+   ],
+   "nchar": 18,
+   "text": "連我的備用網域也被一起拔掉了！我錯了啦！"
+  },
+  {
+   "id": "end-blackhat/d26e92f9e606",
+   "voice": "kuro_A",
+   "why": "低落、含「學姊」",
+   "tags": [],
+   "nchar": 15,
+   "text": "可是學姊，我明明說過：流量就是正義……"
+  },
+  {
+   "id": "sq-x1/55212c7ea264",
+   "voice": "kuro_A",
+   "why": "短句（省略號開頭）",
+   "tags": [],
+   "nchar": 6,
+   "text": "……第二十七個了。"
+  },
+  {
+   "id": "sq-x1/b878f9eeb5a7",
+   "voice": "kuro_A",
+   "why": "短句（省略號開頭）",
+   "tags": [
+    "短句"
+   ],
+   "nchar": 3,
+   "text": "……我家的。"
+  },
+  {
+   "id": "sq-x1/d04c42b75ed0",
+   "voice": "kuro_A",
+   "why": "含 AI 縮寫的激動句",
+   "tags": [
+    "驚嘆"
+   ],
+   "nchar": 26,
+   "text": "三號餐，AI 一天產出五百頁！再送「借知名大站的子目錄掛廣告」！"
+  },
+  {
+   "id": "sq-x1/ee9ededa8a0d",
+   "voice": "kuro_A",
+   "why": "低落短句",
+   "tags": [],
+   "nchar": 10,
+   "text": "這一題，我自己，答不出來。"
+  },
+  {
+   "id": "w4/32120da6f63c",
+   "voice": "kuro_A",
+   "why": "招牌台詞、激動",
+   "tags": [
+    "驚嘆"
+   ],
+   "nchar": 26,
+   "text": "流量就是正義！萬能流量包：千條外連加五百頁 AI 文，保證第一！"
+  },
+  {
+   "id": "sq-x1/b8530c8fe863",
+   "voice": "kuro_A",
+   "why": "長句：停頓＋驚嘆",
+   "tags": [
+    "驚嘆"
+   ],
+   "nchar": 18,
+   "text": "今天收攤！……別誤會，是我自己想收，下次還要比！"
+  },
+  {
+   "id": "w6/df285d5d5fad",
+   "voice": "kuro_A",
+   "why": "低落、反省",
+   "tags": [],
+   "nchar": 15,
+   "text": "一直騙演算法，最後被淘汰的，是自己。"
+  },
+  {
+   "id": "sq-m1/0795a06ff22c",
+   "voice": "npc_woman_A",
+   "why": "「哎呀」開頭＋數字",
+   "tags": [
+    "哎呀"
+   ],
+   "nchar": 13,
+   "text": "哎呀，好孩子。先抄這行：1982。"
+  },
+  {
+   "id": "sq-m1/cb6530dfb4af",
+   "voice": "npc_woman_A",
+   "why": "「哎呀」開頭（目前是 pin）",
+   "tags": [
+    "哎呀"
+   ],
+   "nchar": 12,
+   "text": "哎呀，我明明記得，是 1982。"
+  },
+  {
+   "id": "sq-m1/c4dc84c8a3b7",
+   "voice": "npc_woman_A",
+   "why": "「哎呀」開頭、破折號收尾",
+   "tags": [
+    "哎呀"
+   ],
+   "nchar": 12,
+   "text": "哎呀，真有禮貌。孩子，你看這個——"
+  },
+  {
+   "id": "sq-m1/d9cbb0adbecc",
+   "voice": "npc_woman_A",
+   "why": "「哎呀」開頭（目前是 pin）",
+   "tags": [
+    "哎呀"
+   ],
+   "nchar": 13,
+   "text": "哎呀，這下我敢抬頭見老同事了。"
+  },
+  {
+   "id": "sq-m1/5147698e70c6",
+   "voice": "npc_woman_A",
+   "why": "省略號停頓的問句",
+   "tags": [],
+   "nchar": 13,
+   "text": "那些寫錯的舊頁……全部下架，行嗎？"
+  },
+  {
+   "id": "sq-m1/2c585eda8c72",
+   "voice": "npc_woman_A",
+   "why": "年長者口吻",
+   "tags": [],
+   "nchar": 14,
+   "text": "第一屆畢業生，現在都當阿公了呢。"
+  },
+  {
+   "id": "sq-m1/94f5ea052995",
+   "voice": "npc_woman_A",
+   "why": "長句、數字與地址",
+   "tags": [],
+   "nchar": 23,
+   "text": "標準答案：青葉學園、1982、青葉區青葉路四段 12 號。"
+  },
+  {
+   "id": "sq-m1/9ee689072998",
+   "voice": "npc_woman_A",
+   "why": "數字（1985）",
+   "tags": [],
+   "nchar": 16,
+   "text": "新生演講稿寫：青葉創校於 1985 年。"
+  },
+  {
+   "id": "sq-h1/b3480cbb034f",
+   "voice": "npc_girl_A",
+   "why": "含英文單字 Recipe",
+   "tags": [],
+   "nchar": 18,
+   "text": "我想加 Recipe 標記，讓機器讀懂食譜。"
+  },
+  {
+   "id": "sq-h1/0d9937c65df9",
+   "voice": "npc_girl_A",
+   "why": "含 alt 的問句",
+   "tags": [],
+   "nchar": 20,
+   "text": "頁面邊緣有一圈麵粉花紋，純裝飾。alt 要寫嗎？"
+  },
+  {
+   "id": "sq-h1/57502ddd7e70",
+   "voice": "npc_girl_A",
+   "why": "問句",
+   "tags": [],
+   "nchar": 17,
+   "text": "加了標記，搜尋結果就會出現食譜卡片嗎？"
+  },
+  {
+   "id": "sq-h1/04617c763eca",
+   "voice": "npc_girl_A",
+   "why": "俏皮短句",
+   "tags": [],
+   "nchar": 10,
+   "text": "松露？社費只買得起麵粉。"
+  },
+  {
+   "id": "sq-h1/21feb97a2e09",
+   "voice": "npc_girl_A",
+   "why": "短句",
+   "tags": [],
+   "nchar": 10,
+   "text": "限時三分鐘。麵團，不等人。"
+  },
+  {
+   "id": "sq-h1/5cb46dde78a6",
+   "voice": "npc_girl_A",
+   "why": "極短句",
+   "tags": [],
+   "nchar": 9,
+   "text": "有。三級。你吃的是二級。"
+  },
+  {
+   "id": "sq-h1/5aa566f12c99",
+   "voice": "npc_girl_A",
+   "why": "含「妳」（送進 TTS 改成「你」）",
+   "tags": [],
+   "nchar": 11,
+   "text": "妳的聲音，剛好讓麵團醒了。"
+  },
+  {
+   "id": "sq-h1/5660334d0a84",
+   "voice": "npc_girl_A",
+   "why": "含引號搜尋詞",
+   "tags": [],
+   "nchar": 15,
+   "text": "但同學搜「奶油餅乾 食譜」，找不到我們。"
+  },
+  {
+   "id": "sq-h2/d4e9eb68d7dc",
+   "voice": "npc_boy_A",
+   "why": "「嗯。」（極短、目前是 pin）",
+   "tags": [
+    "短句"
+   ],
+   "nchar": 1,
+   "text": "嗯。"
+  },
+  {
+   "id": "sq-h2/c079448d054d",
+   "voice": "npc_boy_A",
+   "why": "短句（省略號開頭）",
+   "tags": [
+    "短句"
+   ],
+   "nchar": 3,
+   "text": "……搜不到。"
+  },
+  {
+   "id": "sq-h2/aa1d3d3f23f4",
+   "voice": "npc_boy_A",
+   "why": "短句（省略號開頭）",
+   "tags": [
+    "短句"
+   ],
+   "nchar": 3,
+   "text": "……不然呢。"
+  },
+  {
+   "id": "sq-h2/275fe0fc0025",
+   "voice": "npc_boy_A",
+   "why": "兩個字",
+   "tags": [
+    "短句"
+   ],
+   "nchar": 2,
+   "text": "櫻丘。"
+  },
+  {
+   "id": "sq-h2/f44af9f90f92",
+   "voice": "npc_boy_A",
+   "why": "四段短語",
+   "tags": [],
+   "nchar": 7,
+   "text": "妳翻譯，很吵。但，準。"
+  },
+  {
+   "id": "sq-m2/fa2b4dfb0eed",
+   "voice": "npc_boy_A",
+   "why": "激動（天文社社長）",
+   "tags": [
+    "驚嘆"
+   ],
+   "nchar": 18,
+   "text": "宇宙都向我們敞開了，這些訪客是怎麼回事！"
+  },
+  {
+   "id": "sq-m2/4f5bf4196c6f",
+   "voice": "npc_boy_A",
+   "why": "激動＋英文 Disallow",
+   "tags": [
+    "驚嘆"
+   ],
+   "nchar": 12,
+   "text": "連月亮也 Disallow！"
+  },
+  {
+   "id": "sq-m2/e21e090ffdce",
+   "voice": "npc_boy_A",
+   "why": "激動、長句",
+   "tags": [
+    "驚嘆"
+   ],
+   "nchar": 17,
+   "text": "結論！筆記要被引用，照片集別被拿去訓練！"
+  },
+  {
+   "id": "sq-m2/639fe91f7e1b",
+   "voice": "npc_boy_A",
+   "why": "含 GPTBot／OpenAI 的問句",
+   "tags": [],
+   "nchar": 23,
+   "text": "所以日誌上寫「GPTBot」的，不一定是 OpenAI？"
+  }
+ ]
+}

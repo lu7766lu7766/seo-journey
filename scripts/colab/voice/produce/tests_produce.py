@@ -82,7 +82,7 @@ check(smap["npcs"]["天文社社長"]["f0"] == [125, 310] and "f0" not in smap["
 # 第六輪：縮寫逐字母展開（voices_r3.json 的 acronym_style）、連續驚嘆號、句首殘留標點、www
 check(cfg["acronym_style"] in ("space", "comma"), "acronym_style")
 for lid in ("festival/87befd36491a", "prologue/b4366dd1deb6", "w4/5a2482e27e35", "sq-r1/17971bceba30", "end-blackhat/9cf492ef3e9d", "end-rin/2a08cbccb4d2", "sq-r3/3a19c7c2b32c"):
-    t = by[lid]["text_tts"] if lid in by else prep_text(lines[lid]["voiceText"], cfg["dot_style"], cfg["acronym_style"])  # 第六輪套用後，這幾句是 pin（produce.py 不生成）→ 直接用 prep_text 算出「重跑時會送進 TTS 的文字」
+    t = by[lid]["text_tts"] if lid in by else prep_text(lines[lid]["voiceText"], cfg["dot_style"], cfg["acronym_style"], cfg.get("lead_acronym_style"))  # 第六輪套用後，這幾句是 pin（produce.py 不生成）→ 直接用 prep_text 算出「重跑時會送進 TTS 的文字」
     exp = {"festival/87befd36491a": "S-E-O 评审", "prologue/b4366dd1deb6": "A、E、O，是", "w4/5a2482e27e35": "L、C、P；", "sq-r1/17971bceba30": "W、W、W。", "end-blackhat/9cf492ef3e9d": "不行！快把", "end-rin/2a08cbccb4d2": "笨蛋。", "sq-r3/3a19c7c2b32c": "这，这是巡逻"}[lid]
     check(exp in t and (lid != "end-rin/2a08cbccb4d2" or t.startswith("笨蛋")) and (lid != "sq-r3/3a19c7c2b32c" or t.startswith("这，这")), f"{lid} 送進 TTS：{t}")
 check("AI 灌出" in by["end-blackhat/c7d6f2113e6f"]["text_tts"] and "JSON-LD" in by["sq-m1/c120de437233"]["text_tts"] and "J、S" not in by["sq-m1/c120de437233"]["text_tts"], "AI／JSON-LD 不展開（常見詞，展開後反而不自然）")
@@ -91,7 +91,9 @@ check("F、A、Q" in by["festival/de5778e57ece"]["text_tts"], "FAQ 展開")
 check(cfg["lead_acronym_style"] == "dash", "lead_acronym_style = dash")
 seo_lead = [i for i, l in lines.items() if l["voiceText"].lstrip("「『 ").startswith("SEO") and not l["voiceText"].lstrip("「『 ").startswith("SEO、")]
 check({i["id"] for i in items if i["head_token"]} == {i for i in seo_lead if i in by}, f"head_token 只在句首是 SEO 的句子：{sorted(i['id'] for i in items if i['head_token'])}")
-check(all(by[i]["head_token"] == "SEO" and by[i]["text_tts"].startswith("S-E-O ") for i in ("festival/87befd36491a", "festival/a100a77df946", "festival/af3037071ad0")), "festival 三句：S-E-O 開頭、head_token=SEO")
+# festival 三句第七輪已套用成 pin（produce.py 不生成）→ 直接用 prep_text 算出「重跑時會送進 TTS 的文字」；不在 pin 時才檢查 head_token
+for i in ("festival/87befd36491a", "festival/a100a77df946", "festival/af3037071ad0"):
+    check(prep_text(lines[i]["voiceText"], cfg["dot_style"], cfg["acronym_style"], cfg["lead_acronym_style"]).startswith("S-E-O ") and (i in pins or by[i]["head_token"] == "SEO"), f"{i} 句首 SEO：S-E-O 開頭（pin 時不生成）")
 check(all(i["head_token"] is None for i in items if i["id"] not in seo_lead), "其他句子沒有 head_token")
 check(by["w4/82634510a82b"]["head_token"] is None and "S、E、O" in by["w4/82634510a82b"]["text_tts"], "句中的 SEO 維持 S、E、O、沒有開頭守門") if "w4/82634510a82b" in by else None
 print("OK" if not bad else f"{bad} 個失敗")
