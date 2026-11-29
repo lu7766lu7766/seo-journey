@@ -54,7 +54,7 @@ description: seo-journey（《直到你找到我》）的導演工作手冊：�
   - 報告寫到 `gemini_review.md`，挑選結果存成 `picks.json`（`{"scene/key":"c1"}`）。
   - 數字只當輔助：CER 0 也可能念錯，例如「做 FAQ」被念成「作為 F一Q」時 CER 仍是 0。
 - **圖片**：我自己看。
-  - 用 PIL 把基準圖和新圖的臉部裁切放大 2 倍並排（venv：見 §5），逐張比對瞳色、眼型、線條、對稱、雜訊。
+  - 用 PIL 把基準圖和新圖的臉部裁切放大 2 倍並排（venv 見 §5），逐張比對瞳色、眼型、線條、對稱、雜訊。
   - 要求子代理附上客觀數據，例如虹膜 LAB ΔE（< 8）、外框 0px 偏移、Alpha 0 差異。
 - **驗收沒過就退回**：用 `t3_thread_send` 送回同一個子代理（保留 context、同一個 worktree），寫具體問題與建議修法，並追加預算上限。反覆到通過。
 - 主觀素材（音色、表情）在我驗收後，再給使用者審查頁做最後確認。
@@ -75,12 +75,12 @@ description: seo-journey（《直到你找到我》）的導演工作手冊：�
 - `npm run e2e`：完整通關。
 - `node e2e/voice.mjs --preview`：語音 e2e。
 - `npm run art:check`：71/71。
-- Python 測試：`scripts/colab/voice/{r3,produce,clone}/tests_*.py`，用 venv `/private/tmp/claude-501/-Users-lu7766-Documents-work-Jac-seo-journey/492aa21c-ec0a-46a2-b4b5-56193c54b90b/scratchpad/venv-r4/bin/python`（numpy、pypinyin、opencc、soundfile、pillow）。venv 不見了就重建。
+- Python 測試：`scripts/colab/voice/{r3,produce,clone}/tests_*.py`，系統 Python 缺套件（PIL 架構也不符），在 scratchpad 建 venv：`python3 -m venv <scratchpad>/venv && <scratchpad>/venv/bin/pip install numpy pypinyin opencc-python-reimplemented soundfile pillow`。
 - `bash scripts/colab/voice/r3/tests_colab_session.sh`
 
 ## 6. 硬性規則
 
-- Hugging Face token 在 `/Users/lu7766/.t3/userdata/secrets/files/56a029f4eb08a6d8eeaa82737b74f34b`：
+- Hugging Face token 存在本機秘密檔，路徑記在導演的本機記憶 `hf-token-handling`，不寫進 repo：
   - 絕不 print、echo、cat，不寫進任務文字、腳本、log、commit、命令列參數或 `--env`。
   - 只能 `colab upload` 暫放到 VM 的 `/content/.hf_token`，下載完立刻刪除。
   - 模型是公開的就完全不用。
