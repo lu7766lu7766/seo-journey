@@ -5,7 +5,8 @@
       shock=public/art/kuro/shock.webp smug=public/art/kuro/smug.webp sad_candidate=/tmp/.../sad_candidate.webp:sad
 （`:sad` 表示舊圖用 OLD/sad.webp，預設舊圖為 OLD/<表情>.webp）
 
-輸出 OUT/compare_2x.png 與 OUT/stats.json（外框偏移 px、Alpha 差異像素、虹膜 ΔE、檔案大小）。
+輸出 OUT/compare_2x.png 與 OUT/stats.json（外框偏移 px、Alpha 差異像素、虹膜 ΔE、檔案大小、
+眼部身分指標 identity_new／identity_old：以虹膜中心對齊後的 SSIM／線條重合度 edge_f1／線條粗細比 line_ratio）。
 Alpha／外框是對照 normal（sad_candidate 另對照原 sad，因為它沿用 sad 的外框）。
 """
 import argparse
@@ -13,15 +14,18 @@ import json
 import os
 import sys
 
+import numpy as np
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from art_lib import IrisSpec, flat_on, ensure_dir, load_spec, measure_iris_delta_e, sprite_stats  # noqa: E402
+from art_lib import IrisSpec, eye_identity, flat_on, ensure_dir, load_spec, measure_iris_delta_e, sprite_stats  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--spec", required=True)
 ap.add_argument("--old-dir", required=True)
 ap.add_argument("--out-dir", required=True)
+ap.add_argument("--zone", action="append", default=[], help="表情=新圖拉伸區遮罩,normal對應區遮罩（warp_expr 輸出的 *_zone.png／*_zone_normal.png），量眉眼之間的模糊度")
+ap.add_argument("--prev", action="append", default=[], help="表情=上一版圖片路徑（量模糊度時一併比較）")
 ap.add_argument("items", nargs="+")
 a = ap.parse_args()
 
@@ -37,6 +41,10 @@ def face2x(im):
     return flat_on(im).crop(zb).resize((zw, zh), Image.LANCZOS)
 
 
+from warp_expr import lap_var  # noqa: E402
+
+zones = {z.split("=", 1)[0]: z.split("=", 1)[1].split(",") for z in a.zone}
+prevs = dict(p.split("=", 1) for p in a.prev)
 rows, stats = [], {}
 for it in a.items:
     expr, rest = it.split("=", 1)
@@ -48,7 +56,17 @@ for it in a.items:
     shift, adiff = sprite_stats(new, ref)
     de = measure_iris_delta_e(new, normal, iris)
     stats[expr] = {"shift_px": shift, "alpha_diff": adiff, "iris_dE": round(de["dE"], 2), "bytes": os.path.getsize(new_path),
-                   "cand_lab": de.get("cand_lab"), "norm_lab": de.get("norm_lab")}
+                   "cand_lab": de.get("cand_lab"), "norm_lab": de.get("norm_lab"),
+                   "identity_new": eye_identity(new, normal, iris), "identity_old": eye_identity(old, normal, iris)}
+    if expr in zones:  # 眉眼之間拉伸區的模糊度：遮罩內亮度 Laplacian 變異數（越大越銳利），與 normal 同區比較
+        zm, zn = (np.array(Image.open(q)) > 127 for q in zones[expr])
+        lv = lap_var(np.array(new.convert("RGB")), zm)
+        ln = lap_var(np.array(normal.convert("RGB")), zn)
+        zs = {"new": round(lv), "normal": round(ln), "ratio": round(lv / ln, 2)}
+        if expr in prevs:
+            pv = lap_var(np.array(Image.open(prevs[expr]).convert("RGB")), zm)
+            zs.update({"prev": round(pv), "prev_ratio": round(pv / ln, 2)})
+        stats[expr]["zone_lapvar"] = zs
     rows.append((expr, face2x(normal), face2x(old), face2x(new), stats[expr]))
     print(expr, stats[expr])
 

@@ -769,6 +769,102 @@
      ]
     ]
    ]
+  },
+  "sad_mouth": {
+   "base": "normal",
+   "add": [
+    [
+     "ellipse",
+     240,
+     366,
+     314,
+     394
+    ]
+   ],
+   "protect": []
+  },
+  "warp_protect": {
+   "base": "normal",
+   "add": [],
+   "protect": [
+    [
+     "polygon",
+     [
+      [
+       244,
+       252
+      ],
+      [
+       298,
+       252
+      ],
+      [
+       298,
+       274
+      ],
+      [
+       289,
+       284
+      ],
+      [
+       295,
+       296
+      ],
+      [
+       303,
+       306
+      ],
+      [
+       305,
+       313
+      ],
+      [
+       286,
+       309
+      ],
+      [
+       268,
+       301
+      ],
+      [
+       256,
+       293
+      ],
+      [
+       250,
+       284
+      ],
+      [
+       244,
+       270
+      ]
+     ]
+    ],
+    [
+     "polygon",
+     [
+      [
+       240,
+       298
+      ],
+      [
+       262,
+       298
+      ],
+      [
+       252,
+       316
+      ]
+     ]
+    ],
+    [
+     "rect",
+     0,
+     0,
+     600,
+     232
+    ]
+   ]
   }
  },
  "rounds": {
@@ -1052,6 +1148,2791 @@
      603
     ]
    }
+  ],
+  "r3": [
+   {
+    "expr": "shock_b_ref",
+    "mask": "shock_eyes_hi",
+    "init": "shock_b",
+    "ip": "normal",
+    "ip_scale": 0.35,
+    "guidance": 6.5,
+    "steps": 30,
+    "prompt": "shocked, wide open eyes, raised eyebrows, sharp upturned eyes, thick black eyeliner, thick eyebrows, 1boy, dark grey-blue hair, grey eyes, clean lineart, soft cel shading",
+    "neg": "round eyes, big eyes, thin lineart, cute, blurry, lowres, extra eyelashes, green eyes, blue eyes, asymmetrical eyes",
+    "strengths": [
+     0.3,
+     0.45
+    ],
+    "seeds": [
+     701,
+     702
+    ]
+   },
+   {
+    "expr": "shock_b_ref",
+    "mask": "shock_eyes_hi",
+    "init": "shock_b",
+    "ip": "normal",
+    "ip_scale": 0.6,
+    "guidance": 6.5,
+    "steps": 30,
+    "prompt": "shocked, wide open eyes, raised eyebrows, sharp upturned eyes, thick black eyeliner, thick eyebrows, 1boy, dark grey-blue hair, grey eyes, clean lineart, soft cel shading",
+    "neg": "round eyes, big eyes, thin lineart, cute, blurry, lowres, extra eyelashes, green eyes, blue eyes, asymmetrical eyes",
+    "strengths": [
+     0.3,
+     0.45
+    ],
+    "seeds": [
+     701,
+     702
+    ]
+   },
+   {
+    "expr": "shock_c_ref",
+    "mask": "shock_eyes_hi",
+    "init": "shock_c",
+    "ip": "normal",
+    "ip_scale": 0.35,
+    "guidance": 6.5,
+    "steps": 30,
+    "prompt": "shocked, wide open eyes, raised eyebrows, sharp upturned eyes, thick black eyeliner, thick eyebrows, 1boy, dark grey-blue hair, grey eyes, clean lineart, soft cel shading",
+    "neg": "round eyes, big eyes, thin lineart, cute, blurry, lowres, extra eyelashes, green eyes, blue eyes, asymmetrical eyes",
+    "strengths": [
+     0.3,
+     0.45
+    ],
+    "seeds": [
+     701,
+     702
+    ]
+   },
+   {
+    "expr": "shock_c_ref",
+    "mask": "shock_eyes_hi",
+    "init": "shock_c",
+    "ip": "normal",
+    "ip_scale": 0.6,
+    "guidance": 6.5,
+    "steps": 30,
+    "prompt": "shocked, wide open eyes, raised eyebrows, sharp upturned eyes, thick black eyeliner, thick eyebrows, 1boy, dark grey-blue hair, grey eyes, clean lineart, soft cel shading",
+    "neg": "round eyes, big eyes, thin lineart, cute, blurry, lowres, extra eyelashes, green eyes, blue eyes, asymmetrical eyes",
+    "strengths": [
+     0.3,
+     0.45
+    ],
+    "seeds": [
+     701,
+     702
+    ]
+   },
+   {
+    "expr": "shock_d_ref",
+    "mask": "shock_eyes_hi",
+    "init": "shock_d",
+    "ip": "normal",
+    "ip_scale": 0.35,
+    "guidance": 6.5,
+    "steps": 30,
+    "prompt": "shocked, wide open eyes, raised eyebrows, sharp upturned eyes, thick black eyeliner, thick eyebrows, 1boy, dark grey-blue hair, grey eyes, clean lineart, soft cel shading",
+    "neg": "round eyes, big eyes, thin lineart, cute, blurry, lowres, extra eyelashes, green eyes, blue eyes, asymmetrical eyes",
+    "strengths": [
+     0.3,
+     0.45
+    ],
+    "seeds": [
+     701,
+     702
+    ]
+   },
+   {
+    "expr": "shock_d_ref",
+    "mask": "shock_eyes_hi",
+    "init": "shock_d",
+    "ip": "normal",
+    "ip_scale": 0.6,
+    "guidance": 6.5,
+    "steps": 30,
+    "prompt": "shocked, wide open eyes, raised eyebrows, sharp upturned eyes, thick black eyeliner, thick eyebrows, 1boy, dark grey-blue hair, grey eyes, clean lineart, soft cel shading",
+    "neg": "round eyes, big eyes, thin lineart, cute, blurry, lowres, extra eyelashes, green eyes, blue eyes, asymmetrical eyes",
+    "strengths": [
+     0.3,
+     0.45
+    ],
+    "seeds": [
+     701,
+     702
+    ]
+   },
+   {
+    "expr": "sad_c_ref",
+    "mask": "shock_eyes_hi",
+    "init": "sad_c",
+    "ip": "normal",
+    "ip_scale": 0.35,
+    "guidance": 6.5,
+    "steps": 30,
+    "prompt": "sad, worried eyebrows, inner eyebrows raised, drooping eyelids, sharp upturned eyes, thick black eyeliner, thick eyebrows, 1boy, dark grey-blue hair, grey eyes, clean lineart, soft cel shading",
+    "neg": "round eyes, big eyes, thin lineart, cute, blurry, lowres, extra eyelashes, green eyes, blue eyes, asymmetrical eyes",
+    "strengths": [
+     0.3,
+     0.45
+    ],
+    "seeds": [
+     701,
+     702
+    ]
+   },
+   {
+    "expr": "sad_c_ref",
+    "mask": "shock_eyes_hi",
+    "init": "sad_c",
+    "ip": "normal",
+    "ip_scale": 0.6,
+    "guidance": 6.5,
+    "steps": 30,
+    "prompt": "sad, worried eyebrows, inner eyebrows raised, drooping eyelids, sharp upturned eyes, thick black eyeliner, thick eyebrows, 1boy, dark grey-blue hair, grey eyes, clean lineart, soft cel shading",
+    "neg": "round eyes, big eyes, thin lineart, cute, blurry, lowres, extra eyelashes, green eyes, blue eyes, asymmetrical eyes",
+    "strengths": [
+     0.3,
+     0.45
+    ],
+    "seeds": [
+     701,
+     702
+    ]
+   },
+   {
+    "expr": "sad_d_ref",
+    "mask": "shock_eyes_hi",
+    "init": "sad_d",
+    "ip": "normal",
+    "ip_scale": 0.35,
+    "guidance": 6.5,
+    "steps": 30,
+    "prompt": "sad, worried eyebrows, inner eyebrows raised, drooping eyelids, sharp upturned eyes, thick black eyeliner, thick eyebrows, 1boy, dark grey-blue hair, grey eyes, clean lineart, soft cel shading",
+    "neg": "round eyes, big eyes, thin lineart, cute, blurry, lowres, extra eyelashes, green eyes, blue eyes, asymmetrical eyes",
+    "strengths": [
+     0.3,
+     0.45
+    ],
+    "seeds": [
+     701,
+     702
+    ]
+   },
+   {
+    "expr": "sad_d_ref",
+    "mask": "shock_eyes_hi",
+    "init": "sad_d",
+    "ip": "normal",
+    "ip_scale": 0.6,
+    "guidance": 6.5,
+    "steps": 30,
+    "prompt": "sad, worried eyebrows, inner eyebrows raised, drooping eyelids, sharp upturned eyes, thick black eyeliner, thick eyebrows, 1boy, dark grey-blue hair, grey eyes, clean lineart, soft cel shading",
+    "neg": "round eyes, big eyes, thin lineart, cute, blurry, lowres, extra eyelashes, green eyes, blue eyes, asymmetrical eyes",
+    "strengths": [
+     0.3,
+     0.45
+    ],
+    "seeds": [
+     701,
+     702
+    ]
+   },
+   {
+    "expr": "sad_e_ref",
+    "mask": "shock_eyes_hi",
+    "init": "sad_e",
+    "ip": "normal",
+    "ip_scale": 0.35,
+    "guidance": 6.5,
+    "steps": 30,
+    "prompt": "sad, worried eyebrows, inner eyebrows raised, drooping eyelids, sharp upturned eyes, thick black eyeliner, thick eyebrows, 1boy, dark grey-blue hair, grey eyes, clean lineart, soft cel shading",
+    "neg": "round eyes, big eyes, thin lineart, cute, blurry, lowres, extra eyelashes, green eyes, blue eyes, asymmetrical eyes",
+    "strengths": [
+     0.3,
+     0.45
+    ],
+    "seeds": [
+     701,
+     702
+    ]
+   },
+   {
+    "expr": "sad_e_ref",
+    "mask": "shock_eyes_hi",
+    "init": "sad_e",
+    "ip": "normal",
+    "ip_scale": 0.6,
+    "guidance": 6.5,
+    "steps": 30,
+    "prompt": "sad, worried eyebrows, inner eyebrows raised, drooping eyelids, sharp upturned eyes, thick black eyeliner, thick eyebrows, 1boy, dark grey-blue hair, grey eyes, clean lineart, soft cel shading",
+    "neg": "round eyes, big eyes, thin lineart, cute, blurry, lowres, extra eyelashes, green eyes, blue eyes, asymmetrical eyes",
+    "strengths": [
+     0.3,
+     0.45
+    ],
+    "seeds": [
+     701,
+     702
+    ]
+   },
+   {
+    "expr": "sad_c_mouth",
+    "mask": "sad_mouth",
+    "init": "sad_c",
+    "ip": "normal",
+    "ip_scale": 0.5,
+    "guidance": 6.5,
+    "steps": 30,
+    "prompt": "sad, mouth corners turned down, closed lips, thin lips, 1boy, grey eyes, clean thin lineart, soft cel shading",
+    "neg": "smile, open mouth, teeth, thick outlines, blurry, lowres",
+    "strengths": [
+     0.35,
+     0.5
+    ],
+    "seeds": [
+     711,
+     712
+    ]
+   },
+   {
+    "expr": "sad_e_mouth",
+    "mask": "sad_mouth",
+    "init": "sad_e",
+    "ip": "normal",
+    "ip_scale": 0.5,
+    "guidance": 6.5,
+    "steps": 30,
+    "prompt": "sad, mouth corners turned down, closed lips, thin lips, 1boy, grey eyes, clean thin lineart, soft cel shading",
+    "neg": "smile, open mouth, teeth, thick outlines, blurry, lowres",
+    "strengths": [
+     0.35,
+     0.5
+    ],
+    "seeds": [
+     711,
+     712
+    ]
+   },
+   {
+    "expr": "sad_f_mouth",
+    "mask": "sad_mouth",
+    "init": "sad_f",
+    "ip": "normal",
+    "ip_scale": 0.5,
+    "guidance": 6.5,
+    "steps": 30,
+    "prompt": "sad, mouth corners turned down, closed lips, thin lips, 1boy, grey eyes, clean thin lineart, soft cel shading",
+    "neg": "smile, open mouth, teeth, thick outlines, blurry, lowres",
+    "strengths": [
+     0.35,
+     0.5
+    ],
+    "seeds": [
+     711,
+     712
+    ]
+   }
   ]
- }
+ },
+ "warps": {
+  "shock": {
+   "protect_mask": "warp_protect",
+   "eyes": [
+    {
+     "x_outer": 196,
+     "x_inner": 242,
+     "taper": 12,
+     "slope": 0.15,
+     "clean": {
+      "v_top": 275,
+      "v_bot": 284,
+      "ink_lo": 50,
+      "ink_hi": 100,
+      "x_range": [
+       198,
+       236
+      ]
+     },
+     "keys": [
+      [
+       232,
+       0,
+       0
+      ],
+      [
+       266,
+       -14,
+       -22
+      ],
+      [
+       276,
+       -14,
+       -22
+      ],
+      [
+       281,
+       -6,
+       -6
+      ],
+      [
+       287,
+       -6,
+       -6
+      ],
+      [
+       296,
+       2,
+       2
+      ],
+      [
+       302,
+       2,
+       2
+      ],
+      [
+       312,
+       0,
+       0
+      ],
+      [
+       322,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "x_outer": 346,
+     "x_inner": 290,
+     "taper": 12,
+     "slope": -0.27,
+     "clean": {
+      "v_top": 265,
+      "v_bot": 276,
+      "ink_lo": 50,
+      "ink_hi": 100,
+      "x_range": [
+       314,
+       346
+      ]
+     },
+     "keys": [
+      [
+       226,
+       0,
+       0
+      ],
+      [
+       258,
+       -14,
+       -22
+      ],
+      [
+       266,
+       -14,
+       -22
+      ],
+      [
+       276,
+       -6,
+       -6
+      ],
+      [
+       279,
+       -6,
+       -6
+      ],
+      [
+       288,
+       2,
+       2
+      ],
+      [
+       297,
+       2,
+       2
+      ],
+      [
+       308,
+       0,
+       0
+      ],
+      [
+       318,
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   "variants": {
+    "h": {
+     "amp": 1.0,
+     "sharpen": 0.0,
+     "eyes": [
+      {
+       "x_outer": 196,
+       "x_inner": 242,
+       "taper": 12,
+       "slope": 0.15,
+       "clean": {
+        "v_top": 275,
+        "v_bot": 284,
+        "ink_lo": 50,
+        "ink_hi": 100,
+        "x_range": [
+         198,
+         236
+        ]
+       },
+       "keys": [
+        [
+         232,
+         0,
+         0
+        ],
+        [
+         266,
+         -14,
+         -22
+        ],
+        [
+         276,
+         -14,
+         -22
+        ],
+        [
+         281,
+         -6,
+         -6
+        ],
+        [
+         287,
+         -6,
+         -6
+        ],
+        [
+         296,
+         2,
+         2
+        ],
+        [
+         302,
+         2,
+         2
+        ],
+        [
+         312,
+         0,
+         0
+        ],
+        [
+         322,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "x_outer": 346,
+       "x_inner": 290,
+       "taper": 12,
+       "slope": -0.27,
+       "clean": {
+        "v_top": 265,
+        "v_bot": 276,
+        "ink_lo": 50,
+        "ink_hi": 100,
+        "x_range": [
+         314,
+         346
+        ]
+       },
+       "keys": [
+        [
+         226,
+         0,
+         0
+        ],
+        [
+         258,
+         -14,
+         -22
+        ],
+        [
+         266,
+         -14,
+         -22
+        ],
+        [
+         276,
+         -6,
+         -6
+        ],
+        [
+         279,
+         -6,
+         -6
+        ],
+        [
+         288,
+         2,
+         2
+        ],
+        [
+         297,
+         2,
+         2
+        ],
+        [
+         308,
+         0,
+         0
+        ],
+        [
+         318,
+         0,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    "i": {
+     "amp": 1.0,
+     "sharpen": 0.0,
+     "eyes": [
+      {
+       "x_outer": 196,
+       "x_inner": 242,
+       "taper": 12,
+       "slope": 0.15,
+       "clean": {
+        "v_top": 275,
+        "v_bot": 284,
+        "ink_lo": 50,
+        "ink_hi": 100,
+        "x_range": [
+         198,
+         236
+        ]
+       },
+       "keys": [
+        [
+         232,
+         0,
+         0
+        ],
+        [
+         266,
+         -14,
+         -25
+        ],
+        [
+         276,
+         -14,
+         -25
+        ],
+        [
+         281,
+         -7,
+         -7
+        ],
+        [
+         287,
+         -7,
+         -7
+        ],
+        [
+         296,
+         2.5,
+         2.5
+        ],
+        [
+         302,
+         2.5,
+         2.5
+        ],
+        [
+         312,
+         0,
+         0
+        ],
+        [
+         322,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "x_outer": 346,
+       "x_inner": 290,
+       "taper": 12,
+       "slope": -0.27,
+       "clean": {
+        "v_top": 265,
+        "v_bot": 276,
+        "ink_lo": 50,
+        "ink_hi": 100,
+        "x_range": [
+         314,
+         346
+        ]
+       },
+       "keys": [
+        [
+         226,
+         0,
+         0
+        ],
+        [
+         258,
+         -14,
+         -25
+        ],
+        [
+         266,
+         -14,
+         -25
+        ],
+        [
+         276,
+         -7,
+         -7
+        ],
+        [
+         279,
+         -7,
+         -7
+        ],
+        [
+         288,
+         2.5,
+         2.5
+        ],
+        [
+         297,
+         2.5,
+         2.5
+        ],
+        [
+         308,
+         0,
+         0
+        ],
+        [
+         318,
+         0,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    "j": {
+     "amp": 1.0,
+     "sharpen": 0.0,
+     "eyes": [
+      {
+       "x_outer": 196,
+       "x_inner": 242,
+       "taper": 12,
+       "slope": 0.15,
+       "clean": {
+        "v_top": 275,
+        "v_bot": 284,
+        "ink_lo": 50,
+        "ink_hi": 100,
+        "x_range": [
+         198,
+         236
+        ]
+       },
+       "keys": [
+        [
+         232,
+         0,
+         0
+        ],
+        [
+         266,
+         -12,
+         -20
+        ],
+        [
+         276,
+         -12,
+         -20
+        ],
+        [
+         281,
+         -6,
+         -6
+        ],
+        [
+         287,
+         -6,
+         -6
+        ],
+        [
+         296,
+         2,
+         2
+        ],
+        [
+         302,
+         2,
+         2
+        ],
+        [
+         312,
+         0,
+         0
+        ],
+        [
+         322,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "x_outer": 346,
+       "x_inner": 290,
+       "taper": 12,
+       "slope": -0.27,
+       "clean": {
+        "v_top": 265,
+        "v_bot": 276,
+        "ink_lo": 50,
+        "ink_hi": 100,
+        "x_range": [
+         314,
+         346
+        ]
+       },
+       "keys": [
+        [
+         226,
+         0,
+         0
+        ],
+        [
+         258,
+         -12,
+         -20
+        ],
+        [
+         266,
+         -12,
+         -20
+        ],
+        [
+         276,
+         -6,
+         -6
+        ],
+        [
+         279,
+         -6,
+         -6
+        ],
+        [
+         288,
+         2,
+         2
+        ],
+        [
+         297,
+         2,
+         2
+        ],
+        [
+         308,
+         0,
+         0
+        ],
+        [
+         318,
+         0,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    "k": {
+     "amp": 1.0,
+     "sharpen": 0.0,
+     "eyes": [
+      {
+       "x_outer": 196,
+       "x_inner": 242,
+       "taper": 12,
+       "slope": 0.15,
+       "clean": {
+        "v_top": 275,
+        "v_bot": 284,
+        "ink_lo": 50,
+        "ink_hi": 100,
+        "x_range": [
+         198,
+         236
+        ]
+       },
+       "keys": [
+        [
+         232,
+         0,
+         0
+        ],
+        [
+         266,
+         -16,
+         -26
+        ],
+        [
+         276,
+         -16,
+         -26
+        ],
+        [
+         281,
+         -7,
+         -7
+        ],
+        [
+         287,
+         -7,
+         -7
+        ],
+        [
+         296,
+         2,
+         2
+        ],
+        [
+         302,
+         2,
+         2
+        ],
+        [
+         312,
+         0,
+         0
+        ],
+        [
+         322,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "x_outer": 346,
+       "x_inner": 290,
+       "taper": 12,
+       "slope": -0.27,
+       "clean": {
+        "v_top": 265,
+        "v_bot": 276,
+        "ink_lo": 50,
+        "ink_hi": 100,
+        "x_range": [
+         314,
+         346
+        ]
+       },
+       "keys": [
+        [
+         226,
+         0,
+         0
+        ],
+        [
+         258,
+         -16,
+         -26
+        ],
+        [
+         266,
+         -16,
+         -26
+        ],
+        [
+         276,
+         -7,
+         -7
+        ],
+        [
+         279,
+         -7,
+         -7
+        ],
+        [
+         288,
+         2,
+         2
+        ],
+        [
+         297,
+         2,
+         2
+        ],
+        [
+         308,
+         0,
+         0
+        ],
+        [
+         318,
+         0,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    "l": {
+     "amp": 1.0,
+     "sharpen": 0.0,
+     "eyes": [
+      {
+       "x_outer": 196,
+       "x_inner": 242,
+       "taper": 12,
+       "slope": 0.15,
+       "clean": {
+        "v_top": 275,
+        "v_bot": 284,
+        "ink_lo": 50,
+        "ink_hi": 100,
+        "x_range": [
+         198,
+         236
+        ]
+       },
+       "keys": [
+        [
+         232,
+         0,
+         0
+        ],
+        [
+         266,
+         -14,
+         -22
+        ],
+        [
+         276,
+         -14,
+         -22
+        ],
+        [
+         281,
+         -5,
+         -5
+        ],
+        [
+         287,
+         -5,
+         -5
+        ],
+        [
+         296,
+         1.5,
+         1.5
+        ],
+        [
+         302,
+         1.5,
+         1.5
+        ],
+        [
+         312,
+         0,
+         0
+        ],
+        [
+         322,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "x_outer": 346,
+       "x_inner": 290,
+       "taper": 12,
+       "slope": -0.27,
+       "clean": {
+        "v_top": 265,
+        "v_bot": 276,
+        "ink_lo": 50,
+        "ink_hi": 100,
+        "x_range": [
+         314,
+         346
+        ]
+       },
+       "keys": [
+        [
+         226,
+         0,
+         0
+        ],
+        [
+         258,
+         -14,
+         -22
+        ],
+        [
+         266,
+         -14,
+         -22
+        ],
+        [
+         276,
+         -5,
+         -5
+        ],
+        [
+         279,
+         -5,
+         -5
+        ],
+        [
+         288,
+         1.5,
+         1.5
+        ],
+        [
+         297,
+         1.5,
+         1.5
+        ],
+        [
+         308,
+         0,
+         0
+        ],
+        [
+         318,
+         0,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    "m": {
+     "amp": 1.0,
+     "sharpen": 0.0,
+     "eyes": [
+      {
+       "x_outer": 196,
+       "x_inner": 242,
+       "taper": 12,
+       "slope": 0.15,
+       "clean": {
+        "v_top": 275,
+        "v_bot": 284,
+        "ink_lo": 50,
+        "ink_hi": 100,
+        "x_range": [
+         198,
+         236
+        ]
+       },
+       "keys": [
+        [
+         232,
+         0,
+         0
+        ],
+        [
+         266,
+         -14,
+         -22
+        ],
+        [
+         276,
+         -14,
+         -22
+        ],
+        [
+         281,
+         -4.5,
+         -4.5
+        ],
+        [
+         287,
+         -4.5,
+         -4.5
+        ],
+        [
+         296,
+         1,
+         1
+        ],
+        [
+         302,
+         1,
+         1
+        ],
+        [
+         312,
+         0,
+         0
+        ],
+        [
+         322,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "x_outer": 346,
+       "x_inner": 290,
+       "taper": 12,
+       "slope": -0.27,
+       "clean": {
+        "v_top": 265,
+        "v_bot": 276,
+        "ink_lo": 50,
+        "ink_hi": 100,
+        "x_range": [
+         314,
+         346
+        ]
+       },
+       "keys": [
+        [
+         226,
+         0,
+         0
+        ],
+        [
+         258,
+         -14,
+         -22
+        ],
+        [
+         266,
+         -14,
+         -22
+        ],
+        [
+         276,
+         -4.5,
+         -4.5
+        ],
+        [
+         279,
+         -4.5,
+         -4.5
+        ],
+        [
+         288,
+         1,
+         1
+        ],
+        [
+         297,
+         1,
+         1
+        ],
+        [
+         308,
+         0,
+         0
+        ],
+        [
+         318,
+         0,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    "n": {
+     "amp": 1.0,
+     "sharpen": 0.0,
+     "eyes": [
+      {
+       "x_outer": 196,
+       "x_inner": 242,
+       "taper": 12,
+       "slope": 0.15,
+       "clean": {
+        "v_top": 275,
+        "v_bot": 284,
+        "ink_lo": 50,
+        "ink_hi": 100,
+        "x_range": [
+         198,
+         236
+        ]
+       },
+       "keys": [
+        [
+         232,
+         0,
+         0
+        ],
+        [
+         266,
+         -15,
+         -24
+        ],
+        [
+         276,
+         -15,
+         -24
+        ],
+        [
+         281,
+         -5,
+         -5
+        ],
+        [
+         287,
+         -5,
+         -5
+        ],
+        [
+         296,
+         1.5,
+         1.5
+        ],
+        [
+         302,
+         1.5,
+         1.5
+        ],
+        [
+         312,
+         0,
+         0
+        ],
+        [
+         322,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "x_outer": 346,
+       "x_inner": 290,
+       "taper": 12,
+       "slope": -0.27,
+       "clean": {
+        "v_top": 265,
+        "v_bot": 276,
+        "ink_lo": 50,
+        "ink_hi": 100,
+        "x_range": [
+         314,
+         346
+        ]
+       },
+       "keys": [
+        [
+         226,
+         0,
+         0
+        ],
+        [
+         258,
+         -15,
+         -24
+        ],
+        [
+         266,
+         -15,
+         -24
+        ],
+        [
+         276,
+         -5,
+         -5
+        ],
+        [
+         279,
+         -5,
+         -5
+        ],
+        [
+         288,
+         1.5,
+         1.5
+        ],
+        [
+         297,
+         1.5,
+         1.5
+        ],
+        [
+         308,
+         0,
+         0
+        ],
+        [
+         318,
+         0,
+         0
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "protect_blur": 6
+  },
+  "sad": {
+   "protect_mask": "warp_protect",
+   "eyes": [
+    {
+     "x_outer": 196,
+     "x_inner": 242,
+     "taper": 12,
+     "slope": 0.15,
+     "clean": {
+      "v_top": 275,
+      "v_bot": 284,
+      "ink_lo": 50,
+      "ink_hi": 100,
+      "x_range": [
+       198,
+       236
+      ]
+     },
+     "keys": [
+      [
+       232,
+       0,
+       0
+      ],
+      [
+       266,
+       10,
+       -20
+      ],
+      [
+       276,
+       10,
+       -20
+      ],
+      [
+       281,
+       3,
+       -6
+      ],
+      [
+       287,
+       3,
+       -6
+      ],
+      [
+       296,
+       2,
+       -6
+      ],
+      [
+       302,
+       2,
+       -6
+      ],
+      [
+       312,
+       0,
+       0
+      ],
+      [
+       322,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "x_outer": 346,
+     "x_inner": 290,
+     "taper": 12,
+     "slope": -0.27,
+     "clean": {
+      "v_top": 265,
+      "v_bot": 276,
+      "ink_lo": 50,
+      "ink_hi": 100,
+      "x_range": [
+       314,
+       346
+      ]
+     },
+     "keys": [
+      [
+       226,
+       0,
+       0
+      ],
+      [
+       258,
+       10,
+       -20
+      ],
+      [
+       266,
+       10,
+       -20
+      ],
+      [
+       276,
+       3,
+       -6
+      ],
+      [
+       279,
+       3,
+       -6
+      ],
+      [
+       288,
+       2,
+       -6
+      ],
+      [
+       297,
+       2,
+       -6
+      ],
+      [
+       308,
+       0,
+       0
+      ],
+      [
+       318,
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   "bumps": [
+    {
+     "cx": 250,
+     "cy": 378,
+     "rx": 10,
+     "ry": 6,
+     "dx": 0,
+     "dy": 3
+    },
+    {
+     "cx": 302,
+     "cy": 378,
+     "rx": 10,
+     "ry": 6,
+     "dx": 0,
+     "dy": 3
+    },
+    {
+     "cx": 276,
+     "cy": 378,
+     "rx": 14,
+     "ry": 5,
+     "dx": 0,
+     "dy": -0.75
+    }
+   ],
+   "variants": {
+    "h": {
+     "amp": 1.0,
+     "sharpen": 0.0,
+     "eyes": [
+      {
+       "x_outer": 196,
+       "x_inner": 242,
+       "taper": 12,
+       "slope": 0.15,
+       "clean": {
+        "v_top": 275,
+        "v_bot": 284,
+        "ink_lo": 50,
+        "ink_hi": 100,
+        "x_range": [
+         198,
+         236
+        ]
+       },
+       "keys": [
+        [
+         232,
+         0,
+         0
+        ],
+        [
+         266,
+         10,
+         -20
+        ],
+        [
+         276,
+         10,
+         -20
+        ],
+        [
+         281,
+         3,
+         -6
+        ],
+        [
+         287,
+         3,
+         -6
+        ],
+        [
+         296,
+         2,
+         -6
+        ],
+        [
+         302,
+         2,
+         -6
+        ],
+        [
+         312,
+         0,
+         0
+        ],
+        [
+         322,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "x_outer": 346,
+       "x_inner": 290,
+       "taper": 12,
+       "slope": -0.27,
+       "clean": {
+        "v_top": 265,
+        "v_bot": 276,
+        "ink_lo": 50,
+        "ink_hi": 100,
+        "x_range": [
+         314,
+         346
+        ]
+       },
+       "keys": [
+        [
+         226,
+         0,
+         0
+        ],
+        [
+         258,
+         10,
+         -20
+        ],
+        [
+         266,
+         10,
+         -20
+        ],
+        [
+         276,
+         3,
+         -6
+        ],
+        [
+         279,
+         3,
+         -6
+        ],
+        [
+         288,
+         2,
+         -6
+        ],
+        [
+         297,
+         2,
+         -6
+        ],
+        [
+         308,
+         0,
+         0
+        ],
+        [
+         318,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "bumps": [
+      {
+       "cx": 250,
+       "cy": 378,
+       "rx": 10,
+       "ry": 6,
+       "dx": 0,
+       "dy": 4
+      },
+      {
+       "cx": 302,
+       "cy": 378,
+       "rx": 10,
+       "ry": 6,
+       "dx": 0,
+       "dy": 4
+      },
+      {
+       "cx": 276,
+       "cy": 378,
+       "rx": 14,
+       "ry": 5,
+       "dx": 0,
+       "dy": -1.0
+      }
+     ]
+    },
+    "i": {
+     "amp": 1.0,
+     "sharpen": 0.0,
+     "eyes": [
+      {
+       "x_outer": 196,
+       "x_inner": 242,
+       "taper": 12,
+       "slope": 0.15,
+       "clean": {
+        "v_top": 275,
+        "v_bot": 284,
+        "ink_lo": 50,
+        "ink_hi": 100,
+        "x_range": [
+         198,
+         236
+        ]
+       },
+       "keys": [
+        [
+         232,
+         0,
+         0
+        ],
+        [
+         266,
+         8,
+         -20
+        ],
+        [
+         276,
+         8,
+         -20
+        ],
+        [
+         281,
+         3,
+         -6
+        ],
+        [
+         287,
+         3,
+         -6
+        ],
+        [
+         296,
+         2,
+         -6
+        ],
+        [
+         302,
+         2,
+         -6
+        ],
+        [
+         312,
+         0,
+         0
+        ],
+        [
+         322,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "x_outer": 346,
+       "x_inner": 290,
+       "taper": 12,
+       "slope": -0.27,
+       "clean": {
+        "v_top": 265,
+        "v_bot": 276,
+        "ink_lo": 50,
+        "ink_hi": 100,
+        "x_range": [
+         314,
+         346
+        ]
+       },
+       "keys": [
+        [
+         226,
+         0,
+         0
+        ],
+        [
+         258,
+         8,
+         -20
+        ],
+        [
+         266,
+         8,
+         -20
+        ],
+        [
+         276,
+         3,
+         -6
+        ],
+        [
+         279,
+         3,
+         -6
+        ],
+        [
+         288,
+         2,
+         -6
+        ],
+        [
+         297,
+         2,
+         -6
+        ],
+        [
+         308,
+         0,
+         0
+        ],
+        [
+         318,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "bumps": [
+      {
+       "cx": 250,
+       "cy": 378,
+       "rx": 10,
+       "ry": 6,
+       "dx": 0,
+       "dy": 4
+      },
+      {
+       "cx": 302,
+       "cy": 378,
+       "rx": 10,
+       "ry": 6,
+       "dx": 0,
+       "dy": 4
+      },
+      {
+       "cx": 276,
+       "cy": 378,
+       "rx": 14,
+       "ry": 5,
+       "dx": 0,
+       "dy": -1.0
+      }
+     ]
+    },
+    "j": {
+     "amp": 1.0,
+     "sharpen": 0.0,
+     "eyes": [
+      {
+       "x_outer": 196,
+       "x_inner": 242,
+       "taper": 12,
+       "slope": 0.15,
+       "clean": {
+        "v_top": 275,
+        "v_bot": 284,
+        "ink_lo": 50,
+        "ink_hi": 100,
+        "x_range": [
+         198,
+         236
+        ]
+       },
+       "keys": [
+        [
+         232,
+         0,
+         0
+        ],
+        [
+         266,
+         6,
+         -18
+        ],
+        [
+         276,
+         6,
+         -18
+        ],
+        [
+         281,
+         3,
+         -5
+        ],
+        [
+         287,
+         3,
+         -5
+        ],
+        [
+         296,
+         2,
+         -5
+        ],
+        [
+         302,
+         2,
+         -5
+        ],
+        [
+         312,
+         0,
+         0
+        ],
+        [
+         322,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "x_outer": 346,
+       "x_inner": 290,
+       "taper": 12,
+       "slope": -0.27,
+       "clean": {
+        "v_top": 265,
+        "v_bot": 276,
+        "ink_lo": 50,
+        "ink_hi": 100,
+        "x_range": [
+         314,
+         346
+        ]
+       },
+       "keys": [
+        [
+         226,
+         0,
+         0
+        ],
+        [
+         258,
+         6,
+         -18
+        ],
+        [
+         266,
+         6,
+         -18
+        ],
+        [
+         276,
+         3,
+         -5
+        ],
+        [
+         279,
+         3,
+         -5
+        ],
+        [
+         288,
+         2,
+         -5
+        ],
+        [
+         297,
+         2,
+         -5
+        ],
+        [
+         308,
+         0,
+         0
+        ],
+        [
+         318,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "bumps": [
+      {
+       "cx": 250,
+       "cy": 378,
+       "rx": 10,
+       "ry": 6,
+       "dx": 0,
+       "dy": 4
+      },
+      {
+       "cx": 302,
+       "cy": 378,
+       "rx": 10,
+       "ry": 6,
+       "dx": 0,
+       "dy": 4
+      },
+      {
+       "cx": 276,
+       "cy": 378,
+       "rx": 14,
+       "ry": 5,
+       "dx": 0,
+       "dy": -1.0
+      }
+     ]
+    },
+    "k": {
+     "amp": 1.0,
+     "sharpen": 0.0,
+     "eyes": [
+      {
+       "x_outer": 196,
+       "x_inner": 242,
+       "taper": 12,
+       "slope": 0.15,
+       "clean": {
+        "v_top": 275,
+        "v_bot": 284,
+        "ink_lo": 50,
+        "ink_hi": 100,
+        "x_range": [
+         198,
+         236
+        ]
+       },
+       "keys": [
+        [
+         232,
+         0,
+         0
+        ],
+        [
+         266,
+         10,
+         -22
+        ],
+        [
+         276,
+         10,
+         -22
+        ],
+        [
+         281,
+         3,
+         -7
+        ],
+        [
+         287,
+         3,
+         -7
+        ],
+        [
+         296,
+         2,
+         -7
+        ],
+        [
+         302,
+         2,
+         -7
+        ],
+        [
+         312,
+         0,
+         0
+        ],
+        [
+         322,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "x_outer": 346,
+       "x_inner": 290,
+       "taper": 12,
+       "slope": -0.27,
+       "clean": {
+        "v_top": 265,
+        "v_bot": 276,
+        "ink_lo": 50,
+        "ink_hi": 100,
+        "x_range": [
+         314,
+         346
+        ]
+       },
+       "keys": [
+        [
+         226,
+         0,
+         0
+        ],
+        [
+         258,
+         10,
+         -22
+        ],
+        [
+         266,
+         10,
+         -22
+        ],
+        [
+         276,
+         3,
+         -7
+        ],
+        [
+         279,
+         3,
+         -7
+        ],
+        [
+         288,
+         2,
+         -7
+        ],
+        [
+         297,
+         2,
+         -7
+        ],
+        [
+         308,
+         0,
+         0
+        ],
+        [
+         318,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "bumps": [
+      {
+       "cx": 250,
+       "cy": 378,
+       "rx": 10,
+       "ry": 6,
+       "dx": 0,
+       "dy": 4
+      },
+      {
+       "cx": 302,
+       "cy": 378,
+       "rx": 10,
+       "ry": 6,
+       "dx": 0,
+       "dy": 4
+      },
+      {
+       "cx": 276,
+       "cy": 378,
+       "rx": 14,
+       "ry": 5,
+       "dx": 0,
+       "dy": -1.0
+      }
+     ]
+    },
+    "l": {
+     "amp": 1.0,
+     "sharpen": 0.0,
+     "eyes": [
+      {
+       "x_outer": 196,
+       "x_inner": 242,
+       "taper": 12,
+       "slope": 0.15,
+       "clean": {
+        "v_top": 275,
+        "v_bot": 284,
+        "ink_lo": 50,
+        "ink_hi": 100,
+        "x_range": [
+         198,
+         236
+        ]
+       },
+       "keys": [
+        [
+         232,
+         0,
+         0
+        ],
+        [
+         266,
+         9,
+         -20
+        ],
+        [
+         276,
+         9,
+         -20
+        ],
+        [
+         281,
+         3,
+         -6
+        ],
+        [
+         287,
+         3,
+         -6
+        ],
+        [
+         296,
+         2,
+         -6
+        ],
+        [
+         302,
+         2,
+         -6
+        ],
+        [
+         312,
+         0,
+         0
+        ],
+        [
+         322,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "x_outer": 346,
+       "x_inner": 290,
+       "taper": 12,
+       "slope": -0.27,
+       "clean": {
+        "v_top": 265,
+        "v_bot": 276,
+        "ink_lo": 50,
+        "ink_hi": 100,
+        "x_range": [
+         314,
+         346
+        ]
+       },
+       "keys": [
+        [
+         226,
+         0,
+         0
+        ],
+        [
+         258,
+         9,
+         -20
+        ],
+        [
+         266,
+         9,
+         -20
+        ],
+        [
+         276,
+         3,
+         -6
+        ],
+        [
+         279,
+         3,
+         -6
+        ],
+        [
+         288,
+         2,
+         -6
+        ],
+        [
+         297,
+         2,
+         -6
+        ],
+        [
+         308,
+         0,
+         0
+        ],
+        [
+         318,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "bumps": [
+      {
+       "cx": 250,
+       "cy": 378,
+       "rx": 10,
+       "ry": 6,
+       "dx": 0,
+       "dy": 4
+      },
+      {
+       "cx": 302,
+       "cy": 378,
+       "rx": 10,
+       "ry": 6,
+       "dx": 0,
+       "dy": 4
+      },
+      {
+       "cx": 276,
+       "cy": 378,
+       "rx": 14,
+       "ry": 5,
+       "dx": 0,
+       "dy": -1.0
+      }
+     ]
+    },
+    "m": {
+     "amp": 1.0,
+     "sharpen": 0.0,
+     "eyes": [
+      {
+       "x_outer": 196,
+       "x_inner": 242,
+       "taper": 12,
+       "slope": 0.15,
+       "clean": {
+        "v_top": 275,
+        "v_bot": 284,
+        "ink_lo": 50,
+        "ink_hi": 100,
+        "x_range": [
+         198,
+         236
+        ]
+       },
+       "keys": [
+        [
+         232,
+         0,
+         0
+        ],
+        [
+         266,
+         10,
+         -20
+        ],
+        [
+         276,
+         10,
+         -20
+        ],
+        [
+         281,
+         2,
+         -5
+        ],
+        [
+         287,
+         2,
+         -5
+        ],
+        [
+         296,
+         1.5,
+         -5
+        ],
+        [
+         302,
+         1.5,
+         -5
+        ],
+        [
+         312,
+         0,
+         0
+        ],
+        [
+         322,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "x_outer": 346,
+       "x_inner": 290,
+       "taper": 12,
+       "slope": -0.27,
+       "clean": {
+        "v_top": 265,
+        "v_bot": 276,
+        "ink_lo": 50,
+        "ink_hi": 100,
+        "x_range": [
+         314,
+         346
+        ]
+       },
+       "keys": [
+        [
+         226,
+         0,
+         0
+        ],
+        [
+         258,
+         10,
+         -20
+        ],
+        [
+         266,
+         10,
+         -20
+        ],
+        [
+         276,
+         2,
+         -5
+        ],
+        [
+         279,
+         2,
+         -5
+        ],
+        [
+         288,
+         1.5,
+         -5
+        ],
+        [
+         297,
+         1.5,
+         -5
+        ],
+        [
+         308,
+         0,
+         0
+        ],
+        [
+         318,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "bumps": [
+      {
+       "cx": 250,
+       "cy": 378,
+       "rx": 10,
+       "ry": 6,
+       "dx": 0,
+       "dy": 4
+      },
+      {
+       "cx": 302,
+       "cy": 378,
+       "rx": 10,
+       "ry": 6,
+       "dx": 0,
+       "dy": 4
+      },
+      {
+       "cx": 276,
+       "cy": 378,
+       "rx": 14,
+       "ry": 5,
+       "dx": 0,
+       "dy": -1.0
+      }
+     ]
+    },
+    "n": {
+     "amp": 1.0,
+     "sharpen": 0.0,
+     "eyes": [
+      {
+       "x_outer": 196,
+       "x_inner": 242,
+       "taper": 12,
+       "slope": 0.15,
+       "clean": {
+        "v_top": 275,
+        "v_bot": 284,
+        "ink_lo": 50,
+        "ink_hi": 100,
+        "x_range": [
+         198,
+         236
+        ]
+       },
+       "keys": [
+        [
+         232,
+         0,
+         0
+        ],
+        [
+         266,
+         9,
+         -20
+        ],
+        [
+         276,
+         9,
+         -20
+        ],
+        [
+         281,
+         2,
+         -4
+        ],
+        [
+         287,
+         2,
+         -4
+        ],
+        [
+         296,
+         1,
+         -4
+        ],
+        [
+         302,
+         1,
+         -4
+        ],
+        [
+         312,
+         0,
+         0
+        ],
+        [
+         322,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "x_outer": 346,
+       "x_inner": 290,
+       "taper": 12,
+       "slope": -0.27,
+       "clean": {
+        "v_top": 265,
+        "v_bot": 276,
+        "ink_lo": 50,
+        "ink_hi": 100,
+        "x_range": [
+         314,
+         346
+        ]
+       },
+       "keys": [
+        [
+         226,
+         0,
+         0
+        ],
+        [
+         258,
+         9,
+         -20
+        ],
+        [
+         266,
+         9,
+         -20
+        ],
+        [
+         276,
+         2,
+         -4
+        ],
+        [
+         279,
+         2,
+         -4
+        ],
+        [
+         288,
+         1,
+         -4
+        ],
+        [
+         297,
+         1,
+         -4
+        ],
+        [
+         308,
+         0,
+         0
+        ],
+        [
+         318,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "bumps": [
+      {
+       "cx": 250,
+       "cy": 378,
+       "rx": 10,
+       "ry": 6,
+       "dx": 0,
+       "dy": 4
+      },
+      {
+       "cx": 302,
+       "cy": 378,
+       "rx": 10,
+       "ry": 6,
+       "dx": 0,
+       "dy": 4
+      },
+      {
+       "cx": 276,
+       "cy": 378,
+       "rx": 14,
+       "ry": 5,
+       "dx": 0,
+       "dy": -1.0
+      }
+     ]
+    },
+    "o": {
+     "amp": 1.0,
+     "sharpen": 0.0,
+     "eyes": [
+      {
+       "x_outer": 196,
+       "x_inner": 242,
+       "taper": 12,
+       "slope": 0.15,
+       "clean": {
+        "v_top": 275,
+        "v_bot": 284,
+        "ink_lo": 50,
+        "ink_hi": 100,
+        "x_range": [
+         198,
+         236
+        ]
+       },
+       "keys": [
+        [
+         232,
+         0,
+         0
+        ],
+        [
+         266,
+         8,
+         -18
+        ],
+        [
+         276,
+         8,
+         -18
+        ],
+        [
+         281,
+         2,
+         -4
+        ],
+        [
+         287,
+         2,
+         -4
+        ],
+        [
+         296,
+         1,
+         -4
+        ],
+        [
+         302,
+         1,
+         -4
+        ],
+        [
+         312,
+         0,
+         0
+        ],
+        [
+         322,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "x_outer": 346,
+       "x_inner": 290,
+       "taper": 12,
+       "slope": -0.27,
+       "clean": {
+        "v_top": 265,
+        "v_bot": 276,
+        "ink_lo": 50,
+        "ink_hi": 100,
+        "x_range": [
+         314,
+         346
+        ]
+       },
+       "keys": [
+        [
+         226,
+         0,
+         0
+        ],
+        [
+         258,
+         8,
+         -18
+        ],
+        [
+         266,
+         8,
+         -18
+        ],
+        [
+         276,
+         2,
+         -4
+        ],
+        [
+         279,
+         2,
+         -4
+        ],
+        [
+         288,
+         1,
+         -4
+        ],
+        [
+         297,
+         1,
+         -4
+        ],
+        [
+         308,
+         0,
+         0
+        ],
+        [
+         318,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "bumps": [
+      {
+       "cx": 250,
+       "cy": 378,
+       "rx": 10,
+       "ry": 6,
+       "dx": 0,
+       "dy": 4
+      },
+      {
+       "cx": 302,
+       "cy": 378,
+       "rx": 10,
+       "ry": 6,
+       "dx": 0,
+       "dy": 4
+      },
+      {
+       "cx": 276,
+       "cy": 378,
+       "rx": 14,
+       "ry": 5,
+       "dx": 0,
+       "dy": -1.0
+      }
+     ]
+    }
+   },
+   "protect_blur": 6
+  }
+ },
+ "eye_boxes": [
+  [
+   190,
+   258,
+   260,
+   312
+  ],
+  [
+   282,
+   254,
+   352,
+   310
+  ]
+ ]
 }

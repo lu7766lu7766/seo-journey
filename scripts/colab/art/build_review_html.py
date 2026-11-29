@@ -8,6 +8,7 @@ review.json：
   "title": "...", "subtitle": "...", "spec": "specs/kuro.json",
   "stats": "path/to/stats.json",                       # compare_2x.py 的輸出（選配）
   "compare_sheet": "path/to/compare_2x.png",           # 選配
+  "extra_sheets": [{"title": "...", "note": "...", "path": "candidate_sheet.py 的輸出"}],   # 選配：落選候選
   "reference": {"label": "normal 基準", "path": "..."},
   "sections": [
     {"title": "shock", "status": "...", "old_note": "...", "new_note": "...",
@@ -59,6 +60,19 @@ def main():
     esc = html.escape
     tone_css = {"ref": "#78e1ff", "old": "#ffa078", "new": "#78ffa0", "cand": "#ffd966"}
 
+    def ident_cells(v):
+        o, n = v.get("identity_old"), v.get("identity_new")
+        if not o or not n:
+            return "<td>-</td><td>-</td><td>-</td>"
+        return "".join(f"<td>{o[k]} → <b class='ok'>{n[k]}</b></td>" for k in ("ssim", "edge_f1", "line_ratio"))
+
+    def zone_cell(v):
+        z = v.get("zone_lapvar")
+        if not z:
+            return "<td>-</td>"
+        prev = f"；上一版 {z['prev']}（{z['prev_ratio']}×）" if "prev" in z else ""
+        return f"<td><b class='ok'>{z['new']}／{z['normal']} = {z['ratio']}×</b>{prev}</td>"
+
     def item_html(it):
         c = tone_css.get(it.get("tone", "ref"), "#ddd")
         return (f'<figure><div class="lbl" style="color:{c}">{esc(it["label"])}</div>'
@@ -77,11 +91,11 @@ def main():
              "img.sheet{max-width:100%;border-radius:8px;border:1px solid #2a3142}</style></head><body>"]
     parts.append(f"<h1>{esc(cfg['title'])}</h1><div class='sub'>{esc(cfg.get('subtitle', ''))}</div>")
     if stats:
-        parts.append("<h2>驗收數據</h2><table><tr><th>表情</th><th>虹膜 ΔE（&lt; 8）</th><th>外框偏移 px</th><th>Alpha 差異 px</th><th>檔案大小 bytes</th></tr>")
+        parts.append("<h2>驗收數據</h2><table><tr><th>表情</th><th>虹膜 ΔE（&lt; 8）</th><th>外框偏移 px</th><th>Alpha 差異 px</th><th>眼部 SSIM 舊→新</th><th>眼線重合 F1 舊→新</th><th>線條粗細比 舊→新</th><th>眉眼間拉伸區銳利度（Laplacian 變異數，新／normal；上一版）</th><th>檔案大小 bytes</th></tr>")
         for k, v in stats.items():
             ok = v["iris_dE"] < 8
             parts.append(f"<tr><td>{esc(k)}</td><td class='{'ok' if ok else 'bad'}'>{v['iris_dE']}</td><td>{v['shift_px']}</td>"
-                         f"<td>{v['alpha_diff']}</td><td>{v['bytes']:,}</td></tr>")
+                         f"<td>{v['alpha_diff']}</td>{ident_cells(v)}{zone_cell(v)}<td>{v['bytes']:,}</td></tr>")
         parts.append("</table>")
     ref = cfg.get("reference")
     if ref:
@@ -95,6 +109,8 @@ def main():
         if sec.get("new_note"):
             parts.append(f"<div class='note'><b>新圖：</b>{esc(sec['new_note'])}</div>")
         parts.append("<div class='row'>" + "".join(item_html(i) for i in sec["items"]) + "</div>")
+    for sh in cfg.get("extra_sheets", []):  # 落選候選比較板等
+        parts.append(f"<h2>{esc(sh['title'])}</h2><div class='note'>{esc(sh.get('note', ''))}</div><img class='sheet' src='" + b64_png(Image.open(sh["path"]).convert("RGB")) + "' alt=''>")
     if cfg.get("compare_sheet"):
         parts.append("<h2>2× 臉部並排（normal ｜ 舊 ｜ 新）</h2><img class='sheet' src='" + b64_png(Image.open(cfg["compare_sheet"]).convert("RGB")) + "' alt=''>")
     parts.append("</body></html>")
