@@ -1,0 +1,443 @@
+{
+ "_note": "A/B 的參考音檔與逐字稿（格式同 refs.json 的 voices，key＝arm id）。逐字稿已用 Paraformer 核對（VM 端 ab_refs_check.json）。",
+ "arms": {
+  "hare_D@cur": {
+   "voice": "hare_D",
+   "arm": "cur",
+   "label": "現行錨點（r3 hare_D__hare_2__r0t0（驚訝句、318 Hz，使用者選））",
+   "note": "使用者選定的那段錄音",
+   "file": "refs_ab/hare_D@cur.flac",
+   "sample_rate": 24000,
+   "duration_s": 4.96,
+   "ref_text": "打扰了！结论先说：我带了炸鸡排，还有，旧公告页搬家了！",
+   "source": "r3 hare_D__hare_2__r0t0（驚訝句、318 Hz，使用者選）",
+   "trim": null
+  },
+  "kuro_A@cur": {
+   "voice": "kuro_A",
+   "arm": "cur",
+   "label": "現行錨點（r3 kuro_A__kuro_3__r0t1（「我作文從沒及格過」、107 Hz 偏低沉，使用者選））",
+   "note": "使用者選定的那段錄音",
+   "file": "refs_ab/kuro_A@cur.flac",
+   "sample_rate": 24000,
+   "duration_s": 4.72,
+   "ref_text": "我作文从没及格过。捷径，是我唯一的路。",
+   "source": "r3 kuro_A__kuro_3__r0t1（「我作文從沒及格過」、107 Hz 偏低沉，使用者選）",
+   "trim": null
+  },
+  "mirai_A@cur": {
+   "voice": "mirai_A",
+   "arm": "cur",
+   "label": "現行錨點（r2 mirai_A__A__mirai_4__r0t0（「我一直怕，自己只是別人內容的複製品」，使用者選））",
+   "note": "使用者選定的那段錄音",
+   "file": "refs_ab/mirai_A@cur.flac",
+   "sample_rate": 24000,
+   "duration_s": 3.52,
+   "ref_text": "我一直怕，自己只是别人内容的复制品。",
+   "source": "r2 mirai_A__A__mirai_4__r0t0（「我一直怕，自己只是別人內容的複製品」，使用者選）",
+   "trim": null
+  },
+  "rin_A@cur": {
+   "voice": "rin_A",
+   "arm": "cur",
+   "label": "現行錨點（r2 rin_A__A__rin_1__r0t0）",
+   "note": "使用者選定的那段錄音",
+   "file": "refs_ab/rin_A@cur.flac",
+   "sample_rate": 24000,
+   "duration_s": 3.52,
+   "ref_text": "你来得正好。公告要在明天前全部更新。",
+   "source": "r2 rin_A__A__rin_1__r0t0",
+   "trim": null
+  },
+  "npc_woman_A@cur": {
+   "voice": "npc_woman_A",
+   "arm": "cur",
+   "label": "現行錨點（r3 npc_woman_A__npc_woman_3__r0t2（「哎呀……英文頁那個，是我翻的」、164 Hz，使用者選））",
+   "note": "使用者選定的那段錄音",
+   "file": "refs_ab/npc_woman_A@cur.flac",
+   "sample_rate": 24000,
+   "duration_s": 3.28,
+   "ref_text": "哎呀，英文页那个，是我翻的。",
+   "source": "r3 npc_woman_A__npc_woman_3__r0t2（「哎呀……英文頁那個，是我翻的」、164 Hz，使用者選）",
+   "trim": null
+  },
+  "npc_boy_A@cur": {
+   "voice": "npc_boy_A",
+   "arm": "cur",
+   "label": "現行錨點（r2 npc_boy_A__A__npc_boy_1__r0t0）",
+   "note": "使用者選定的那段錄音",
+   "file": "refs_ab/npc_boy_A@cur.flac",
+   "sample_rate": 24000,
+   "duration_s": 2.8,
+   "ref_text": "周六。两点。体育馆。",
+   "source": "r2 npc_boy_A__A__npc_boy_1__r0t0",
+   "trim": null
+  },
+  "hare_D@alt1": {
+   "voice": "hare_D",
+   "arm": "alt1",
+   "label": "替代：hare_1 r0t3（259.5 Hz，「結論先說」）",
+   "note": "同一副爽朗班長嗓，音高從 318 Hz 降到約 260 Hz，不再是亢奮驚嘆句",
+   "file": "refs_ab/hare_D@alt1.flac",
+   "sample_rate": 24000,
+   "duration_s": 3.2,
+   "ref_text": "结论先说：今天要吃遍整条街！",
+   "source": "voice-r3/raw/r3_out/wav/hare_D__hare_1__r0t3.wav",
+   "source_sha256": "1f544ddec84795fc",
+   "trim": {
+    "lead_breath_trimmed_s": 0.0,
+    "tail_breath_trimmed_s": 0.0
+   }
+  },
+  "mirai_A@alt1": {
+   "voice": "mirai_A",
+   "arm": "alt1",
+   "label": "替代 1：mirai_1 r1t2（「已讀取。你比預約時間早到三分鐘。」）",
+   "note": "冷靜平穩、沒有恐懼氣音；選角時你曾把這段誤標成「凜」並說喜歡它",
+   "file": "refs_ab/mirai_A@alt1.flac",
+   "sample_rate": 24000,
+   "duration_s": 4.32,
+   "ref_text": "已读取。你比预约时间早到三分钟。",
+   "source": "voice-r2/raw/r2_out/wav/mirai_A__A__mirai_1__r1t2.wav",
+   "source_sha256": "37358da0e6ec60dc",
+   "trim": {
+    "lead_breath_trimmed_s": 0.0,
+    "tail_breath_trimmed_s": 0.0
+   }
+  },
+  "mirai_A@alt2": {
+   "voice": "mirai_A",
+   "arm": "alt2",
+   "label": "替代 2：mirai_2 r0t0（「星座，就像知識圖譜…」）",
+   "note": "較長（6.3 秒）、說明口吻、沒有哭腔",
+   "file": "refs_ab/mirai_A@alt2.flac",
+   "sample_rate": 24000,
+   "duration_s": 6.32,
+   "ref_text": "星座，就像知识图谱。星与星之间，有连线。",
+   "source": "voice-r2/raw/r2_out/wav/mirai_A__A__mirai_2__r0t0.wav",
+   "source_sha256": "db4ea59d6c73dcc0",
+   "trim": {
+    "lead_breath_trimmed_s": 0.0,
+    "tail_breath_trimmed_s": 0.0
+   }
+  },
+  "npc_boy_A@alt1": {
+   "voice": "npc_boy_A",
+   "arm": "alt1",
+   "label": "替代：npc_boy ref（3.5 秒完整句）",
+   "note": "完整連貫的中性句，補足現行 2.8 秒碎詞（週六。兩點。體育館。）缺的韻律",
+   "file": "refs_ab/npc_boy_A@alt1.flac",
+   "sample_rate": 24000,
+   "duration_s": 3.52,
+   "ref_text": "大家好，今天天气很好，我们一起把这件事做完吧。",
+   "source": "voice-r2/raw/r2_out/wav/npc_boy_A__ref.wav",
+   "source_sha256": "2ab06946e68f3984",
+   "trim": {
+    "lead_breath_trimmed_s": 0.0,
+    "tail_breath_trimmed_s": 0.0
+   }
+  },
+  "npc_woman_A@alt1": {
+   "voice": "npc_woman_A",
+   "arm": "alt1",
+   "label": "替代：npc_woman_1 r0t1（「哎呀，來了來了。這位是……機器人嗎？」）",
+   "note": "148.8 Hz，與現行最接近、沒有疲憊嘆氣",
+   "file": "refs_ab/npc_woman_A@alt1.flac",
+   "sample_rate": 24000,
+   "duration_s": 4.56,
+   "ref_text": "哎呀，来了来了。这位是，机器人吗？",
+   "source": "voice-r3/raw/r3_out/wav/npc_woman_A__npc_woman_1__r0t1.wav",
+   "source_sha256": "80ad67b126cb1ecb",
+   "trim": {
+    "lead_breath_trimmed_s": 0.0,
+    "tail_breath_trimmed_s": 0.0
+   }
+  },
+  "kuro_A@alt1": {
+   "voice": "kuro_A",
+   "arm": "alt1",
+   "label": "替代 1：kuro_3 B r0t0（131 Hz，同一句）",
+   "note": "同一句話、仍深沉，但比 107 Hz 不悶（保深沉路線）",
+   "file": "refs_ab/kuro_A@alt1.flac",
+   "sample_rate": 24000,
+   "duration_s": 5.04,
+   "ref_text": "我作文从没及格过。捷径，是我唯一的路。",
+   "source": "voice-r2/raw/r2_out/wav/kuro_A__B__kuro_3__r0t0.wav",
+   "source_sha256": "05a51762d781e459",
+   "trim": {
+    "lead_breath_trimmed_s": 0.0,
+    "tail_breath_trimmed_s": 0.0
+   }
+  },
+  "kuro_A@alt2": {
+   "voice": "kuro_A",
+   "arm": "alt2",
+   "label": "替代 2：kuro ref（會明顯變亮、變年輕）",
+   "note": "僅供參考：輕佻熱血路線，但音色會明顯變亮",
+   "file": "refs_ab/kuro_A@alt2.flac",
+   "sample_rate": 24000,
+   "duration_s": 4.56,
+   "ref_text": "大家好，今天天气很好，我们一起把这件事做完吧。",
+   "source": "voice-r2/raw/r2_out/wav/kuro_A__ref.wav",
+   "source_sha256": "8b81c44545f949e2",
+   "trim": {
+    "lead_breath_trimmed_s": 0.0,
+    "tail_breath_trimmed_s": 0.0
+   }
+  },
+  "rin_A@tight": {
+   "voice": "rin_A",
+   "arm": "tight",
+   "label": "現行錨點＋收緊頭尾",
+   "note": "同一段錄音：偵測到的句首／句尾吸氣先裁掉，再把頭尾收緊（句首留 20 ms、句尾留 60 ms）",
+   "file": "refs_ab/rin_A@tight.flac",
+   "sample_rate": 24000,
+   "duration_s": 3.45,
+   "ref_text": "你来得正好。公告要在明天前全部更新。",
+   "source": "r2 rin_A__A__rin_1__r0t0",
+   "trim": {
+    "tight_lead_cut_s": 0.0,
+    "tight_tail_cut_s": 0.07,
+    "lead_breath_trimmed_s": 0.0,
+    "tail_breath_trimmed_s": 0.0
+   }
+  },
+  "npc_woman_A@tight": {
+   "voice": "npc_woman_A",
+   "arm": "tight",
+   "label": "現行錨點＋收緊頭尾",
+   "note": "同一段錄音：偵測到的句首／句尾吸氣先裁掉，再把頭尾收緊（句首留 20 ms、句尾留 60 ms）",
+   "file": "refs_ab/npc_woman_A@tight.flac",
+   "sample_rate": 24000,
+   "duration_s": 3.11,
+   "ref_text": "哎呀，英文页那个，是我翻的。",
+   "source": "r3 npc_woman_A__npc_woman_3__r0t2（「哎呀……英文頁那個，是我翻的」、164 Hz，使用者選）",
+   "trim": {
+    "tight_lead_cut_s": 0.02,
+    "tight_tail_cut_s": 0.15,
+    "lead_breath_trimmed_s": 0.0,
+    "tail_breath_trimmed_s": 0.0
+   }
+  }
+ },
+ "voices": {
+  "hare_D@cur": {
+   "voice": "hare_D",
+   "arm": "cur",
+   "label": "現行錨點（r3 hare_D__hare_2__r0t0（驚訝句、318 Hz，使用者選））",
+   "note": "使用者選定的那段錄音",
+   "file": "refs_ab/hare_D@cur.flac",
+   "sample_rate": 24000,
+   "duration_s": 4.96,
+   "ref_text": "打扰了！结论先说：我带了炸鸡排，还有，旧公告页搬家了！",
+   "source": "r3 hare_D__hare_2__r0t0（驚訝句、318 Hz，使用者選）",
+   "trim": null
+  },
+  "kuro_A@cur": {
+   "voice": "kuro_A",
+   "arm": "cur",
+   "label": "現行錨點（r3 kuro_A__kuro_3__r0t1（「我作文從沒及格過」、107 Hz 偏低沉，使用者選））",
+   "note": "使用者選定的那段錄音",
+   "file": "refs_ab/kuro_A@cur.flac",
+   "sample_rate": 24000,
+   "duration_s": 4.72,
+   "ref_text": "我作文从没及格过。捷径，是我唯一的路。",
+   "source": "r3 kuro_A__kuro_3__r0t1（「我作文從沒及格過」、107 Hz 偏低沉，使用者選）",
+   "trim": null
+  },
+  "mirai_A@cur": {
+   "voice": "mirai_A",
+   "arm": "cur",
+   "label": "現行錨點（r2 mirai_A__A__mirai_4__r0t0（「我一直怕，自己只是別人內容的複製品」，使用者選））",
+   "note": "使用者選定的那段錄音",
+   "file": "refs_ab/mirai_A@cur.flac",
+   "sample_rate": 24000,
+   "duration_s": 3.52,
+   "ref_text": "我一直怕，自己只是别人内容的复制品。",
+   "source": "r2 mirai_A__A__mirai_4__r0t0（「我一直怕，自己只是別人內容的複製品」，使用者選）",
+   "trim": null
+  },
+  "rin_A@cur": {
+   "voice": "rin_A",
+   "arm": "cur",
+   "label": "現行錨點（r2 rin_A__A__rin_1__r0t0）",
+   "note": "使用者選定的那段錄音",
+   "file": "refs_ab/rin_A@cur.flac",
+   "sample_rate": 24000,
+   "duration_s": 3.52,
+   "ref_text": "你来得正好。公告要在明天前全部更新。",
+   "source": "r2 rin_A__A__rin_1__r0t0",
+   "trim": null
+  },
+  "npc_woman_A@cur": {
+   "voice": "npc_woman_A",
+   "arm": "cur",
+   "label": "現行錨點（r3 npc_woman_A__npc_woman_3__r0t2（「哎呀……英文頁那個，是我翻的」、164 Hz，使用者選））",
+   "note": "使用者選定的那段錄音",
+   "file": "refs_ab/npc_woman_A@cur.flac",
+   "sample_rate": 24000,
+   "duration_s": 3.28,
+   "ref_text": "哎呀，英文页那个，是我翻的。",
+   "source": "r3 npc_woman_A__npc_woman_3__r0t2（「哎呀……英文頁那個，是我翻的」、164 Hz，使用者選）",
+   "trim": null
+  },
+  "npc_boy_A@cur": {
+   "voice": "npc_boy_A",
+   "arm": "cur",
+   "label": "現行錨點（r2 npc_boy_A__A__npc_boy_1__r0t0）",
+   "note": "使用者選定的那段錄音",
+   "file": "refs_ab/npc_boy_A@cur.flac",
+   "sample_rate": 24000,
+   "duration_s": 2.8,
+   "ref_text": "周六。两点。体育馆。",
+   "source": "r2 npc_boy_A__A__npc_boy_1__r0t0",
+   "trim": null
+  },
+  "hare_D@alt1": {
+   "voice": "hare_D",
+   "arm": "alt1",
+   "label": "替代：hare_1 r0t3（259.5 Hz，「結論先說」）",
+   "note": "同一副爽朗班長嗓，音高從 318 Hz 降到約 260 Hz，不再是亢奮驚嘆句",
+   "file": "refs_ab/hare_D@alt1.flac",
+   "sample_rate": 24000,
+   "duration_s": 3.2,
+   "ref_text": "结论先说：今天要吃遍整条街！",
+   "source": "voice-r3/raw/r3_out/wav/hare_D__hare_1__r0t3.wav",
+   "source_sha256": "1f544ddec84795fc",
+   "trim": {
+    "lead_breath_trimmed_s": 0.0,
+    "tail_breath_trimmed_s": 0.0
+   }
+  },
+  "mirai_A@alt1": {
+   "voice": "mirai_A",
+   "arm": "alt1",
+   "label": "替代 1：mirai_1 r1t2（「已讀取。你比預約時間早到三分鐘。」）",
+   "note": "冷靜平穩、沒有恐懼氣音；選角時你曾把這段誤標成「凜」並說喜歡它",
+   "file": "refs_ab/mirai_A@alt1.flac",
+   "sample_rate": 24000,
+   "duration_s": 4.32,
+   "ref_text": "已读取。你比预约时间早到三分钟。",
+   "source": "voice-r2/raw/r2_out/wav/mirai_A__A__mirai_1__r1t2.wav",
+   "source_sha256": "37358da0e6ec60dc",
+   "trim": {
+    "lead_breath_trimmed_s": 0.0,
+    "tail_breath_trimmed_s": 0.0
+   }
+  },
+  "mirai_A@alt2": {
+   "voice": "mirai_A",
+   "arm": "alt2",
+   "label": "替代 2：mirai_2 r0t0（「星座，就像知識圖譜…」）",
+   "note": "較長（6.3 秒）、說明口吻、沒有哭腔",
+   "file": "refs_ab/mirai_A@alt2.flac",
+   "sample_rate": 24000,
+   "duration_s": 6.32,
+   "ref_text": "星座，就像知识图谱。星与星之间，有连线。",
+   "source": "voice-r2/raw/r2_out/wav/mirai_A__A__mirai_2__r0t0.wav",
+   "source_sha256": "db4ea59d6c73dcc0",
+   "trim": {
+    "lead_breath_trimmed_s": 0.0,
+    "tail_breath_trimmed_s": 0.0
+   }
+  },
+  "npc_boy_A@alt1": {
+   "voice": "npc_boy_A",
+   "arm": "alt1",
+   "label": "替代：npc_boy ref（3.5 秒完整句）",
+   "note": "完整連貫的中性句，補足現行 2.8 秒碎詞（週六。兩點。體育館。）缺的韻律",
+   "file": "refs_ab/npc_boy_A@alt1.flac",
+   "sample_rate": 24000,
+   "duration_s": 3.52,
+   "ref_text": "大家好，今天天气很好，我们一起把这件事做完吧。",
+   "source": "voice-r2/raw/r2_out/wav/npc_boy_A__ref.wav",
+   "source_sha256": "2ab06946e68f3984",
+   "trim": {
+    "lead_breath_trimmed_s": 0.0,
+    "tail_breath_trimmed_s": 0.0
+   }
+  },
+  "npc_woman_A@alt1": {
+   "voice": "npc_woman_A",
+   "arm": "alt1",
+   "label": "替代：npc_woman_1 r0t1（「哎呀，來了來了。這位是……機器人嗎？」）",
+   "note": "148.8 Hz，與現行最接近、沒有疲憊嘆氣",
+   "file": "refs_ab/npc_woman_A@alt1.flac",
+   "sample_rate": 24000,
+   "duration_s": 4.56,
+   "ref_text": "哎呀，来了来了。这位是，机器人吗？",
+   "source": "voice-r3/raw/r3_out/wav/npc_woman_A__npc_woman_1__r0t1.wav",
+   "source_sha256": "80ad67b126cb1ecb",
+   "trim": {
+    "lead_breath_trimmed_s": 0.0,
+    "tail_breath_trimmed_s": 0.0
+   }
+  },
+  "kuro_A@alt1": {
+   "voice": "kuro_A",
+   "arm": "alt1",
+   "label": "替代 1：kuro_3 B r0t0（131 Hz，同一句）",
+   "note": "同一句話、仍深沉，但比 107 Hz 不悶（保深沉路線）",
+   "file": "refs_ab/kuro_A@alt1.flac",
+   "sample_rate": 24000,
+   "duration_s": 5.04,
+   "ref_text": "我作文从没及格过。捷径，是我唯一的路。",
+   "source": "voice-r2/raw/r2_out/wav/kuro_A__B__kuro_3__r0t0.wav",
+   "source_sha256": "05a51762d781e459",
+   "trim": {
+    "lead_breath_trimmed_s": 0.0,
+    "tail_breath_trimmed_s": 0.0
+   }
+  },
+  "kuro_A@alt2": {
+   "voice": "kuro_A",
+   "arm": "alt2",
+   "label": "替代 2：kuro ref（會明顯變亮、變年輕）",
+   "note": "僅供參考：輕佻熱血路線，但音色會明顯變亮",
+   "file": "refs_ab/kuro_A@alt2.flac",
+   "sample_rate": 24000,
+   "duration_s": 4.56,
+   "ref_text": "大家好，今天天气很好，我们一起把这件事做完吧。",
+   "source": "voice-r2/raw/r2_out/wav/kuro_A__ref.wav",
+   "source_sha256": "8b81c44545f949e2",
+   "trim": {
+    "lead_breath_trimmed_s": 0.0,
+    "tail_breath_trimmed_s": 0.0
+   }
+  },
+  "rin_A@tight": {
+   "voice": "rin_A",
+   "arm": "tight",
+   "label": "現行錨點＋收緊頭尾",
+   "note": "同一段錄音：偵測到的句首／句尾吸氣先裁掉，再把頭尾收緊（句首留 20 ms、句尾留 60 ms）",
+   "file": "refs_ab/rin_A@tight.flac",
+   "sample_rate": 24000,
+   "duration_s": 3.45,
+   "ref_text": "你来得正好。公告要在明天前全部更新。",
+   "source": "r2 rin_A__A__rin_1__r0t0",
+   "trim": {
+    "tight_lead_cut_s": 0.0,
+    "tight_tail_cut_s": 0.07,
+    "lead_breath_trimmed_s": 0.0,
+    "tail_breath_trimmed_s": 0.0
+   }
+  },
+  "npc_woman_A@tight": {
+   "voice": "npc_woman_A",
+   "arm": "tight",
+   "label": "現行錨點＋收緊頭尾",
+   "note": "同一段錄音：偵測到的句首／句尾吸氣先裁掉，再把頭尾收緊（句首留 20 ms、句尾留 60 ms）",
+   "file": "refs_ab/npc_woman_A@tight.flac",
+   "sample_rate": 24000,
+   "duration_s": 3.11,
+   "ref_text": "哎呀，英文页那个，是我翻的。",
+   "source": "r3 npc_woman_A__npc_woman_3__r0t2（「哎呀……英文頁那個，是我翻的」、164 Hz，使用者選）",
+   "trim": {
+    "tight_lead_cut_s": 0.02,
+    "tight_tail_cut_s": 0.15,
+    "lead_breath_trimmed_s": 0.0,
+    "tail_breath_trimmed_s": 0.0
+   }
+  }
+ }
+}

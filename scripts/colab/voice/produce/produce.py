@@ -195,7 +195,9 @@ def main():
     import torch
 
     t_boot = time.time()
+    breath_mod = None
     if engine == "clone":
+        import breath as breath_mod  # noqa: PLC0415  句首／句尾吸氣偵測與裁切（clone/breath.py）
         from clone_engine import CloneEvaluator, CloneTTS, load_refs  # noqa: PLC0415  只有複製模式才需要（本機乾跑不載入 torch 相關模組）
 
         log("載入 Qwen3-TTS Base（聲音複製，ICL）…")
@@ -233,6 +235,9 @@ def main():
         prog["gen_s"] += time.time() - t0
         for it, (wav, sr) in zip(batch, outs):
             t1 = time.time()
+            binfo = None
+            if breath_mod is not None:  # 複製模式：先把句首／句尾的吸氣裁掉（裁得乾淨才裁），之後的評測、存檔都是裁過的音檔；裁不乾淨 → 守門失敗 breath，優先選其他候選
+                wav, binfo = breath_mod.strip(wav, sr)
             try:
                 m = ev.measure(wav, sr, it["text_tts"], it["voice"])
             except Exception as e:  # noqa: BLE001  單一 take 評測出錯不該讓整個 chunk 掛掉：記錄後跳過這個 take（下一輪用新 seed 重抽）
@@ -243,6 +248,10 @@ def main():
             emb = m.pop("_emb")
             ok, fails = gate(m, gates, it["gate_voice"], it["nchar"], catchphrase=it["catch"], must_have=it["must"], head_token=it["head_token"])
             m.pop("_hyp_norm", None)
+            if binfo is not None:
+                if binfo.get("breath_left"):
+                    ok, fails = False, fails + ["breath"]
+                m["breath"] = {k: binfo.get(k) for k in ("lead", "tail", "breath_left", "mid_noise_ms", "ok")}
             m.update({"attempt": len(it["takes"]) + 1, "softened": it["soften"], "seed": seed, "passed": ok, "fails": fails, "penalty": round(penalty(m, fails), 2), "center_sim": center_sim(it["voice"], emb)})
             it["takes"].append({"attempt": m["attempt"], "softened": it["soften"], "passed": ok, "fails": fails, "cer": m["cer"], "cer_char": m["cer_char"], "f0": m["f0_median_hz"], "dur": m["duration_s"], "anchor_sim": m["anchor_sim"], "asr": m["asr_text"]})
             prog["takes"] += 1

@@ -1,61 +1,61 @@
 {
- "_note": "複製模式（PRODUCE_ENGINE=clone）每個聲音的守門設定。f0＝yin 中位數允許區間（Hz）：目前沿用 voices_r3.json（舊的設計模式區間），尚未依複製後的實際分佈校準——試產（clone/pilot）跑完會輸出建議區間，第二階段全量前再改這裡。anchor_sim_min＝take 與參考音檔錨點的說話人相似度下限（primary_encoder 算的）；null＝不守（試產階段只記錄，等一致性數據出來再依分佈訂門檻）。primary_encoder＝null 代表自動選第一個載入成功的（CAM++ → ECAPA → WavLM）。npc_f0：NPC 名牌覆寫 F0 區間（舊設計模式的天文社社長 [125,310] 是為激動情緒加的，複製模式先不沿用）。",
+ "_note": "複製模式（PRODUCE_ENGINE=clone）每個聲音的守門設定。f0＝yin 中位數允許區間（Hz）：第 1.5 階段依第一階段試產的分佈重訂（現行錨點）：凜 [180,295]（Gemini 建議）、晴 [220,370]、未來 [190,330]、翔 [85,155]、成年女性 [135,215]、NPC 少年 [100,235]、NPC 少女 [180,285]、千尋 [150,240]。**選定參考句之後（第二階段前）要再依該參考句的分佈改一次**——換參考句（例如晴 259.5 Hz、未來 mirai_1）F0 中位數會變；A/B 的 analysis_ab.md 有各 arm 的建議區間。anchor_sim_min＝take 與參考音檔錨點的說話人相似度下限（primary_encoder 算的）；null＝不守（試產階段只記錄，等一致性數據出來再依分佈訂門檻）。primary_encoder＝null 代表自動選第一個載入成功的（CAM++ → ECAPA → WavLM）。npc_f0：NPC 名牌覆寫 F0 區間（舊設計模式的天文社社長 [125,310] 是為激動情緒加的，複製模式先不沿用）。",
  "primary_encoder": null,
  "npc_f0": {},
  "voices": {
   "rin_A": {
    "f0": [
-    170,
-    270
+    180,
+    295
    ],
    "anchor_sim_min": null
   },
   "hare_D": {
    "f0": [
-    200,
-    335
+    220,
+    370
    ],
    "anchor_sim_min": null
   },
   "mirai_A": {
    "f0": [
     190,
-    290
+    330
    ],
    "anchor_sim_min": null
   },
   "sensei_A": {
    "f0": [
-    140,
-    235
+    150,
+    240
    ],
    "anchor_sim_min": null
   },
   "kuro_A": {
    "f0": [
-    95,
-    255
+    85,
+    155
    ],
    "anchor_sim_min": null
   },
   "npc_girl_A": {
    "f0": [
-    170,
-    270
+    180,
+    285
    ],
    "anchor_sim_min": null
   },
   "npc_boy_A": {
    "f0": [
-    110,
-    225
+    100,
+    235
    ],
    "anchor_sim_min": null
   },
   "npc_woman_A": {
    "f0": [
-    150,
-    235
+    135,
+    215
    ],
    "anchor_sim_min": null
   }
