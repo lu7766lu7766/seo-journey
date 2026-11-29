@@ -110,6 +110,20 @@ def build(pilot, ab, cu_used=None):
     rep_p = Path(ab) / "report.json"
     rep = json.loads(rep_p.read_text(encoding="utf-8")) if rep_p.exists() else {}
     res = {"cu_used": cu_used, "report": rep, "refs_check": rcheck, "encoder": ENC, "voices": {}}
+    # 參考錄音本身有多像現行錨點（身分漂移的基準：同一個聲音設定的不同 take 本來就不是同一個人——這正是舊管線「一個角色很多種聲音」的來源）
+    ref_vs_cur = {}
+    ap = Path(ab) / "anchors_ab.npz"
+    if ap.exists():
+        z = np.load(ap, allow_pickle=False)
+        names = json.loads(str(z["voices"]))
+        for enc in ("campplus", "ecapa", "wavlm"):
+            if enc not in z.files:
+                continue
+            for a in names:
+                cur = f"{a.split('@')[0]}@cur"
+                if a != cur and cur in names:
+                    ref_vs_cur.setdefault(a, {})[enc] = round(float(C.anchor_sims(z[enc][names.index(a)][None, :], z[enc][names.index(cur)])[0]), 3)
+    res["ref_vs_cur"] = ref_vs_cur
     for v, arms in plan["arms"].items():
         res["voices"][v] = {"arms": {}}
         for a in arms:
@@ -118,6 +132,7 @@ def build(pilot, ab, cu_used=None):
                 s = arm_stats(rs)
                 s["label"], s["ref_duration_s"], s["ref_text"] = refs[a]["label"], refs[a]["duration_s"], refs[a]["ref_text"]
                 s["ref_check"] = rcheck.get(a)
+                s["ref_vs_cur"] = ref_vs_cur.get(a)
                 res["voices"][v]["arms"][a] = s
     return res
 
@@ -130,10 +145,10 @@ def markdown(res):
     out = [f"# 參考句 A/B：每個聲音、每個參考版本的機器指標\n", f"編碼器 {res['encoder']}；CU 用量 {res.get('cu_used')}；{res.get('report', {}).get('gpu')}／{res.get('report', {}).get('precision')}\n",
            "指標說明：sim_cur＝對現行錨點的相似度（身分基準）；兩兩＝同角色不同句的相似度；F0 寬度＝(p90−p10)/中位；吸氣＝句首偵測到吸氣的比例（裁切前）。\n"]
     for v, d in res["voices"].items():
-        out.append(f"\n## {v}\n\n| arm | 參考秒數 | 逐字稿 CER | n | 通過率 | CER 平均 | sim_cur 中位／p10 | 兩兩 中位／p10 | F0 p10／中位／p90 | F0 寬度 | 句首吸氣 | F0 建議區間 |\n|---|---|---|---|---|---|---|---|---|---|---|---|")
+        out.append(f"\n## {v}\n\n| arm | 參考秒數 | 參考本身像現行錨點 | 逐字稿 CER | n | 通過率 | CER 平均 | sim_cur 中位／p10 | 兩兩 中位／p10 | F0 p10／中位／p90 | F0 寬度 | 句首吸氣 | F0 建議區間 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|")
         for a, s in d["arms"].items():
             rc = s.get("ref_check") or {}
-            out.append(f"| {a} | {s['ref_duration_s']} | {fmt(rc.get('cer_pinyin'))} | {s['n']} | {fmt(s['pass_rate'])} | {fmt(s['cer_mean'], 4)} | {fmt(s['sim_cur'].get('median'))}／{fmt(s['sim_cur'].get('p10'))} | {fmt(s['pair_diff_line'].get('median'))}／{fmt(s['pair_diff_line'].get('p10'))} | "
+            out.append(f"| {a} | {s['ref_duration_s']} | {fmt((s.get('ref_vs_cur') or {}).get(ENC)) if a.split('@')[1] != 'cur' else '—'} | {fmt(rc.get('cer_pinyin'))} | {s['n']} | {fmt(s['pass_rate'])} | {fmt(s['cer_mean'], 4)} | {fmt(s['sim_cur'].get('median'))}／{fmt(s['sim_cur'].get('p10'))} | {fmt(s['pair_diff_line'].get('median'))}／{fmt(s['pair_diff_line'].get('p10'))} | "
                        f"{s['f0']['p10']}／{s['f0']['median']}／{s['f0']['p90']} | {fmt(s['f0']['spread'])} | {fmt(s['breath_lead_rate'], 2)} | {s['f0_range_suggested']} |")
     return "\n".join(out) + "\n"
 

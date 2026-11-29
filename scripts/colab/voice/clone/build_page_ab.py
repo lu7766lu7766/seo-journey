@@ -187,13 +187,14 @@ def build(a, conv, kbps=None):
             for arm in arms:
                 s += f"<div class='col'><h5>{E(arm_short(arm))}</h5>" + cell(arm, l["id"], 0, conv, pt, at, vcfg, enc, kbps) + cell(arm, l["id"], 1, conv, pt, at, vcfg, enc, kbps) + "</div>"
             s += "</div></div>"
-        s += "<h4>機器指標摘要（輔助；音色、情緒要用耳朵判斷）</h4><table><tr><th>版本</th><th>候選</th><th>守門通過</th><th>像現行錨點（中位／p10）</th><th>同角色不同句相似度（中位／p10）</th><th>F0 p10／中位／p90</th><th>F0 寬度</th><th>句首有吸氣</th><th>CER 平均</th></tr>"
+        s += "<h4>機器指標摘要（輔助；音色、情緒要用耳朵判斷）</h4><table><tr><th>版本</th><th>參考錄音本身像現行錨點</th><th>候選</th><th>守門通過</th><th>像現行錨點（中位／p10）</th><th>同角色不同句相似度（中位／p10）</th><th>F0 p10／中位／p90</th><th>F0 寬度</th><th>句首有吸氣</th><th>CER 平均</th></tr>"
         for arm in arms:
             st = vs.get(arm)
             if not st:
                 continue
             f = lambda x: "—" if x is None else f"{x:.2f}"  # noqa: E731
-            s += (f"<tr><td>{E(arm_short(arm))}</td><td>{st['n']}</td><td>{st['pass_rate'] * 100:.0f}%</td><td>{f(st['sim_cur'].get('median'))}／{f(st['sim_cur'].get('p10'))}</td><td>{f(st['pair_diff_line'].get('median'))}／{f(st['pair_diff_line'].get('p10'))}</td>"
+            rv = (st.get("ref_vs_cur") or {}).get(enc)
+            s += (f"<tr><td>{E(arm_short(arm))}</td><td>{'—' if rv is None else f'{rv:.2f}'}</td><td>{st['n']}</td><td>{st['pass_rate'] * 100:.0f}%</td><td>{f(st['sim_cur'].get('median'))}／{f(st['sim_cur'].get('p10'))}</td><td>{f(st['pair_diff_line'].get('median'))}／{f(st['pair_diff_line'].get('p10'))}</td>"
                   f"<td>{st['f0']['p10']:.0f}／{st['f0']['median']:.0f}／{st['f0']['p90']:.0f}</td><td>{st['f0']['spread']}</td><td>{(st['breath_lead_rate'] or 0) * 100:.0f}%</td><td>{st['cer_mean']}</td></tr>")
         s += "</table></section>"
         secs.append(s)
