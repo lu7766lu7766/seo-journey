@@ -1,0 +1,99 @@
+{
+ "_note": "複製模式（Qwen3-TTS-12Hz-1.7B-Base、ICL）的參考音檔。每個聲音一段：就是使用者聽過後選定的那個 take 的原始 24 kHz／16-bit WAV（無損轉成 FLAC，轉回 PCM 與原檔逐樣本相同；anchors/*.mp3 是同一段的 48 kbps 版本，只拿來給人聽與舊守門）。ref_text＝當時實際送進 TTS 的文字（簡體、已 prep_text），也就是音檔裡說的話；VM 端會再用 Paraformer 比對一次（clone_pilot 的 refs_check.json）。全部是 VoiceDesign 以文字描述生成的合成聲音，不含任何真人錄音。 2026-11-29：使用者聽過 A/B 後，mirai_A 改用 mirai_1 r1t2、npc_boy_A 改用 npc_boy ref（replaced 欄位記錄原錨點）；其餘 6 個聲音維持現行錨點。 2026-11-29：使用者聽過 A/B 後，mirai_A 改用 mirai_1 r1t2、npc_boy_A 改用 npc_boy ref（replaced 欄位記錄原錨點）；其餘 6 個聲音維持現行錨點。",
+ "voices": {
+  "hare_D": {
+   "file": "refs/hare_D.flac",
+   "sample_rate": 24000,
+   "duration_s": 4.96,
+   "ref_text": "打扰了！结论先说：我带了炸鸡排，还有，旧公告页搬家了！",
+   "shown_text": "打擾了！結論先說：我帶了炸雞排，還有，舊公告頁搬家了！",
+   "source": "r3 hare_D__hare_2__r0t0（驚訝句、318 Hz，使用者選）",
+   "source_wav": "voice-r3/raw/r3_out/wav/hare_D__hare_2__r0t0.wav",
+   "source_wav_sha256": "6702c5185554858f"
+  },
+  "kuro_A": {
+   "file": "refs/kuro_A.flac",
+   "sample_rate": 24000,
+   "duration_s": 4.72,
+   "ref_text": "我作文从没及格过。捷径，是我唯一的路。",
+   "shown_text": "我作文從沒及格過。捷徑，是我唯一的路。",
+   "source": "r3 kuro_A__kuro_3__r0t1（「我作文從沒及格過」、107 Hz 偏低沉，使用者選）",
+   "source_wav": "voice-r3/raw/r3_out/wav/kuro_A__kuro_3__r0t1.wav",
+   "source_wav_sha256": "84878191f8223f99"
+  },
+  "mirai_A": {
+   "file": "refs/mirai_A.flac",
+   "sample_rate": 24000,
+   "duration_s": 4.32,
+   "ref_text": "已读取。你比预约时间早到三分钟。",
+   "shown_text": "已读取。你比预约时间早到三分钟。",
+   "source": "r2 mirai_A__A__mirai_1__r1t2（替代 1：mirai_1 r1t2（「已讀取。你比預約時間早到三分鐘。」）；使用者 2026-11-29 選定）",
+   "source_wav": "voice-r2/raw/r2_out/wav/mirai_A__A__mirai_1__r1t2.wav",
+   "source_wav_sha256": "37358da0e6ec60dc",
+   "chosen_arm": "mirai_A@alt1",
+   "replaced": {
+    "source": "r2 mirai_A__A__mirai_4__r0t0（「我一直怕，自己只是別人內容的複製品」，使用者選）",
+    "ref_text": "我一直怕，自己只是别人内容的复制品。",
+    "date": "2026-11-29",
+    "reason": "原錨點（mirai_4「我一直怕，自己只是別人內容的複製品」）帶恐懼氣音，複製後開心句像要哭；使用者聽過 A/B 後選定 mirai_1 r1t2（冷靜、無氣音）"
+   }
+  },
+  "rin_A": {
+   "file": "refs/rin_A.flac",
+   "sample_rate": 24000,
+   "duration_s": 3.52,
+   "ref_text": "你来得正好。公告要在明天前全部更新。",
+   "shown_text": "你來得正好。公告要在明天前全部更新。",
+   "source": "r2 rin_A__A__rin_1__r0t0",
+   "source_wav": "voice-r2/raw/r2_out/wav/rin_A__A__rin_1__r0t0.wav",
+   "source_wav_sha256": "fac610cc4327b28d"
+  },
+  "sensei_A": {
+   "file": "refs/sensei_A.flac",
+   "sample_rate": 24000,
+   "duration_s": 7.44,
+   "ref_text": "所谓有帮助，先问自己：这是谁写的？他真的做过这件事吗？",
+   "shown_text": "所謂有幫助，先問自己：這是誰寫的？他真的做過這件事嗎？",
+   "source": "r2 sensei_A__A__sensei_3__r0t0（「所謂有幫助，先問自己…」，使用者選）",
+   "source_wav": "voice-r2/raw/r2_out/wav/sensei_A__A__sensei_3__r0t0.wav",
+   "source_wav_sha256": "13d71006b5a0e123"
+  },
+  "npc_woman_A": {
+   "file": "refs/npc_woman_A.flac",
+   "sample_rate": 24000,
+   "duration_s": 3.28,
+   "ref_text": "哎呀，英文页那个，是我翻的。",
+   "shown_text": "哎呀……英文頁那個，是我翻的。",
+   "source": "r3 npc_woman_A__npc_woman_3__r0t2（「哎呀……英文頁那個，是我翻的」、164 Hz，使用者選）",
+   "source_wav": "voice-r3/raw/r3_out/wav/npc_woman_A__npc_woman_3__r0t2.wav",
+   "source_wav_sha256": "8e33e928c99c41fc"
+  },
+  "npc_girl_A": {
+   "file": "refs/npc_girl_A.flac",
+   "sample_rate": 24000,
+   "duration_s": 3.76,
+   "ref_text": "别急。面团要醒，人也要。",
+   "shown_text": "別急。麵團要醒，人也要。",
+   "source": "r2 npc_girl_A__A__npc_girl_1__r0t0",
+   "source_wav": "voice-r2/raw/r2_out/wav/npc_girl_A__A__npc_girl_1__r0t0.wav",
+   "source_wav_sha256": "f1071090fd4a48b1"
+  },
+  "npc_boy_A": {
+   "file": "refs/npc_boy_A.flac",
+   "sample_rate": 24000,
+   "duration_s": 3.52,
+   "ref_text": "大家好，今天天气很好，我们一起把这件事做完吧。",
+   "shown_text": "大家好，今天天气很好，我们一起把这件事做完吧。",
+   "source": "r2 npc_boy_A__ref（替代：npc_boy ref（3.5 秒完整句）；使用者 2026-11-29 選定）",
+   "source_wav": "voice-r2/raw/r2_out/wav/npc_boy_A__ref.wav",
+   "source_wav_sha256": "2ab06946e68f3984",
+   "chosen_arm": "npc_boy_A@alt1",
+   "replaced": {
+    "source": "r2 npc_boy_A__A__npc_boy_1__r0t0",
+    "ref_text": "周六。两点。体育馆。",
+    "date": "2026-11-29",
+    "reason": "原錨點（npc_boy_1「週六。兩點。體育館。」只有 2.8 秒碎詞）短句聲調不穩、長句掉頻；使用者聽過 A/B 後選定 3.52 秒完整中性句 npc_boy ref"
+   }
+  }
+ }
+}

@@ -12,7 +12,9 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
 lines = json.loads((REPO / "scripts/audio/voice-lines.json").read_text(encoding="utf-8"))["lines"]
 L = {f"{l['sceneId']}/{l['key']}": l for l in lines}
-pins = {k: v for k, v in json.loads((HERE / "pins.json").read_text(encoding="utf-8")).items() if not k.startswith("_")}
+ARCH_PINS = HERE.parent / "archive" / "pins_r4-r7_old_design_voice.json"  # 舊設計模式的 26 個 pin（已封存）：當 finalize 的 pin 功能測試資料
+ARCH_DIR = HERE.parent / "archive" / "pins_mp3_old_design_voice"
+pins = {k: v for k, v in json.loads(ARCH_PINS.read_text(encoding="utf-8")).items() if not k.startswith("_")}
 ids = [i for i in L if i not in pins]
 ok_id, nr_id, hard_id, none_id = ids[0], ids[1], ids[2], ids[3]
 td = Path(tempfile.mkdtemp())
@@ -50,7 +52,7 @@ def review(lid, kept):
     p = raw / "review" / sc
     p.mkdir(parents=True, exist_ok=True)
     for k in kept:
-        shutil.copy(HERE.parent / "pins" / "w1__784e070e9823.mp3", p / k["file"])
+        shutil.copy(ARCH_DIR / "w1__784e070e9823.mp3", p / k["file"])
     (p / f"{key}.json").write_text(json.dumps({"id": lid, "kept": kept}), encoding="utf-8")
 
 
@@ -60,7 +62,7 @@ review(nr_id, [{"file": f"{nr_id.split('/')[1]}__f1.mp3", "fails": ["f0_high"], 
 put("failed", hard_id, sidecar(hard_id, "failed"))
 review(hard_id, [{"file": f"{hard_id.split('/')[1]}__f1.mp3", "fails": ["yue"], "cer": 0.0, "f0": 200, "asr_text": "粵"}])
 put("failed", none_id, sidecar(none_id, "failed"))
-r = subprocess.run([sys.executable, str(HERE / "finalize_produce.py"), "--raw", str(raw), "--public", str(pub), "--summary", str(td / "sum.json"), "--flags-out", str(td / "flags.json")], capture_output=True, text=True)
+r = subprocess.run([sys.executable, str(HERE / "finalize_produce.py"), "--raw", str(raw), "--public", str(pub), "--pins", str(ARCH_PINS), "--pins-dir", str(ARCH_DIR), "--summary", str(td / "sum.json"), "--flags-out", str(td / "flags.json")], capture_output=True, text=True)
 check(r.returncode == 0, r.stdout[-500:] + r.stderr[-500:])
 man = json.loads((pub / "manifest.json").read_text(encoding="utf-8"))
 flags = json.loads((td / "flags.json").read_text(encoding="utf-8"))
@@ -75,7 +77,7 @@ check(sm["out_of_range"] == [] and sm["true_peak_max_dbtp"] <= -2.0 and -17.5 <=
 for v in man.values():
     check(set(v) == {"src", "duration"} and v["duration"] > 0, v)
 # 再跑一次：全部走快取跳過，結果相同
-r2 = subprocess.run([sys.executable, str(HERE / "finalize_produce.py"), "--raw", str(raw), "--public", str(pub), "--summary", str(td / "sum2.json"), "--flags-out", str(td / "flags2.json")], capture_output=True, text=True)
+r2 = subprocess.run([sys.executable, str(HERE / "finalize_produce.py"), "--raw", str(raw), "--public", str(pub), "--pins", str(ARCH_PINS), "--pins-dir", str(ARCH_DIR), "--summary", str(td / "sum2.json"), "--flags-out", str(td / "flags2.json")], capture_output=True, text=True)
 sm2 = json.loads((td / "sum2.json").read_text(encoding="utf-8"))
 check(r2.returncode == 0 and sm2["this_run_converted"] == 0 and sm2["mp3_total"] == sm["mp3_total"], sm2)
 # --no-pins／--no-fallback（驗證集模式）

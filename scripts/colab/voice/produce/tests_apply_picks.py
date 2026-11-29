@@ -16,8 +16,8 @@ import apply_picks as AP  # noqa: E402
 from finalize_r6 import src_mp3  # noqa: E402
 from postprocess_r4 import BAND, TP_MAX, mp3_stats, to_mp3  # noqa: E402
 
-REAL = [REPO / "public/audio/voice/manifest.json", HERE / "pins.json", HERE / "review_flags.json"]
-PINS_REAL = HERE.parent / "pins"
+REAL = [REPO / "public/audio/voice/manifest.json", HERE.parent / "archive" / "pins_r4-r7_old_design_voice.json", HERE / "review_flags.json"]  # 舊設計模式的 pin 已封存（2026-11-29），當 apply_picks 的測試資料
+PINS_REAL = HERE.parent / "archive" / "pins_mp3_old_design_voice"
 
 
 def sha(p):

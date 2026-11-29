@@ -1,5 +1,5 @@
 {
- "_note": "說話人錨點：每個聲音一個參考音檔（mp3 48 kbps、單檔 < 200 KB），量產時 take 的 WavLM x-vector 與錨點的餘弦相似度必須 ≥ voices_r3.json 的 anchor_sim_min。校準資料＝第二／三輪與煙霧測試的現有 take（已知正常），npc_woman_A__npc_woman_4__r0t1（Gemini 判定跑偏成大叔嗓）當作要擋的負例；錨點由使用者聽過後指定（見各聲音的 anchor_source）。門檻＝已知正常 take 的最小值 − 0.06，向下取到 0.02 的倍數。WavLM-base-plus-sv 區分相近的合成女聲能力有限（別的聲音的 take 與錨點相似度最高 0.97），所以這個守門只擋『同一個聲音設定下明顯跑偏』，不是身分辨識。",
+ "_note": "說話人錨點：每個聲音一個參考音檔（mp3 48 kbps、單檔 < 200 KB），量產時 take 的 WavLM x-vector 與錨點的餘弦相似度必須 ≥ voices_r3.json 的 anchor_sim_min。校準資料＝第二／三輪與煙霧測試的現有 take（已知正常），npc_woman_A__npc_woman_4__r0t1（Gemini 判定跑偏成大叔嗓）當作要擋的負例；錨點由使用者聽過後指定（見各聲音的 anchor_source）。門檻＝已知正常 take 的最小值 − 0.06，向下取到 0.02 的倍數。WavLM-base-plus-sv 區分相近的合成女聲能力有限（別的聲音的 take 與錨點相似度最高 0.97），所以這個守門只擋『同一個聲音設定下明顯跑偏』，不是身分辨識。 2026-11-29：mirai_A、npc_boy_A 的錨點更換（見各自的 changed 欄位）；這兩個聲音的 WavLM 統計已清除。 2026-11-29：mirai_A、npc_boy_A 的錨點更換（見各自的 changed 欄位）；這兩個聲音的 WavLM 統計已清除。",
  "anchors": {
   "hare_D": {
    "anchor_source": "r3 hare_D__hare_2__r0t0（驚訝句、318 Hz，使用者選）",
@@ -46,15 +46,10 @@
    "n_ge_threshold": 4
   },
   "mirai_A": {
-   "anchor_source": "r2 r2_mirai_A__mirai_4（「我一直怕，自己只是別人內容的複製品」，使用者選）",
-   "n_known_good": 6,
-   "min": 0.751,
-   "p10": 0.758,
-   "median": 0.825,
-   "max": 0.942,
-   "other_voices_max": 0.964,
-   "anchor_sim_min": 0.68,
-   "n_ge_threshold": 6
+   "anchor_source": "r2 mirai_A__A__mirai_1__r1t2（替代 1：mirai_1 r1t2（「已讀取。你比預約時間早到三分鐘。」），使用者 2026-11-29 選定）",
+   "changed": "2026-11-29：使用者聽過複製模式 A/B 後更換參考句。原：r2 r2_mirai_A__mirai_4（「我一直怕，自己只是別人內容的複製品」，使用者選）。原因：原錨點（mirai_4「我一直怕，自己只是別人內容的複製品」）帶恐懼氣音，複製後開心句像要哭；使用者聽過 A/B 後選定 mirai_1 r1t2（冷靜、無氣音）",
+   "wavlm_calibration": null,
+   "note": "舊設計模式的 WavLM 校準統計（n_known_good／min／median／anchor_sim_min）對新錨點無效，已清除；複製模式的說話人守門改用 CAM++（clone/voices_clone.json 的 anchor_sim_min）。"
   },
   "sensei_A": {
    "anchor_source": "r2 r2_sensei_A__sensei_3（「所謂有幫助，先問自己…」，使用者選）",
@@ -79,15 +74,10 @@
    "n_ge_threshold": 4
   },
   "npc_boy_A": {
-   "anchor_source": "r2 r2_npc_boy_A__npc_boy_1",
-   "n_known_good": 6,
-   "min": 0.725,
-   "p10": 0.766,
-   "median": 0.856,
-   "max": 0.987,
-   "other_voices_max": 0.918,
-   "anchor_sim_min": 0.66,
-   "n_ge_threshold": 6
+   "anchor_source": "r2 npc_boy_A__ref（替代：npc_boy ref（3.5 秒完整句），使用者 2026-11-29 選定）",
+   "changed": "2026-11-29：使用者聽過複製模式 A/B 後更換參考句。原：r2 r2_npc_boy_A__npc_boy_1。原因：原錨點（npc_boy_1「週六。兩點。體育館。」只有 2.8 秒碎詞）短句聲調不穩、長句掉頻；使用者聽過 A/B 後選定 3.52 秒完整中性句 npc_boy ref",
+   "wavlm_calibration": null,
+   "note": "舊設計模式的 WavLM 校準統計（n_known_good／min／median／anchor_sim_min）對新錨點無效，已清除；複製模式的說話人守門改用 CAM++（clone/voices_clone.json 的 anchor_sim_min）。"
   }
  },
  "negative_example": {
