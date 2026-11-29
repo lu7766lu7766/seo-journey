@@ -769,6 +769,102 @@
      ]
     ]
    ]
+  },
+  "sad_mouth": {
+   "base": "normal",
+   "add": [
+    [
+     "ellipse",
+     240,
+     366,
+     314,
+     394
+    ]
+   ],
+   "protect": []
+  },
+  "warp_protect": {
+   "base": "normal",
+   "add": [],
+   "protect": [
+    [
+     "polygon",
+     [
+      [
+       244,
+       252
+      ],
+      [
+       298,
+       252
+      ],
+      [
+       298,
+       274
+      ],
+      [
+       289,
+       284
+      ],
+      [
+       295,
+       296
+      ],
+      [
+       303,
+       306
+      ],
+      [
+       305,
+       313
+      ],
+      [
+       286,
+       309
+      ],
+      [
+       268,
+       301
+      ],
+      [
+       256,
+       293
+      ],
+      [
+       250,
+       284
+      ],
+      [
+       244,
+       270
+      ]
+     ]
+    ],
+    [
+     "polygon",
+     [
+      [
+       240,
+       298
+      ],
+      [
+       262,
+       298
+      ],
+      [
+       252,
+       316
+      ]
+     ]
+    ],
+    [
+     "rect",
+     0,
+     0,
+     600,
+     232
+    ]
+   ]
   }
  },
  "rounds": {
@@ -1052,6 +1148,1885 @@
      603
     ]
    }
+  ],
+  "r3": [
+   {
+    "expr": "shock_b_ref",
+    "mask": "shock_eyes_hi",
+    "init": "shock_b",
+    "ip": "normal",
+    "ip_scale": 0.35,
+    "guidance": 6.5,
+    "steps": 30,
+    "prompt": "shocked, wide open eyes, raised eyebrows, sharp upturned eyes, thick black eyeliner, thick eyebrows, 1boy, dark grey-blue hair, grey eyes, clean lineart, soft cel shading",
+    "neg": "round eyes, big eyes, thin lineart, cute, blurry, lowres, extra eyelashes, green eyes, blue eyes, asymmetrical eyes",
+    "strengths": [
+     0.3,
+     0.45
+    ],
+    "seeds": [
+     701,
+     702
+    ]
+   },
+   {
+    "expr": "shock_b_ref",
+    "mask": "shock_eyes_hi",
+    "init": "shock_b",
+    "ip": "normal",
+    "ip_scale": 0.6,
+    "guidance": 6.5,
+    "steps": 30,
+    "prompt": "shocked, wide open eyes, raised eyebrows, sharp upturned eyes, thick black eyeliner, thick eyebrows, 1boy, dark grey-blue hair, grey eyes, clean lineart, soft cel shading",
+    "neg": "round eyes, big eyes, thin lineart, cute, blurry, lowres, extra eyelashes, green eyes, blue eyes, asymmetrical eyes",
+    "strengths": [
+     0.3,
+     0.45
+    ],
+    "seeds": [
+     701,
+     702
+    ]
+   },
+   {
+    "expr": "shock_c_ref",
+    "mask": "shock_eyes_hi",
+    "init": "shock_c",
+    "ip": "normal",
+    "ip_scale": 0.35,
+    "guidance": 6.5,
+    "steps": 30,
+    "prompt": "shocked, wide open eyes, raised eyebrows, sharp upturned eyes, thick black eyeliner, thick eyebrows, 1boy, dark grey-blue hair, grey eyes, clean lineart, soft cel shading",
+    "neg": "round eyes, big eyes, thin lineart, cute, blurry, lowres, extra eyelashes, green eyes, blue eyes, asymmetrical eyes",
+    "strengths": [
+     0.3,
+     0.45
+    ],
+    "seeds": [
+     701,
+     702
+    ]
+   },
+   {
+    "expr": "shock_c_ref",
+    "mask": "shock_eyes_hi",
+    "init": "shock_c",
+    "ip": "normal",
+    "ip_scale": 0.6,
+    "guidance": 6.5,
+    "steps": 30,
+    "prompt": "shocked, wide open eyes, raised eyebrows, sharp upturned eyes, thick black eyeliner, thick eyebrows, 1boy, dark grey-blue hair, grey eyes, clean lineart, soft cel shading",
+    "neg": "round eyes, big eyes, thin lineart, cute, blurry, lowres, extra eyelashes, green eyes, blue eyes, asymmetrical eyes",
+    "strengths": [
+     0.3,
+     0.45
+    ],
+    "seeds": [
+     701,
+     702
+    ]
+   },
+   {
+    "expr": "shock_d_ref",
+    "mask": "shock_eyes_hi",
+    "init": "shock_d",
+    "ip": "normal",
+    "ip_scale": 0.35,
+    "guidance": 6.5,
+    "steps": 30,
+    "prompt": "shocked, wide open eyes, raised eyebrows, sharp upturned eyes, thick black eyeliner, thick eyebrows, 1boy, dark grey-blue hair, grey eyes, clean lineart, soft cel shading",
+    "neg": "round eyes, big eyes, thin lineart, cute, blurry, lowres, extra eyelashes, green eyes, blue eyes, asymmetrical eyes",
+    "strengths": [
+     0.3,
+     0.45
+    ],
+    "seeds": [
+     701,
+     702
+    ]
+   },
+   {
+    "expr": "shock_d_ref",
+    "mask": "shock_eyes_hi",
+    "init": "shock_d",
+    "ip": "normal",
+    "ip_scale": 0.6,
+    "guidance": 6.5,
+    "steps": 30,
+    "prompt": "shocked, wide open eyes, raised eyebrows, sharp upturned eyes, thick black eyeliner, thick eyebrows, 1boy, dark grey-blue hair, grey eyes, clean lineart, soft cel shading",
+    "neg": "round eyes, big eyes, thin lineart, cute, blurry, lowres, extra eyelashes, green eyes, blue eyes, asymmetrical eyes",
+    "strengths": [
+     0.3,
+     0.45
+    ],
+    "seeds": [
+     701,
+     702
+    ]
+   },
+   {
+    "expr": "sad_c_ref",
+    "mask": "shock_eyes_hi",
+    "init": "sad_c",
+    "ip": "normal",
+    "ip_scale": 0.35,
+    "guidance": 6.5,
+    "steps": 30,
+    "prompt": "sad, worried eyebrows, inner eyebrows raised, drooping eyelids, sharp upturned eyes, thick black eyeliner, thick eyebrows, 1boy, dark grey-blue hair, grey eyes, clean lineart, soft cel shading",
+    "neg": "round eyes, big eyes, thin lineart, cute, blurry, lowres, extra eyelashes, green eyes, blue eyes, asymmetrical eyes",
+    "strengths": [
+     0.3,
+     0.45
+    ],
+    "seeds": [
+     701,
+     702
+    ]
+   },
+   {
+    "expr": "sad_c_ref",
+    "mask": "shock_eyes_hi",
+    "init": "sad_c",
+    "ip": "normal",
+    "ip_scale": 0.6,
+    "guidance": 6.5,
+    "steps": 30,
+    "prompt": "sad, worried eyebrows, inner eyebrows raised, drooping eyelids, sharp upturned eyes, thick black eyeliner, thick eyebrows, 1boy, dark grey-blue hair, grey eyes, clean lineart, soft cel shading",
+    "neg": "round eyes, big eyes, thin lineart, cute, blurry, lowres, extra eyelashes, green eyes, blue eyes, asymmetrical eyes",
+    "strengths": [
+     0.3,
+     0.45
+    ],
+    "seeds": [
+     701,
+     702
+    ]
+   },
+   {
+    "expr": "sad_d_ref",
+    "mask": "shock_eyes_hi",
+    "init": "sad_d",
+    "ip": "normal",
+    "ip_scale": 0.35,
+    "guidance": 6.5,
+    "steps": 30,
+    "prompt": "sad, worried eyebrows, inner eyebrows raised, drooping eyelids, sharp upturned eyes, thick black eyeliner, thick eyebrows, 1boy, dark grey-blue hair, grey eyes, clean lineart, soft cel shading",
+    "neg": "round eyes, big eyes, thin lineart, cute, blurry, lowres, extra eyelashes, green eyes, blue eyes, asymmetrical eyes",
+    "strengths": [
+     0.3,
+     0.45
+    ],
+    "seeds": [
+     701,
+     702
+    ]
+   },
+   {
+    "expr": "sad_d_ref",
+    "mask": "shock_eyes_hi",
+    "init": "sad_d",
+    "ip": "normal",
+    "ip_scale": 0.6,
+    "guidance": 6.5,
+    "steps": 30,
+    "prompt": "sad, worried eyebrows, inner eyebrows raised, drooping eyelids, sharp upturned eyes, thick black eyeliner, thick eyebrows, 1boy, dark grey-blue hair, grey eyes, clean lineart, soft cel shading",
+    "neg": "round eyes, big eyes, thin lineart, cute, blurry, lowres, extra eyelashes, green eyes, blue eyes, asymmetrical eyes",
+    "strengths": [
+     0.3,
+     0.45
+    ],
+    "seeds": [
+     701,
+     702
+    ]
+   },
+   {
+    "expr": "sad_e_ref",
+    "mask": "shock_eyes_hi",
+    "init": "sad_e",
+    "ip": "normal",
+    "ip_scale": 0.35,
+    "guidance": 6.5,
+    "steps": 30,
+    "prompt": "sad, worried eyebrows, inner eyebrows raised, drooping eyelids, sharp upturned eyes, thick black eyeliner, thick eyebrows, 1boy, dark grey-blue hair, grey eyes, clean lineart, soft cel shading",
+    "neg": "round eyes, big eyes, thin lineart, cute, blurry, lowres, extra eyelashes, green eyes, blue eyes, asymmetrical eyes",
+    "strengths": [
+     0.3,
+     0.45
+    ],
+    "seeds": [
+     701,
+     702
+    ]
+   },
+   {
+    "expr": "sad_e_ref",
+    "mask": "shock_eyes_hi",
+    "init": "sad_e",
+    "ip": "normal",
+    "ip_scale": 0.6,
+    "guidance": 6.5,
+    "steps": 30,
+    "prompt": "sad, worried eyebrows, inner eyebrows raised, drooping eyelids, sharp upturned eyes, thick black eyeliner, thick eyebrows, 1boy, dark grey-blue hair, grey eyes, clean lineart, soft cel shading",
+    "neg": "round eyes, big eyes, thin lineart, cute, blurry, lowres, extra eyelashes, green eyes, blue eyes, asymmetrical eyes",
+    "strengths": [
+     0.3,
+     0.45
+    ],
+    "seeds": [
+     701,
+     702
+    ]
+   },
+   {
+    "expr": "sad_c_mouth",
+    "mask": "sad_mouth",
+    "init": "sad_c",
+    "ip": "normal",
+    "ip_scale": 0.5,
+    "guidance": 6.5,
+    "steps": 30,
+    "prompt": "sad, mouth corners turned down, closed lips, thin lips, 1boy, grey eyes, clean thin lineart, soft cel shading",
+    "neg": "smile, open mouth, teeth, thick outlines, blurry, lowres",
+    "strengths": [
+     0.35,
+     0.5
+    ],
+    "seeds": [
+     711,
+     712
+    ]
+   },
+   {
+    "expr": "sad_e_mouth",
+    "mask": "sad_mouth",
+    "init": "sad_e",
+    "ip": "normal",
+    "ip_scale": 0.5,
+    "guidance": 6.5,
+    "steps": 30,
+    "prompt": "sad, mouth corners turned down, closed lips, thin lips, 1boy, grey eyes, clean thin lineart, soft cel shading",
+    "neg": "smile, open mouth, teeth, thick outlines, blurry, lowres",
+    "strengths": [
+     0.35,
+     0.5
+    ],
+    "seeds": [
+     711,
+     712
+    ]
+   },
+   {
+    "expr": "sad_f_mouth",
+    "mask": "sad_mouth",
+    "init": "sad_f",
+    "ip": "normal",
+    "ip_scale": 0.5,
+    "guidance": 6.5,
+    "steps": 30,
+    "prompt": "sad, mouth corners turned down, closed lips, thin lips, 1boy, grey eyes, clean thin lineart, soft cel shading",
+    "neg": "smile, open mouth, teeth, thick outlines, blurry, lowres",
+    "strengths": [
+     0.35,
+     0.5
+    ],
+    "seeds": [
+     711,
+     712
+    ]
+   }
   ]
- }
+ },
+ "warps": {
+  "shock": {
+   "protect_mask": "warp_protect",
+   "eyes": [
+    {
+     "x_outer": 196,
+     "x_inner": 242,
+     "taper": 12,
+     "slope": 0.15,
+     "keys": [
+      [
+       232,
+       0,
+       0
+      ],
+      [
+       266,
+       -10,
+       -17
+      ],
+      [
+       276,
+       -10,
+       -17
+      ],
+      [
+       281,
+       -6,
+       -6
+      ],
+      [
+       286,
+       -6,
+       -6
+      ],
+      [
+       298,
+       2,
+       2
+      ],
+      [
+       310,
+       0,
+       0
+      ],
+      [
+       320,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "x_outer": 346,
+     "x_inner": 290,
+     "taper": 12,
+     "slope": -0.27,
+     "keys": [
+      [
+       226,
+       0,
+       0
+      ],
+      [
+       258,
+       -10,
+       -17
+      ],
+      [
+       266,
+       -10,
+       -17
+      ],
+      [
+       276,
+       -6,
+       -6
+      ],
+      [
+       280,
+       -6,
+       -6
+      ],
+      [
+       291,
+       2,
+       2
+      ],
+      [
+       303,
+       0,
+       0
+      ],
+      [
+       313,
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   "variants": {
+    "a": {
+     "amp": 1.0,
+     "eyes": [
+      {
+       "x_outer": 196,
+       "x_inner": 242,
+       "taper": 12,
+       "slope": 0.15,
+       "keys": [
+        [
+         232,
+         0,
+         0
+        ],
+        [
+         266,
+         -8,
+         -14
+        ],
+        [
+         276,
+         -8,
+         -14
+        ],
+        [
+         281,
+         -5,
+         -5
+        ],
+        [
+         286,
+         -5,
+         -5
+        ],
+        [
+         298,
+         1.5,
+         1.5
+        ],
+        [
+         310,
+         0,
+         0
+        ],
+        [
+         320,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "x_outer": 346,
+       "x_inner": 290,
+       "taper": 12,
+       "slope": -0.27,
+       "keys": [
+        [
+         226,
+         0,
+         0
+        ],
+        [
+         258,
+         -8,
+         -14
+        ],
+        [
+         266,
+         -8,
+         -14
+        ],
+        [
+         276,
+         -5,
+         -5
+        ],
+        [
+         280,
+         -5,
+         -5
+        ],
+        [
+         291,
+         1.5,
+         1.5
+        ],
+        [
+         303,
+         0,
+         0
+        ],
+        [
+         313,
+         0,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    "b": {
+     "amp": 1.0,
+     "eyes": [
+      {
+       "x_outer": 196,
+       "x_inner": 242,
+       "taper": 12,
+       "slope": 0.15,
+       "keys": [
+        [
+         232,
+         0,
+         0
+        ],
+        [
+         266,
+         -10,
+         -17
+        ],
+        [
+         276,
+         -10,
+         -17
+        ],
+        [
+         281,
+         -6,
+         -6
+        ],
+        [
+         286,
+         -6,
+         -6
+        ],
+        [
+         298,
+         2,
+         2
+        ],
+        [
+         310,
+         0,
+         0
+        ],
+        [
+         320,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "x_outer": 346,
+       "x_inner": 290,
+       "taper": 12,
+       "slope": -0.27,
+       "keys": [
+        [
+         226,
+         0,
+         0
+        ],
+        [
+         258,
+         -10,
+         -17
+        ],
+        [
+         266,
+         -10,
+         -17
+        ],
+        [
+         276,
+         -6,
+         -6
+        ],
+        [
+         280,
+         -6,
+         -6
+        ],
+        [
+         291,
+         2,
+         2
+        ],
+        [
+         303,
+         0,
+         0
+        ],
+        [
+         313,
+         0,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    "c": {
+     "amp": 1.0,
+     "eyes": [
+      {
+       "x_outer": 196,
+       "x_inner": 242,
+       "taper": 12,
+       "slope": 0.15,
+       "keys": [
+        [
+         232,
+         0,
+         0
+        ],
+        [
+         266,
+         -12,
+         -20
+        ],
+        [
+         276,
+         -12,
+         -20
+        ],
+        [
+         281,
+         -7,
+         -7
+        ],
+        [
+         286,
+         -7,
+         -7
+        ],
+        [
+         298,
+         2.5,
+         2.5
+        ],
+        [
+         310,
+         0,
+         0
+        ],
+        [
+         320,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "x_outer": 346,
+       "x_inner": 290,
+       "taper": 12,
+       "slope": -0.27,
+       "keys": [
+        [
+         226,
+         0,
+         0
+        ],
+        [
+         258,
+         -12,
+         -20
+        ],
+        [
+         266,
+         -12,
+         -20
+        ],
+        [
+         276,
+         -7,
+         -7
+        ],
+        [
+         280,
+         -7,
+         -7
+        ],
+        [
+         291,
+         2.5,
+         2.5
+        ],
+        [
+         303,
+         0,
+         0
+        ],
+        [
+         313,
+         0,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    "d": {
+     "amp": 1.0,
+     "eyes": [
+      {
+       "x_outer": 196,
+       "x_inner": 242,
+       "taper": 12,
+       "slope": 0.15,
+       "keys": [
+        [
+         232,
+         0,
+         0
+        ],
+        [
+         266,
+         -14,
+         -22
+        ],
+        [
+         276,
+         -14,
+         -22
+        ],
+        [
+         281,
+         -8,
+         -8
+        ],
+        [
+         286,
+         -8,
+         -8
+        ],
+        [
+         298,
+         3,
+         3
+        ],
+        [
+         310,
+         0,
+         0
+        ],
+        [
+         320,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "x_outer": 346,
+       "x_inner": 290,
+       "taper": 12,
+       "slope": -0.27,
+       "keys": [
+        [
+         226,
+         0,
+         0
+        ],
+        [
+         258,
+         -14,
+         -22
+        ],
+        [
+         266,
+         -14,
+         -22
+        ],
+        [
+         276,
+         -8,
+         -8
+        ],
+        [
+         280,
+         -8,
+         -8
+        ],
+        [
+         291,
+         3,
+         3
+        ],
+        [
+         303,
+         0,
+         0
+        ],
+        [
+         313,
+         0,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    "e": {
+     "amp": 1.0,
+     "eyes": [
+      {
+       "x_outer": 196,
+       "x_inner": 242,
+       "taper": 12,
+       "slope": 0.15,
+       "keys": [
+        [
+         232,
+         0,
+         0
+        ],
+        [
+         266,
+         -16,
+         -24
+        ],
+        [
+         276,
+         -16,
+         -24
+        ],
+        [
+         281,
+         -8,
+         -8
+        ],
+        [
+         286,
+         -8,
+         -8
+        ],
+        [
+         298,
+         3,
+         3
+        ],
+        [
+         310,
+         0,
+         0
+        ],
+        [
+         320,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "x_outer": 346,
+       "x_inner": 290,
+       "taper": 12,
+       "slope": -0.27,
+       "keys": [
+        [
+         226,
+         0,
+         0
+        ],
+        [
+         258,
+         -16,
+         -24
+        ],
+        [
+         266,
+         -16,
+         -24
+        ],
+        [
+         276,
+         -8,
+         -8
+        ],
+        [
+         280,
+         -8,
+         -8
+        ],
+        [
+         291,
+         3,
+         3
+        ],
+        [
+         303,
+         0,
+         0
+        ],
+        [
+         313,
+         0,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    "f": {
+     "amp": 1.0,
+     "eyes": [
+      {
+       "x_outer": 196,
+       "x_inner": 242,
+       "taper": 12,
+       "slope": 0.15,
+       "keys": [
+        [
+         232,
+         0,
+         0
+        ],
+        [
+         266,
+         -14,
+         -25
+        ],
+        [
+         276,
+         -14,
+         -25
+        ],
+        [
+         281,
+         -7,
+         -7
+        ],
+        [
+         286,
+         -7,
+         -7
+        ],
+        [
+         298,
+         2.5,
+         2.5
+        ],
+        [
+         310,
+         0,
+         0
+        ],
+        [
+         320,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "x_outer": 346,
+       "x_inner": 290,
+       "taper": 12,
+       "slope": -0.27,
+       "keys": [
+        [
+         226,
+         0,
+         0
+        ],
+        [
+         258,
+         -14,
+         -25
+        ],
+        [
+         266,
+         -14,
+         -25
+        ],
+        [
+         276,
+         -7,
+         -7
+        ],
+        [
+         280,
+         -7,
+         -7
+        ],
+        [
+         291,
+         2.5,
+         2.5
+        ],
+        [
+         303,
+         0,
+         0
+        ],
+        [
+         313,
+         0,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    "g": {
+     "amp": 1.0,
+     "eyes": [
+      {
+       "x_outer": 196,
+       "x_inner": 242,
+       "taper": 12,
+       "slope": 0.15,
+       "keys": [
+        [
+         232,
+         0,
+         0
+        ],
+        [
+         266,
+         -12,
+         -24
+        ],
+        [
+         276,
+         -12,
+         -24
+        ],
+        [
+         281,
+         -6,
+         -6
+        ],
+        [
+         286,
+         -6,
+         -6
+        ],
+        [
+         298,
+         2,
+         2
+        ],
+        [
+         310,
+         0,
+         0
+        ],
+        [
+         320,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "x_outer": 346,
+       "x_inner": 290,
+       "taper": 12,
+       "slope": -0.27,
+       "keys": [
+        [
+         226,
+         0,
+         0
+        ],
+        [
+         258,
+         -12,
+         -24
+        ],
+        [
+         266,
+         -12,
+         -24
+        ],
+        [
+         276,
+         -6,
+         -6
+        ],
+        [
+         280,
+         -6,
+         -6
+        ],
+        [
+         291,
+         2,
+         2
+        ],
+        [
+         303,
+         0,
+         0
+        ],
+        [
+         313,
+         0,
+         0
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "protect_blur": 6
+  },
+  "sad": {
+   "protect_mask": "warp_protect",
+   "eyes": [
+    {
+     "x_outer": 196,
+     "x_inner": 242,
+     "taper": 12,
+     "slope": 0.15,
+     "keys": [
+      [
+       232,
+       0,
+       0
+      ],
+      [
+       266,
+       6,
+       -14
+      ],
+      [
+       276,
+       6,
+       -14
+      ],
+      [
+       281,
+       3,
+       -5
+      ],
+      [
+       286,
+       3,
+       -5
+      ],
+      [
+       298,
+       2,
+       -5
+      ],
+      [
+       310,
+       0,
+       0
+      ],
+      [
+       320,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "x_outer": 346,
+     "x_inner": 290,
+     "taper": 12,
+     "slope": -0.27,
+     "keys": [
+      [
+       226,
+       0,
+       0
+      ],
+      [
+       258,
+       6,
+       -14
+      ],
+      [
+       266,
+       6,
+       -14
+      ],
+      [
+       276,
+       3,
+       -5
+      ],
+      [
+       280,
+       3,
+       -5
+      ],
+      [
+       291,
+       2,
+       -5
+      ],
+      [
+       303,
+       0,
+       0
+      ],
+      [
+       313,
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   "bumps": [
+    {
+     "cx": 250,
+     "cy": 378,
+     "rx": 10,
+     "ry": 6,
+     "dx": 0,
+     "dy": 3
+    },
+    {
+     "cx": 302,
+     "cy": 378,
+     "rx": 10,
+     "ry": 6,
+     "dx": 0,
+     "dy": 3
+    },
+    {
+     "cx": 276,
+     "cy": 378,
+     "rx": 14,
+     "ry": 5,
+     "dx": 0,
+     "dy": -0.75
+    }
+   ],
+   "variants": {
+    "c": {
+     "amp": 1.0,
+     "eyes": [
+      {
+       "x_outer": 196,
+       "x_inner": 242,
+       "taper": 12,
+       "slope": 0.15,
+       "keys": [
+        [
+         232,
+         0,
+         0
+        ],
+        [
+         266,
+         6,
+         -16
+        ],
+        [
+         276,
+         6,
+         -16
+        ],
+        [
+         281,
+         2.5,
+         -5
+        ],
+        [
+         286,
+         2.5,
+         -5
+        ],
+        [
+         298,
+         1.5,
+         -6
+        ],
+        [
+         310,
+         0,
+         0
+        ],
+        [
+         320,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "x_outer": 346,
+       "x_inner": 290,
+       "taper": 12,
+       "slope": -0.27,
+       "keys": [
+        [
+         226,
+         0,
+         0
+        ],
+        [
+         258,
+         6,
+         -16
+        ],
+        [
+         266,
+         6,
+         -16
+        ],
+        [
+         276,
+         2.5,
+         -5
+        ],
+        [
+         280,
+         2.5,
+         -5
+        ],
+        [
+         291,
+         1.5,
+         -6
+        ],
+        [
+         303,
+         0,
+         0
+        ],
+        [
+         313,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "bumps": [
+      {
+       "cx": 250,
+       "cy": 378,
+       "rx": 10,
+       "ry": 6,
+       "dx": 0,
+       "dy": 3.5
+      },
+      {
+       "cx": 302,
+       "cy": 378,
+       "rx": 10,
+       "ry": 6,
+       "dx": 0,
+       "dy": 3.5
+      },
+      {
+       "cx": 276,
+       "cy": 378,
+       "rx": 14,
+       "ry": 5,
+       "dx": 0,
+       "dy": -0.875
+      }
+     ]
+    },
+    "d": {
+     "amp": 1.0,
+     "eyes": [
+      {
+       "x_outer": 196,
+       "x_inner": 242,
+       "taper": 12,
+       "slope": 0.15,
+       "keys": [
+        [
+         232,
+         0,
+         0
+        ],
+        [
+         266,
+         8,
+         -18
+        ],
+        [
+         276,
+         8,
+         -18
+        ],
+        [
+         281,
+         3,
+         -6
+        ],
+        [
+         286,
+         3,
+         -6
+        ],
+        [
+         298,
+         2,
+         -6
+        ],
+        [
+         310,
+         0,
+         0
+        ],
+        [
+         320,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "x_outer": 346,
+       "x_inner": 290,
+       "taper": 12,
+       "slope": -0.27,
+       "keys": [
+        [
+         226,
+         0,
+         0
+        ],
+        [
+         258,
+         8,
+         -18
+        ],
+        [
+         266,
+         8,
+         -18
+        ],
+        [
+         276,
+         3,
+         -6
+        ],
+        [
+         280,
+         3,
+         -6
+        ],
+        [
+         291,
+         2,
+         -6
+        ],
+        [
+         303,
+         0,
+         0
+        ],
+        [
+         313,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "bumps": [
+      {
+       "cx": 250,
+       "cy": 378,
+       "rx": 10,
+       "ry": 6,
+       "dx": 0,
+       "dy": 4
+      },
+      {
+       "cx": 302,
+       "cy": 378,
+       "rx": 10,
+       "ry": 6,
+       "dx": 0,
+       "dy": 4
+      },
+      {
+       "cx": 276,
+       "cy": 378,
+       "rx": 14,
+       "ry": 5,
+       "dx": 0,
+       "dy": -1.0
+      }
+     ]
+    },
+    "e": {
+     "amp": 1.0,
+     "eyes": [
+      {
+       "x_outer": 196,
+       "x_inner": 242,
+       "taper": 12,
+       "slope": 0.15,
+       "keys": [
+        [
+         232,
+         0,
+         0
+        ],
+        [
+         266,
+         10,
+         -22
+        ],
+        [
+         276,
+         10,
+         -22
+        ],
+        [
+         281,
+         3.5,
+         -7
+        ],
+        [
+         286,
+         3.5,
+         -7
+        ],
+        [
+         298,
+         2.5,
+         -7
+        ],
+        [
+         310,
+         0,
+         0
+        ],
+        [
+         320,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "x_outer": 346,
+       "x_inner": 290,
+       "taper": 12,
+       "slope": -0.27,
+       "keys": [
+        [
+         226,
+         0,
+         0
+        ],
+        [
+         258,
+         10,
+         -22
+        ],
+        [
+         266,
+         10,
+         -22
+        ],
+        [
+         276,
+         3.5,
+         -7
+        ],
+        [
+         280,
+         3.5,
+         -7
+        ],
+        [
+         291,
+         2.5,
+         -7
+        ],
+        [
+         303,
+         0,
+         0
+        ],
+        [
+         313,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "bumps": [
+      {
+       "cx": 250,
+       "cy": 378,
+       "rx": 10,
+       "ry": 6,
+       "dx": 0,
+       "dy": 4
+      },
+      {
+       "cx": 302,
+       "cy": 378,
+       "rx": 10,
+       "ry": 6,
+       "dx": 0,
+       "dy": 4
+      },
+      {
+       "cx": 276,
+       "cy": 378,
+       "rx": 14,
+       "ry": 5,
+       "dx": 0,
+       "dy": -1.0
+      }
+     ]
+    },
+    "f": {
+     "amp": 1.0,
+     "eyes": [
+      {
+       "x_outer": 196,
+       "x_inner": 242,
+       "taper": 12,
+       "slope": 0.15,
+       "keys": [
+        [
+         232,
+         0,
+         0
+        ],
+        [
+         266,
+         9,
+         -20
+        ],
+        [
+         276,
+         9,
+         -20
+        ],
+        [
+         281,
+         4,
+         -4
+        ],
+        [
+         286,
+         4,
+         -4
+        ],
+        [
+         298,
+         3,
+         -4
+        ],
+        [
+         310,
+         0,
+         0
+        ],
+        [
+         320,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "x_outer": 346,
+       "x_inner": 290,
+       "taper": 12,
+       "slope": -0.27,
+       "keys": [
+        [
+         226,
+         0,
+         0
+        ],
+        [
+         258,
+         9,
+         -20
+        ],
+        [
+         266,
+         9,
+         -20
+        ],
+        [
+         276,
+         4,
+         -4
+        ],
+        [
+         280,
+         4,
+         -4
+        ],
+        [
+         291,
+         3,
+         -4
+        ],
+        [
+         303,
+         0,
+         0
+        ],
+        [
+         313,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "bumps": [
+      {
+       "cx": 250,
+       "cy": 378,
+       "rx": 10,
+       "ry": 6,
+       "dx": 0,
+       "dy": 4.5
+      },
+      {
+       "cx": 302,
+       "cy": 378,
+       "rx": 10,
+       "ry": 6,
+       "dx": 0,
+       "dy": 4.5
+      },
+      {
+       "cx": 276,
+       "cy": 378,
+       "rx": 14,
+       "ry": 5,
+       "dx": 0,
+       "dy": -1.125
+      }
+     ]
+    },
+    "g": {
+     "amp": 1.0,
+     "eyes": [
+      {
+       "x_outer": 196,
+       "x_inner": 242,
+       "taper": 12,
+       "slope": 0.15,
+       "keys": [
+        [
+         232,
+         0,
+         0
+        ],
+        [
+         266,
+         10,
+         -20
+        ],
+        [
+         276,
+         10,
+         -20
+        ],
+        [
+         281,
+         3,
+         -6
+        ],
+        [
+         286,
+         3,
+         -6
+        ],
+        [
+         298,
+         2,
+         -6
+        ],
+        [
+         310,
+         0,
+         0
+        ],
+        [
+         320,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "x_outer": 346,
+       "x_inner": 290,
+       "taper": 12,
+       "slope": -0.27,
+       "keys": [
+        [
+         226,
+         0,
+         0
+        ],
+        [
+         258,
+         10,
+         -20
+        ],
+        [
+         266,
+         10,
+         -20
+        ],
+        [
+         276,
+         3,
+         -6
+        ],
+        [
+         280,
+         3,
+         -6
+        ],
+        [
+         291,
+         2,
+         -6
+        ],
+        [
+         303,
+         0,
+         0
+        ],
+        [
+         313,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "bumps": [
+      {
+       "cx": 250,
+       "cy": 378,
+       "rx": 10,
+       "ry": 6,
+       "dx": 0,
+       "dy": 4
+      },
+      {
+       "cx": 302,
+       "cy": 378,
+       "rx": 10,
+       "ry": 6,
+       "dx": 0,
+       "dy": 4
+      },
+      {
+       "cx": 276,
+       "cy": 378,
+       "rx": 14,
+       "ry": 5,
+       "dx": 0,
+       "dy": -1.0
+      }
+     ]
+    }
+   },
+   "protect_blur": 6
+  }
+ },
+ "eye_boxes": [
+  [
+   190,
+   258,
+   260,
+   312
+  ],
+  [
+   282,
+   254,
+   352,
+   310
+  ]
+ ]
 }

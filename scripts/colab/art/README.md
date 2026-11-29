@@ -13,6 +13,8 @@
 | 檔案 | 用途 |
 |---|---|
 | `specs/<角色>.json` | 一個角色的全部設定：臉部裁切框、虹膜偵測視窗、遮罩幾何、各輪候選參數。新角色複製 `kuro.json` 改座標即可 |
+| `warp_expr.py` | **身分優先的首選作法**：用位移場（liquify）把 normal 的眼／眉／嘴「搬動」做表情，眼線、虹膜、高光仍是 normal 原像素；規格檔 `warps` 區段 |
+| `candidate_sheet.py` | 落選候選比較板（臉部 2×，標 ΔE／眼部 SSIM／線條重合） |
 | `prepare_inputs.py` | 依規格檔產出 1024 裁切圖、inpaint 遮罩、合成遮罩、遮罩預覽圖、`prep.tar.gz`、`tasks_<輪>.json` |
 | `colab_inpaint.py` | VM 端：讀 tasks 生成候選（可續跑、略過已完成） |
 | `run_colab.py` | 本機 driver：等 GPU → 開 session → 上傳 → 生成 → 下載 → 停機（硬逾時、重試、CU 起算） |
@@ -20,6 +22,20 @@
 | `compare_2x.py` | 驗收：外框偏移、Alpha 差異、虹膜 ΔE、normal｜舊｜新 2× 並排圖 |
 | `build_review_html.py` | 單檔 base64 審查頁（硬性要求：圖片全部內嵌，不可相對路徑） |
 | `art_lib.py` | 共用：遮罩幾何、LAB、灰瞳／有色瞳偵測、ΔE、虹膜 LAB 匹配 |
+
+## 先選作法：位移變形優先，SDXL 重畫只用在嘴／小範圍
+
+- **眼睛、眉毛要大改（睜大、八字眉）時先用 `warp_expr.py`**：SDXL 即使 strength 只有 0.3 也會把眼線畫細、虹膜變淡、眼型變圓（kuro shock 因此「不像同一個人」）。位移場只搬 normal 的像素，身分不掉。
+- 眼線有斜度時，`warps` 的關鍵幀用剪切座標 `v = y - slope*(x - x_outer)`（`slope` 由眼線量，例：kuro 左眼 0.15、右眼 -0.27）；每個關鍵幀 `[v, 外側位移, 內側位移]`，**相鄰關鍵幀的位移差必須 < 兩列的距離**（斜率 > 1 會壓扁線條）。
+- 髮束／帽緣用 `warp_protect` 遮罩的 `protect` 鎖住，`protect_blur` 設 6，才不會在邊界撕裂；位移視窗的內側端點要避開被鎖的髮束（`x_inner` 往外縮、`taper` 淡出）。
+- 變形後仍需要生成的部分（嘴線、位移留下的接縫）才用 SDXL：遮罩小、`strength` 0.35–0.5、`ip_scale` 0.35–0.5（IP 參考 normal）；`spec_warp.json`（`warp_expr.py` 的輸出）把每個變形結果列為 `bases`，task 的 `init` 就能用 `shock_f` 這類名稱。
+- 驗收多一項**眼部身分指標**（`compare_2x.py` 內建）：以虹膜中心對齊後的 SSIM、眼線重合 F1、線條粗細比（< 0.7 代表被畫得太細）。
+
+```bash
+# 位移變形 → 候選＋spec_warp.json（含各變體的 bases）
+$PY scripts/colab/art/warp_expr.py --spec $SPEC --expr shock --out-dir $W/warps
+# 其後的 prepare_inputs／postprocess 改用 --spec $W/warps/spec_warp.json
+```
 
 ## 流程（以 kuro 為例）
 
@@ -96,6 +112,7 @@ npm run art:check && npm run typecheck && npx vitest run
 - 只改嘴型：`strength` 0.6–0.8、`ip_scale` 0.38 就夠。
 - 要大幅改眼型／眉型（例如驚訝睜大眼）：`strength` 0.88–1.0、`ip_scale` 0.2，並在負面提示放 `angry, furrowed brows, narrowed eyes, tiny pupils`。IP-Adapter 以 normal 為參考時會把表情拉回 normal。
 - prompt 與 negative 各 ≤ 77 token（`colab_inpaint.py` 會先檢查，超過直接報錯）。
+- 候選檔名不含 `ip_scale`：同一組 `expr/mask/strength/seed` 只要 `ip_scale` 不同就會撞名（colab_inpaint 會跳過已存在的），要比 IP 強度請改 `expr` 名稱。
 - 先跑一批廣掃（每個部位 2 個 seed × 2–3 個 strength），本機看 2× 比較板，再在**同一個 session**（`--keep`）補第二批；最後一批不加 `--keep`。
 
 ### 虹膜校正

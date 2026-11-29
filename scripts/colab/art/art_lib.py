@@ -279,3 +279,60 @@ def sprite_stats(im_rgba, ref_rgba):
 def ensure_dir(p):
     os.makedirs(p, exist_ok=True)
     return p
+
+
+# ---------------------------------------------------------------- 身分指標（眼部與 normal 有多像）
+def _lum(rgb):
+    return 0.299 * rgb[..., 0] + 0.587 * rgb[..., 1] + 0.114 * rgb[..., 2]
+
+
+def ssim_gray(a, b, win=11, sigma=1.5):
+    """標準 SSIM（高斯窗），a、b 為同尺寸亮度陣列（0–255）。"""
+    import cv2
+    a, b = a.astype(np.float64), b.astype(np.float64)
+    c1, c2 = (0.01 * 255) ** 2, (0.03 * 255) ** 2
+    g = lambda x: cv2.GaussianBlur(x, (win, win), sigma)  # noqa: E731
+    mu_a, mu_b = g(a), g(b)
+    saa, sbb, sab = g(a * a) - mu_a ** 2, g(b * b) - mu_b ** 2, g(a * b) - mu_a * mu_b
+    s = ((2 * mu_a * mu_b + c1) * (2 * sab + c2)) / ((mu_a ** 2 + mu_b ** 2 + c1) * (saa + sbb + c2))
+    return float(s.mean())
+
+
+def _iris_center(arr_rgba, window, spec):
+    m = detect_iris(arr_rgba, window, spec)
+    if m.sum() < spec.min_pixels:
+        return None
+    ys, xs = np.nonzero(m)
+    return window[0] + float(xs.mean()), window[1] + float(ys.mean())
+
+
+def eye_identity(cand_rgba, norm_rgba, spec, half=(30, 15), dark=60, tol=2):
+    """眼部（眼線＋虹膜）與 normal 的身分指標。每隻眼以「虹膜中心」為錨點各裁一塊（±half），所以表情造成的整體位移不會扣分，
+    只比眼型／線條／虹膜本身有多像。
+      ssim       兩塊眼睛亮度的 SSIM
+      edge_f1    深色線條（眼線／睫毛／瞳孔，亮度 < dark）與 normal 的重合度 F1，容許 tol px
+      line_ratio 深色像素數 / normal 的（線條粗細比；1.0＝跟 normal 一樣粗，< 0.7＝被畫得太細）
+    """
+    import cv2
+    ca = np.array(cand_rgba.convert("RGBA")) if isinstance(cand_rgba, Image.Image) else cand_rgba
+    na = np.array(norm_rgba.convert("RGBA")) if isinstance(norm_rgba, Image.Image) else norm_rgba
+    ss, tp_c, tp_n, n_c, n_n = [], 0.0, 0.0, 0, 0
+    hx, hy = half
+    for w in spec.windows:
+        cn, cc = _iris_center(na, w, spec), _iris_center(ca, w, spec)
+        if cn is None or cc is None:
+            continue
+        crops = []
+        for arr, (cx, cy) in ((ca, cc), (na, cn)):
+            x0, y0 = int(round(cx)) - hx, int(round(cy)) - hy
+            crops.append(_lum(arr[y0:y0 + 2 * hy, x0:x0 + 2 * hx, :3].astype(np.float32)))
+        lc, ln = crops
+        ss.append(ssim_gray(lc, ln))
+        dc, dn = lc < dark, ln < dark
+        near_n = cv2.distanceTransform((~dn).astype(np.uint8), cv2.DIST_L2, 3) <= tol
+        near_c = cv2.distanceTransform((~dc).astype(np.uint8), cv2.DIST_L2, 3) <= tol
+        tp_c += float((dc & near_n).sum()); n_c += int(dc.sum())
+        tp_n += float((dn & near_c).sum()); n_n += int(dn.sum())
+    prec, rec = tp_c / max(n_c, 1), tp_n / max(n_n, 1)
+    return {"ssim": round(float(np.mean(ss)) if ss else 0.0, 4), "edge_f1": round(2 * prec * rec / max(prec + rec, 1e-9), 4),
+            "line_ratio": round(n_c / max(n_n, 1), 3)}

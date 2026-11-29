@@ -1151,3 +1151,27 @@ smiling, smirk, upturned mouth corners, happy expression, cheerful face, looking
 - **還不滿意的地方**：`smug` 沒有露齒（可選項）、眼睛沒有再瞇一點（沿用 normal）；`shock` 汗滴顏色偏膚色、不夠透亮；`sad` 候選鼻頭陰影變淡。
 - **可重用管線**：整理在 `scripts/colab/art/`（`README.md` 有用法、參數與遮罩作法），規格檔 `specs/kuro.json`；`.claude/skills/seo-journey-director/references/art.md` 已指向它。
 - **審查頁與並排圖**：離線審查頁 `/tmp/seo-journey-art/kuro/review_單檔版.html`（圖片全部 base64 內嵌，含 normal、舊 shock／smug／sad、新 shock／smug、sad 候選、驗收數據與 2× 並排）；2× 並排圖 `/tmp/seo-journey-art/kuro/verify/compare_2x.png`。
+
+### 8.5 2026-11-29：翔（`kuro`）`sad`、`shock` 以 normal 為唯一基準重產（幾何變形版）
+
+- **日期**：2026-11-29
+- **狀態**：✅ **`public/art/kuro/sad.webp`、`public/art/kuro/shock.webp` 已覆蓋**（舊圖備份在 `/tmp/seo-journey-art/kuro2/old/`，審查頁用）。`npm run art:check` 71/71、`npm run typecheck`、`npx vitest run`（301 項）全過。
+- **使用者意見**：「kuro normal 為基準，sad & shock 再重產；sad 眼睛怪怪的，shock 感覺不是同個人了」。
+- **原因**：上一輪 shock 把眼睛交給 SDXL 重畫，變成圓眼、細線條，失去 normal 銳利上挑的粗眼線杏眼與粗眉；sad 以舊 sad 為底，眼睛與鼻樑累積了瑕疵（鼻樑斷線、陰影塊、右眼偏綠）。
+- **新作法（身分優先）**：眼睛、眉毛、嘴**不再重畫**，改用位移場（liquify，`scripts/colab/art/warp_expr.py`）從 normal 搬動——眼線、虹膜、高光全是 normal 的原像素。眼睛有斜度，所以位移關鍵幀排在「剪切座標」上（`v = y - slope·(x - x_outer)`）；髮束與帽緣用 `warp_protect` 遮罩（羽化 6px）鎖住，避免在邊界撕裂。
+  - `shock`：變體 f——眉外／內側上抬 14／25px、上眼瞼上抬 7px、下眼瞼下移 2.5px（兩眼睜大約 40%，仍是粗眼線杏眼）；嘴與汗滴沿用上一輪（使用者沒抱怨）。
+  - `sad`：變體 g——內側眉上抬 20px、外側眉下壓 10px、眼角外低內高約 8°、上眼瞼微垂；嘴先以位移讓嘴角下垂，再用 SDXL（animagine-xl-4.0 ＋ IP-Adapter 參考 normal，`ip=0.35`、`strength=0.50`、`seed=712`，遮罩 `sad_mouth`）低強度重畫嘴線。鼻樑、鼻頭、臉頰與 normal 逐像素相同。
+  - 試過「位移後再用 SDXL 低 strength（0.30／0.45）精修眼睛」：即使 strength 0.3，眼線仍變細、虹膜變淡、眼型變圓（身分又掉回去），所以眼睛一律不交給 SDXL；SDXL 只留給 sad 的嘴。
+- **變體與挑選**：shock 位移變體 a–g 共 7 組（眉上抬 8–18px 等）、sad 位移變體 a–g 共 7 組＋嘴候選 3 init × 2 strength × 2 seed；每個都做 normal｜候選 2× 並排。落選原因：shock 的 e、g 眉抬太高、眉眼間皮膚被拉得太糊，c、d 表情偏弱；sad 的 e 在髮束處輕微撕裂、c、d 八字眉偏弱、f 外眼角過垂。（第一版位移的關鍵幀斜率超過 1 會讓眉毛被壓扁、並在髮束邊界撕裂，已改成加長斜坡＋羽化保護遮罩。）
+- **驗收數據**（對照 normal；眼部身分指標以虹膜中心對齊後量測）：
+
+  | 表情 | 外框偏移 | Alpha 差異 | 虹膜 ΔE | 眼線重合 F1（舊→新） | 線條粗細比（舊→新） | 眼部 SSIM（舊→新） |
+  |---|---|---|---|---|---|---|
+  | `shock` | 0px | 0 | 0.62 | 0.78 → **0.94** | 0.62 → **1.12** | 0.09 → 0.23 |
+  | `sad` | 0px | 0 | 0.43 | 0.86 → **0.95** | 1.07 → 0.97 | 0.27 → 0.33 |
+
+  （SSIM 的絕對值低是因為睜大／上挑本來就改變眼型，只適合新舊互比；舊 sad 的虹膜 ΔE 是 16.0。）
+- **執行環境與花費**：Colab L4（session `kuro-rework-n`，只跑一批 60 張 SDXL 精修／嘴候選，約 4 秒／張），**約 0.13 CU**（`258.24 -> 258.11`，預算上限 1.5 CU），已 `colab stop`、`colab sessions` 確認 0 殘留。模型皆為公開模型，全程未用 token。
+- **還不滿意的地方**：shock 的眉毛與眼之間被拉開的皮膚有細微橫紋（位移拉伸的痕跡），眉毛仍偏粗、略帶「認真」感而不是誇張上揚；sad 的八字眉較含蓄（normal 的眉本來就是強烈下斜的怒眉，位移幅度再大會撕裂髮束）。想更誇張要改用「眉毛單獨切層重繪」。
+- **可重用管線更新**：`scripts/colab/art/` 新增 `warp_expr.py`（位移場變形）、`candidate_sheet.py`（落選候選比較板）；`art_lib.py` 新增 `eye_identity`（SSIM／線條重合／粗細比）；`compare_2x.py`、`build_review_html.py` 輸出身分指標與落選候選；`specs/kuro.json` 新增 `warps`、`sad_mouth`、`warp_protect` 與 r3 輪。
+- **審查頁**：`/tmp/seo-journey-art/kuro/review2_單檔版.html`（圖片全部 base64 內嵌：每張 normal｜舊圖｜新圖的全身與臉部 2×、驗收數據、落選候選）；2× 並排圖 `/tmp/seo-journey-art/kuro2/work/verify/compare_2x.png`。
