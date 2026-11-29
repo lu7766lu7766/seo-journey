@@ -40,6 +40,7 @@ def main():
     ap.add_argument("--summary")
     ap.add_argument("--flags-out", help="人工複核清單（needs_review／unvoiced／english_warn／tail_la_as_le／pinned）；預設 <WORK>/review_flags.json")
     ap.add_argument("--pins", default=str(HERE / "pins.json"))
+    ap.add_argument("--pins-dir", default=str(HERE.parent / "pins"), help="pin 音檔資料夾（舊設計模式的 pin 已封存到 ../archive/，測試用這個參數指過去）")
     ap.add_argument("--no-pins", action="store_true", help="驗證集用：不套用 pins.json")
     ap.add_argument("--no-fallback", action="store_true", help="全部 take 失敗的句子不拿最接近的失敗版頂替（預設會，並標記 needs_review）")
     ap.add_argument("--hardware", default="", help="Colab 實際取得的卡型（driver 傳入）；VM 端的 GPU 名稱與精度另從 report.json 讀")
@@ -56,7 +57,7 @@ def main():
     pins = {}
     if not a.no_pins and Path(a.pins).exists():
         pins = {k: v for k, v in json.loads(Path(a.pins).read_text(encoding="utf-8")).items() if not k.startswith("_")}
-    pin_dir = HERE.parent / "pins"
+    pin_dir = Path(a.pins_dir)
 
     done, converted, skipped, key_errors, stale_audio = 0, 0, 0, [], []
     sidecars = {}  # id → sidecar（通過的）
@@ -64,7 +65,7 @@ def main():
         meta = json.loads(side.read_text(encoding="utf-8"))
         lid = meta["id"]
         wav = side.with_suffix(".wav")
-        if not wav.exists() or meta.get("status") != "done":
+        if not wav.exists() or meta.get("status") not in ("done", "needs_review"):  # needs_review：複製管線全部候選都沒過守門，但 produce_clone.py 已把最接近的完整品質 wav 存成正式檔（不是 64 kbps 的 review mp3）
             continue
         if lid in pins:
             continue  # 人工指定版本優先
@@ -127,8 +128,15 @@ def main():
         manifest[lid] = {"src": f"/audio/voice/{scene}/{key}.mp3", "duration": st["duration_s"]}
         pinned.append({"id": lid, "who": pin.get("who"), "text": ln["voiceText"], "file": pin["file"]})
 
-    # ---- 全部 take 失敗：有保留失敗版就用最接近的（f1），標記 needs_review；沒有（或屬於硬失敗）就先不配音
     needs_review, unvoiced = [], []
+    for lid, meta in sorted(sidecars.items()):  # 複製管線的 needs_review（最佳失敗 take 已是正式檔）
+        if meta.get("status") == "needs_review" and "@" not in lid:
+            m = meta["metrics"]
+            needs_review.append({"id": lid, "who": meta.get("npc") or meta["speaker"], "text": meta["voice_text"], "attempts": meta.get("attempts"), "voice": meta.get("voice"), "fails": meta.get("fails") or m.get("fails"), "cer": m.get("cer"), "f0": m.get("f0_median_hz"),
+                                 "asr": m.get("asr_text"), "review_file": None, "hard": bool(set(meta.get("fails") or []) & HARD_FAILS)})
+    picks_fail = [{"id": lid, "who": meta.get("npc") or meta["speaker"], "text": meta["voice_text"], "machine_fails": meta["machine_fails"]} for lid, meta in sorted(sidecars.items()) if meta.get("machine_fails")]  # Gemini 人耳挑選但機器守門不過的（已採用，列出供參考）
+
+    # ---- 全部 take 失敗：有保留失敗版就用最接近的（f1），標記 needs_review；沒有（或屬於硬失敗）就先不配音
     for fside in sorted((raw / "failed").glob("*/*.json")):
         fm = json.loads(fside.read_text(encoding="utf-8"))
         lid = fm["id"]
@@ -182,7 +190,7 @@ def main():
         b["lines"] += 1
         if lid in pins and lid in manifest:
             b["pinned"] += 1
-        elif lid in sidecars:
+        elif lid in sidecars and sidecars[lid].get("status") != "needs_review":
             b["passed"] += 1
         elif any(x["id"] == lid for x in needs_review):
             b["needs_review"] += 1
@@ -205,7 +213,7 @@ def main():
         if "@" not in fm["id"] and fm["id"] not in sidecars:
             takes_total += fm.get("attempts", 0)
     flags_path = Path(a.flags_out or raw.parent / "review_flags.json")
-    flags = {"needs_review": needs_review, "unvoiced": unvoiced, "english_warn": english_warn, "tail_la_as_le": tail_la, "pinned": pinned}
+    flags = {"needs_review": needs_review, "gemini_pick_machine_fail": picks_fail, "unvoiced": unvoiced, "english_warn": english_warn, "tail_la_as_le": tail_la, "pinned": pinned}
     flags_path.write_text(json.dumps(flags, ensure_ascii=False, indent=1), encoding="utf-8")
 
     rep_path = raw.parent / "report.json"
@@ -213,7 +221,7 @@ def main():
     mine = [cache[i] for i in cache if i in manifest]
     size = sum((public / i.split("/")[0] / f"{i.split('/')[1]}.mp3").stat().st_size for i in manifest if (public / i.split("/")[0] / f"{i.split('/')[1]}.mp3").exists())
     keys_ok = sum(1 for lid, ln in lines.items() if voice_key(ln["speaker"], ln["text"], ln.get("name")) == ln["key"] and lid == f"{ln['sceneId']}/{ln['key']}")
-    counts = {"passed": len([i for i in sidecars if "@" not in i]), "pinned": len(pinned), "needs_review": len(needs_review), "unvoiced": len(unvoiced)}
+    counts = {"passed": len([i for i in sidecars if "@" not in i and sidecars[i].get("status") != "needs_review"]), "pinned": len(pinned), "needs_review": len(needs_review), "unvoiced": len(unvoiced)}
     counts["pending"] = len(lines) - sum(counts.values())
     summary = {
         "mp3_total": len(manifest), "this_run_converted": converted, "this_run_skipped": skipped, "total_mb": round(size / 1e6, 2), "total_duration_s": round(sum(m["duration"] for m in manifest.values()), 1),

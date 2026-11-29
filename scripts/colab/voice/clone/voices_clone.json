@@ -1,63 +1,63 @@
 {
- "_note": "複製模式（PRODUCE_ENGINE=clone）每個聲音的守門設定。f0＝yin 中位數允許區間（Hz）：第 1.5 階段依第一階段試產的分佈重訂（現行錨點）：凜 [180,295]（Gemini 建議）、晴 [220,370]、未來 [190,330]、翔 [85,155]、成年女性 [135,215]、NPC 少年 [100,235]、NPC 少女 [180,285]、千尋 [150,240]。**選定參考句之後（第二階段前）要再依該參考句的分佈改一次**——換參考句（例如晴 259.5 Hz、未來 mirai_1）F0 中位數會變；A/B 的 analysis_ab.md 有各 arm 的建議區間。anchor_sim_min＝take 與參考音檔錨點的說話人相似度下限（primary_encoder 算的）；null＝不守（試產階段只記錄，等一致性數據出來再依分佈訂門檻）。primary_encoder＝null 代表自動選第一個載入成功的（CAM++ → ECAPA → WavLM）。npc_f0：NPC 名牌覆寫 F0 區間（舊設計模式的天文社社長 [125,310] 是為激動情緒加的，複製模式先不沿用）。",
+ "_note": "複製模式（produce_clone.py）每個聲音的守門設定（第二階段，2026-11-29 依選定的參考句重訂）。f0＝yin 中位數允許區間（Hz），依第一階段試產＋A/B 的實際分佈（CER=0、時長 > 0.7 s 的 take 的最小／最大值再留約 15–20% 餘裕、取到 5 Hz）：晴 [215,375]（參考 318 Hz 驚訝句，分佈 246–392）、翔 [80,175]（現行錨點 107 Hz，分佈 98–147；原 [85,155] 太緊）、未來 [180,345]（新參考 mirai_1 268 Hz，分佈 221–325）、NPC 少年 [115,245]（新參考 173 Hz，分佈 138–209）、凜 [180,300]（Gemini 建議上限 295，277 Hz 的害羞句是合理的）、千尋 [150,240]、成年女性 [130,215]、NPC 少女 [185,285]。anchor_sim_min＝CAM++ 對參考音檔的相似度下限（只守 ≥ 1 秒的音檔；x-vector 對更短的不可靠），取該聲音試產＋A/B 實測最小值再減約 0.07。primary_encoder＝null 代表自動選第一個載入成功的（CAM++ → ECAPA → WavLM）。npc_f0：NPC 名牌覆寫 F0 區間（天文社社長的舊覆寫 [125,310] 是為激動情緒加的，複製模式不沿用）。",
  "primary_encoder": null,
  "npc_f0": {},
  "voices": {
   "rin_A": {
    "f0": [
     180,
-    295
+    300
    ],
-   "anchor_sim_min": null
+   "anchor_sim_min": 0.54
   },
   "hare_D": {
    "f0": [
-    220,
-    370
+    215,
+    375
    ],
-   "anchor_sim_min": null
+   "anchor_sim_min": 0.5
   },
   "mirai_A": {
    "f0": [
-    190,
-    330
+    180,
+    345
    ],
-   "anchor_sim_min": null
+   "anchor_sim_min": 0.68
   },
   "sensei_A": {
    "f0": [
     150,
     240
    ],
-   "anchor_sim_min": null
+   "anchor_sim_min": 0.74
   },
   "kuro_A": {
    "f0": [
-    85,
-    155
+    80,
+    175
    ],
-   "anchor_sim_min": null
+   "anchor_sim_min": 0.56
   },
   "npc_girl_A": {
    "f0": [
-    180,
+    185,
     285
    ],
-   "anchor_sim_min": null
+   "anchor_sim_min": 0.6
   },
   "npc_boy_A": {
    "f0": [
-    100,
-    235
+    115,
+    245
    ],
-   "anchor_sim_min": null
+   "anchor_sim_min": 0.56
   },
   "npc_woman_A": {
    "f0": [
-    135,
+    130,
     215
    ],
-   "anchor_sim_min": null
+   "anchor_sim_min": 0.64
   }
  }
 }

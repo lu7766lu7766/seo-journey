@@ -1,5 +1,5 @@
 {
- "_note": "複製模式（Qwen3-TTS-12Hz-1.7B-Base、ICL）的參考音檔。每個聲音一段：就是使用者聽過後選定的那個 take 的原始 24 kHz／16-bit WAV（無損轉成 FLAC，轉回 PCM 與原檔逐樣本相同；anchors/*.mp3 是同一段的 48 kbps 版本，只拿來給人聽與舊守門）。ref_text＝當時實際送進 TTS 的文字（簡體、已 prep_text），也就是音檔裡說的話；VM 端會再用 Paraformer 比對一次（clone_pilot 的 refs_check.json）。全部是 VoiceDesign 以文字描述生成的合成聲音，不含任何真人錄音。",
+ "_note": "複製模式（Qwen3-TTS-12Hz-1.7B-Base、ICL）的參考音檔。每個聲音一段：就是使用者聽過後選定的那個 take 的原始 24 kHz／16-bit WAV（無損轉成 FLAC，轉回 PCM 與原檔逐樣本相同；anchors/*.mp3 是同一段的 48 kbps 版本，只拿來給人聽與舊守門）。ref_text＝當時實際送進 TTS 的文字（簡體、已 prep_text），也就是音檔裡說的話；VM 端會再用 Paraformer 比對一次（clone_pilot 的 refs_check.json）。全部是 VoiceDesign 以文字描述生成的合成聲音，不含任何真人錄音。 2026-11-29：使用者聽過 A/B 後，mirai_A 改用 mirai_1 r1t2、npc_boy_A 改用 npc_boy ref（replaced 欄位記錄原錨點）；其餘 6 個聲音維持現行錨點。 2026-11-29：使用者聽過 A/B 後，mirai_A 改用 mirai_1 r1t2、npc_boy_A 改用 npc_boy ref（replaced 欄位記錄原錨點）；其餘 6 個聲音維持現行錨點。",
  "voices": {
   "hare_D": {
    "file": "refs/hare_D.flac",
@@ -24,12 +24,19 @@
   "mirai_A": {
    "file": "refs/mirai_A.flac",
    "sample_rate": 24000,
-   "duration_s": 3.52,
-   "ref_text": "我一直怕，自己只是别人内容的复制品。",
-   "shown_text": "我一直怕，自己只是別人內容的複製品。",
-   "source": "r2 mirai_A__A__mirai_4__r0t0（「我一直怕，自己只是別人內容的複製品」，使用者選）",
-   "source_wav": "voice-r2/raw/r2_out/wav/mirai_A__A__mirai_4__r0t0.wav",
-   "source_wav_sha256": "b7a1dded131121e7"
+   "duration_s": 4.32,
+   "ref_text": "已读取。你比预约时间早到三分钟。",
+   "shown_text": "已读取。你比预约时间早到三分钟。",
+   "source": "r2 mirai_A__A__mirai_1__r1t2（替代 1：mirai_1 r1t2（「已讀取。你比預約時間早到三分鐘。」）；使用者 2026-11-29 選定）",
+   "source_wav": "voice-r2/raw/r2_out/wav/mirai_A__A__mirai_1__r1t2.wav",
+   "source_wav_sha256": "37358da0e6ec60dc",
+   "chosen_arm": "mirai_A@alt1",
+   "replaced": {
+    "source": "r2 mirai_A__A__mirai_4__r0t0（「我一直怕，自己只是別人內容的複製品」，使用者選）",
+    "ref_text": "我一直怕，自己只是别人内容的复制品。",
+    "date": "2026-11-29",
+    "reason": "原錨點（mirai_4「我一直怕，自己只是別人內容的複製品」）帶恐懼氣音，複製後開心句像要哭；使用者聽過 A/B 後選定 mirai_1 r1t2（冷靜、無氣音）"
+   }
   },
   "rin_A": {
    "file": "refs/rin_A.flac",
@@ -74,12 +81,19 @@
   "npc_boy_A": {
    "file": "refs/npc_boy_A.flac",
    "sample_rate": 24000,
-   "duration_s": 2.8,
-   "ref_text": "周六。两点。体育馆。",
-   "shown_text": "週六。兩點。體育館。",
-   "source": "r2 npc_boy_A__A__npc_boy_1__r0t0",
-   "source_wav": "voice-r2/raw/r2_out/wav/npc_boy_A__A__npc_boy_1__r0t0.wav",
-   "source_wav_sha256": "9b1f14b23423122a"
+   "duration_s": 3.52,
+   "ref_text": "大家好，今天天气很好，我们一起把这件事做完吧。",
+   "shown_text": "大家好，今天天气很好，我们一起把这件事做完吧。",
+   "source": "r2 npc_boy_A__ref（替代：npc_boy ref（3.5 秒完整句）；使用者 2026-11-29 選定）",
+   "source_wav": "voice-r2/raw/r2_out/wav/npc_boy_A__ref.wav",
+   "source_wav_sha256": "2ab06946e68f3984",
+   "chosen_arm": "npc_boy_A@alt1",
+   "replaced": {
+    "source": "r2 npc_boy_A__A__npc_boy_1__r0t0",
+    "ref_text": "周六。两点。体育馆。",
+    "date": "2026-11-29",
+    "reason": "原錨點（npc_boy_1「週六。兩點。體育館。」只有 2.8 秒碎詞）短句聲調不穩、長句掉頻；使用者聽過 A/B 後選定 3.52 秒完整中性句 npc_boy ref"
+   }
   }
  }
 }

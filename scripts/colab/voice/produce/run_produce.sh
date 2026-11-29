@@ -3,6 +3,7 @@
 #
 # 用法：scripts/colab/voice/produce/run_produce.sh [輸出根目錄=/tmp/seo-journey-audio]
 # 環境變數：
+#   PRODUCE_ENGINE=clone  改用複製模式量產（見 ../clone/run_produce_clone.sh；預設 design＝第二～七輪的 VoiceDesign 逐句設計，已不建議：音色會飄）
 #   PRODUCE_SMOKE=1     煙霧測試：只做 smoke_ids.json 的 10 句；輸出到 <WORK>/public-voice（不動 repo 的 public/audio/voice）
 #   PRODUCE_VALIDATE=1  第四輪驗證集：只做 validate_ids.json 的句子（煙霧 10 句＋高風險句）；WORK＝<輸出根目錄>/voice-r4/work
 #   PRODUCE_R5=1        第五輪小驗證集（r5_ids.json：姊／哎呀／robots.txt dot 點對照／FAQ／啦／翔）；WORK＝<輸出根目錄>/voice-r5/work
@@ -22,6 +23,8 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# PRODUCE_ENGINE=clone：Voice Design → Clone 的量產（Qwen3-TTS-Base＋參考音檔、每句 3+ 候選、吸氣裁切、Whisper 粵語偵測）交給 ../clone/run_produce_clone.sh；環境變數與輸出根目錄參數原樣傳過去
+if [ "${PRODUCE_ENGINE:-design}" = "clone" ]; then exec "${SCRIPT_DIR}/../clone/run_produce_clone.sh" "$@"; fi
 R3_DIR="${SCRIPT_DIR}/../r3"
 REPO="$(cd "${SCRIPT_DIR}/../../../.." && pwd)"
 OUT_BASE="${1:-/tmp/seo-journey-audio}"

@@ -128,12 +128,44 @@ class CloneTTS(TTS):
         return clone_batch(model, self._prompts, items, lang, seed, self.max_batch, self.torch)
 
 
+def fast_pitch_and_shape(w16):
+    """Evaluator.pitch_and_shape 的快速版：只算 yin（與原版同一個 F0 定義：能量 > 15% 峰值的幀的 yin 中位數）、尾端能量比、有聲能量起點；pyin 相關欄位（f0_pyin、lead_pyin）給 f0／None。"""
+    import librosa
+
+    hop = 256
+    rms = librosa.feature.rms(y=w16, frame_length=1024, hop_length=hop)[0]
+    yin = librosa.yin(w16, fmin=65, fmax=450, sr=16000, frame_length=2048, hop_length=hop)
+    n = min(len(rms), len(yin))
+    act = rms[:n] > 0.15 * np.max(rms)
+    f0_med = float(np.median(yin[:n][act])) if act.sum() >= 3 else 0.0
+
+    def first_run(flags, k=3):
+        run = 0
+        for i, flag in enumerate(flags):
+            run = run + 1 if flag else 0
+            if run >= k:
+                return (i - k + 1) * hop / 16000
+        return None
+
+    t_onset = first_run(rms > 0.02 * np.max(rms))
+    speech = rms[rms > 0.25 * np.max(rms)] if len(rms) else rms
+    tail_ratio = float(np.mean(rms[-3:]) / (np.median(speech) + 1e-9)) if len(speech) else 0.0
+    return {"f0": f0_med, "f0_pyin": f0_med, "voiced_frames": int(act.sum()), "lead_pyin": None, "tail_ratio": tail_ratio, "t_onset": t_onset}
+
+
 class CloneEvaluator(Evaluator):
     """Evaluator ＋ 額外說話人編碼器（CAM++／ECAPA）。錨點＝參考音檔本身（高品質 FLAC，不是 48 kbps mp3）。
     `embed()` 回傳「主編碼器」的嵌入（measure() 的 anchor_sim 與 produce.py 的 center_sim 用它）；`embed_all()` 回傳所有編碼器的嵌入（一致性量測用）。"""
 
-    def __init__(self, use_whisper=True, extras=("campplus", "ecapa"), primary=None, loaders=None):
+    def __init__(self, use_whisper=True, extras=("campplus", "ecapa"), primary=None, loaders=None, defer_whisper=False, fast_pitch=False):
         super().__init__(use_whisper=use_whisper)
+        # defer_whisper（量產）：Whisper 載入但 measure() 不跑（每個 take 省約 0.25 s）；只對「選中的候選」另外呼叫 whisper_lang() 做粵語偵測
+        self._whisper = self.wmodel if defer_whisper else None
+        if defer_whisper:
+            self.wmodel = None
+        # fast_pitch（量產）：F0 只用 yin（守門本來就只看 yin 中位數），不算 pyin（lead_pyin 只記錄、不擋；每個 take 省約 0.4 s）
+        if fast_pitch:
+            self.pitch_and_shape = fast_pitch_and_shape
         self.extra = ExtraEncoders(extras, loaders)
         avail = ["wavlm"] + self.extra.names
         self.primary = primary or next(n for n in PRIMARY_ORDER if n in avail)
@@ -142,6 +174,16 @@ class CloneEvaluator(Evaluator):
         self.encoders = avail
         self.anchor_embs = {}
         log(f"說話人編碼器：可用 {avail}；主編碼器 {self.primary}；失敗 {self.extra.errors or '無'}")
+
+    def whisper_lang(self, w16):
+        """對單一音檔做 Whisper 語種偵測（defer_whisper 模式用）；沒載入 Whisper 就回傳空結果。"""
+        if self._whisper is None:
+            return {"top": None, "yue": 0.0, "zh": 0.0, "top4": {}}
+        self.wmodel = self._whisper
+        try:
+            return self.detect_language(w16)
+        finally:
+            self.wmodel = None
 
     def embed_one(self, name, w16):
         return Evaluator.embed(self, w16) if name == "wavlm" else self.extra.embed(name, w16)

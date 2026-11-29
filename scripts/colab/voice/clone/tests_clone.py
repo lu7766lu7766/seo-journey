@@ -44,7 +44,7 @@ anch = json.load(open(os.path.join(VOICE, "anchors", "anchors.json"), encoding="
 for v, r in refs.items():
     check(r["sr"] == 24000 and 2.5 < len(r["wav"]) / r["sr"] < 8 and np.isfinite(r["wav"]).all() and 0.3 < np.abs(r["wav"]).max() < 0.99, f"{v} 參考音檔取樣率／長度／峰值：{r['sr']} {len(r['wav']) / r['sr']:.2f}s {np.abs(r['wav']).max():.2f}")
     take_id = lambda x: set(re.findall(r"(?<![A-Za-z])[a-z]+(?:_[a-z]+)?_\d(?!\d)", x))  # noqa: E731  「hare_2」「npc_woman_3」這種 take 編號
-    check(r["text"] == meta[v]["ref_text"] and take_id(meta[v]["source"]) & take_id(anch[v]["anchor_source"]), f"{v} 來源與 anchors.json 的 anchor_source 是同一個 take：{meta[v]['source']} vs {anch[v]['anchor_source']}")
+    check(r["text"] == meta[v]["ref_text"] and (take_id(meta[v]["source"]) & take_id(anch[v]["anchor_source"]) or os.path.splitext(os.path.basename(meta[v]["source_wav"]))[0] in anch[v]["anchor_source"]), f"{v} 來源與 anchors.json 的 anchor_source 是同一個 take：{meta[v]['source']} vs {anch[v]['anchor_source']}")
     check(not any(c in r["text"] for c in "妳們點") or v == "npc_boy_A", f"{v} ref_text 應是簡體（送 TTS 的文字）：{r['text']}")
 
 
@@ -99,7 +99,7 @@ for l in plan["lines"]:
     check(it["voice"] == l["voice"], f"{l['id']} 聲音 {it['voice']} != {l['voice']}")
     check(it["text_tts"] == dby[l["id"]]["text_tts"] and it["head_token"] == dby[l["id"]]["head_token"] and it["must"] == dby[l["id"]]["must"] and it["nchar"] == dby[l["id"]]["nchar"], f"{l['id']} 文字前處理與守門參數必須和設計模式相同")
     check(it["instruct"] is None and it["instruct_soft"] is None, f"{l['id']} 複製模式不建 instruct")
-    check(it["gate_voice"]["f0"] == ccfg["voices"][l["voice"]]["f0"] and it["gate_voice"]["anchor_sim_min"] is None, f"{l['id']} gate_voice 取自 voices_clone.json：{it['gate_voice']['f0']}")
+    check(it["gate_voice"]["f0"] == ccfg["voices"][l["voice"]]["f0"] and it["gate_voice"]["anchor_sim_min"] == ccfg["voices"][l["voice"]]["anchor_sim_min"], f"{l['id']} gate_voice 取自 voices_clone.json：{it['gate_voice']['f0']}")
     check("anchor" not in it["gate_voice"] or True, "")
 check(by["festival/87befd36491a"]["head_token"] == "SEO" and by["festival/87befd36491a"]["text_tts"].startswith("S-E-O "), "句首 SEO：S-E-O＋head_token")
 check("妳" not in by["sq-h1/5aa566f12c99"]["text_tts"] and by["sq-h1/5aa566f12c99"]["text_tts"].startswith("你"), "妳→你")
