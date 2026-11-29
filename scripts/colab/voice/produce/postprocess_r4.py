@@ -68,7 +68,7 @@ def _render(src, dst, chain):
         raise RuntimeError(r.stderr[-600:])
 
 
-def to_mp3(src, dst):
+def to_mp3(src, dst, min_compress=0):
     """回傳 {"lufs","true_peak_dbtp","reencode_gain_db","duration_s","compress"}；compress = 0 表示沒壓縮，1～3 是用到的檔位。"""
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
@@ -78,9 +78,11 @@ def to_mp3(src, dst):
         lufs, tp = measure(base)
         compress = 0
         cur = base
-        if lufs + (TP_PRE - tp) < NEED_COMPRESS_BELOW:
-            # ② 短句／高峰值句：溫和壓縮＋軟限幅，由輕到重，夠用就停
+        if min_compress or lufs + (TP_PRE - tp) < NEED_COMPRESS_BELOW:
+            # ② 短句／高峰值句：溫和壓縮＋軟限幅，由輕到重，夠用就停（min_compress：第二階段安全網——編碼後 true peak 過衝而被迫降增益、響度掉出區間的句子，從更重的一檔開始重做）
             for lvl, (comp, lim_db, lim_t) in enumerate(PRESETS, 1):
+                if lvl < min_compress:
+                    continue
                 out = td / f"c{lvl}.wav"
                 _render(base, out, f"acompressor={comp},alimiter=limit={10 ** (lim_db / 20):.4f}:{lim_t}:level=0")
                 l2, t2 = measure(out)
@@ -105,4 +107,17 @@ def to_mp3(src, dst):
             if tpe <= TP_MAX and delta > 0 and delta < 0.05:
                 break  # 想再加大聲但被 true peak 擋住
             gain += delta
-        return {"lufs": round(lu, 1), "true_peak_dbtp": round(tpe, 1), "reencode_gain_db": 0.0, "duration_s": round(duration(dst), 2), "compress": compress, "pp": 4, "in_range": BAND[0] <= lu <= BAND[1] and tpe <= TP_MAX}
+        # 安全網（第二階段）：5 輪閉環結束仍 > TP_MAX（極少數句子 MP3 編碼的 true peak 過衝不穩定，實測 798 句有 2 句停在 −1.9／−1.4 dBTP）→ 只降增益再編，直到 ≤ TP_MAX（最多 8 次）
+        for _ in range(8):
+            if tpe <= TP_MAX:
+                break
+            gain -= (tpe - TP_MAX) + 0.25
+            af = f"volume={gain:.2f}dB,afade=t=in:d={fade:.4f},afade=t=out:st={max(dur - fade, 0):.4f}:d={fade:.4f}"
+            r = run(["ffmpeg", "-hide_banner", "-y", "-i", str(cur), "-af", af, "-ac", "1", "-ar", "24000", "-c:a", "libmp3lame", "-b:a", "48k", str(dst)])
+            if r.returncode != 0:
+                raise RuntimeError(r.stderr[-600:])
+            lu, tpe = mp3_stats(dst)
+        res = {"lufs": round(lu, 1), "true_peak_dbtp": round(tpe, 1), "reencode_gain_db": 0.0, "duration_s": round(duration(dst), 2), "compress": compress, "pp": 4, "in_range": BAND[0] <= lu <= BAND[1] and tpe <= TP_MAX}
+    if not res["in_range"] and compress < len(PRESETS) and min_compress <= compress:
+        return to_mp3(src, dst, compress + 1)  # 還沒壓到最重一檔：換更重的一檔再做（遞迴最多 4 次）
+    return res
