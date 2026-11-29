@@ -9,6 +9,7 @@
 #   POLL_S             輪詢間隔秒數（預設 45）
 #   PYTHON             本機 python（需要 numpy、soundfile）；預設 python3
 #   DRY_RUN=1          只做本機打包與檢查（不開 VM、不花 CU），印出 bundle 內容後結束
+#   RESUME=1           接手已經在跑的（自己的）session：跳過上傳、環境準備與啟動，直接輪詢；搭配 CU_BASE_OVERRIDE=<起算餘額>
 #   SKIP_FINALIZE=1    只取回資料，不做本機分析與試聽頁
 # 不需要 Hugging Face token：Qwen3-TTS-Base（Apache-2.0）、Paraformer、SenseVoice、WavLM、CAM++、ECAPA 皆公開。這支腳本不讀、不傳任何 token。
 # 規則：只 stop 自己建立的 session（獨立 --config 檔）；結束一定 stop 並列出剩餘 session；腳本結束時沒有任何背景程序。
@@ -54,11 +55,15 @@ if [ "${DRY_RUN:-0}" = "1" ]; then tar -tf "${WORK}/bundle.tar" | grep -v 'old_m
 source "${R3_DIR}/colab_session.sh"
 trap 'session_cleanup; rm -rf "${STAGE}"' EXIT
 cu_balance() { colab usage 2>/dev/null | sed -n 's/.*Current balance: \([0-9.]*\).*/\1/p' | head -n 1; }
-CU_BASE="$(cu_balance)"; echo "CU 起始餘額：${CU_BASE}（預算 ${CU_BUDGET}）"; echo "${CU_BASE}" > "${WORK}/meta/cu_base.txt"
+CU_BASE="${CU_BASE_OVERRIDE:-$(cu_balance)}"; echo "CU 起始餘額：${CU_BASE}（預算 ${CU_BUDGET}）"
 cu_used() { python3 -c "import sys;print(round(max(0.0, float('${CU_BASE}') - float(sys.argv[1] or '${CU_BASE}')), 3))" "$(cu_balance || true)"; }
 
 session_up
 echo "實際取得的卡型：${GPU_ACTUAL}"; echo "${GPU_ACTUAL}" > "${WORK}/meta/hardware.txt"
+# CU 用量從「拿到 VM 的那一刻」起算：等 GPU 名額的時候（帳號同時只能一台，別人的 session 佔著）別人的 session 也在扣餘額，不能算在我頭上（第一次實測：等了 40 分鐘，起始餘額被別人的用量灌水成 1.21 CU）
+if [ -z "${CU_BASE_OVERRIDE:-}" ]; then CU_BASE="$(cu_balance)"; echo "CU 起算餘額（取得 VM 後）：${CU_BASE}"; fi
+echo "${CU_BASE}" > "${WORK}/meta/cu_base.txt"
+if [ "${RESUME:-0}" != "1" ]; then
 echo "=== 上傳並解開 bundle ==="
 C upload -s "${SESSION_NAME}" "${WORK}/bundle.tar" /content/bundle.tar
 UNPACK_PY="$(mktemp)"
@@ -79,6 +84,7 @@ if ! grep -Eq '"extra_encoders": \["' "${WORK}/setup.out"; then
 fi
 echo "CU 已用（環境準備後）：$(cu_used)"
 vm_launch pilot_clone.py /content/pilot.log "PILOT_MAX_MIN=${PILOT_MAX_MIN}" "PILOT_WHISPER=${PILOT_WHISPER:-0}"
+fi  # RESUME=1：driver 中斷後接手同一個（自己的）session，不重傳、不重跑環境準備、不重新啟動；CU_BASE_OVERRIDE 指定起算餘額
 
 POLL_PY="$(mktemp)"
 cat > "${POLL_PY}" <<'PYEOF'
