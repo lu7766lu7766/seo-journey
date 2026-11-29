@@ -12,7 +12,7 @@
 
 整套（規格檔、遮罩、Colab driver、虹膜校正、驗收、單檔審查頁）都在 `scripts/colab/art/`，**不要再去 /tmp 撈舊腳本**。用法、參數與遮罩作法見 `scripts/colab/art/README.md`；角色設定放 `scripts/colab/art/specs/<角色>.json`（已有 `kuro.json`）。重點經驗：
 
-- **眼睛／眉毛要大改時，先用位移變形 `warp_expr.py`，不要讓 SDXL 重畫眼睛**：kuro shock 被 SDXL 重畫成圓眼細線後使用者說「不是同個人」；改成位移場從 normal 搬像素後眼線重合 F1 0.78→0.94。SDXL 只留給嘴與小範圍接縫（strength 0.35–0.5）。細節見 `scripts/colab/art/README.md` 開頭。
+- **眼睛／眉毛要大改時，先用位移變形 `warp_expr.py`，不要讓 SDXL 重畫眼睛**：kuro shock 被 SDXL 重畫成圓眼細線後使用者說「不是同個人」；改成位移場從 normal 搬像素後眼線重合 F1 0.78→0.94。SDXL 只留給嘴與小範圍接縫（strength 0.35–0.5）。位移拉大後要檢查「眉眼之間」有沒有糊掉的褐色暈染、下眼瞼有沒有變雙層帶（用 `clean` 區段與剛性平移解決，並量拉伸區 Laplacian 變異數，與 normal 同區比較）。細節見 `scripts/colab/art/README.md` 開頭。
 - 表情差距大（例如驚訝要睜大眼）且一定要用 SDXL 時，`strength` 要 0.88–1.0、`ip_scale` 降到 0.2，否則 IP-Adapter 會把表情拉回 normal。
 - 眉眼／嘴／汗滴拆成不同遮罩，各自挑最好的候選再 `postprocess.py combine`，比一個遮罩一次畫完穩。
 - 灰瞳的候選常整顆偏淡、自動偵測會抓不到：用 `combine --ellipse` 手動指定虹膜橢圓再做 LAB 匹配。

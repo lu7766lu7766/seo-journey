@@ -66,6 +66,13 @@ def main():
             return "<td>-</td><td>-</td><td>-</td>"
         return "".join(f"<td>{o[k]} → <b class='ok'>{n[k]}</b></td>" for k in ("ssim", "edge_f1", "line_ratio"))
 
+    def zone_cell(v):
+        z = v.get("zone_lapvar")
+        if not z:
+            return "<td>-</td>"
+        prev = f"；上一版 {z['prev']}（{z['prev_ratio']}×）" if "prev" in z else ""
+        return f"<td><b class='ok'>{z['new']}／{z['normal']} = {z['ratio']}×</b>{prev}</td>"
+
     def item_html(it):
         c = tone_css.get(it.get("tone", "ref"), "#ddd")
         return (f'<figure><div class="lbl" style="color:{c}">{esc(it["label"])}</div>'
@@ -84,11 +91,11 @@ def main():
              "img.sheet{max-width:100%;border-radius:8px;border:1px solid #2a3142}</style></head><body>"]
     parts.append(f"<h1>{esc(cfg['title'])}</h1><div class='sub'>{esc(cfg.get('subtitle', ''))}</div>")
     if stats:
-        parts.append("<h2>驗收數據</h2><table><tr><th>表情</th><th>虹膜 ΔE（&lt; 8）</th><th>外框偏移 px</th><th>Alpha 差異 px</th><th>眼部 SSIM 舊→新</th><th>眼線重合 F1 舊→新</th><th>線條粗細比 舊→新</th><th>檔案大小 bytes</th></tr>")
+        parts.append("<h2>驗收數據</h2><table><tr><th>表情</th><th>虹膜 ΔE（&lt; 8）</th><th>外框偏移 px</th><th>Alpha 差異 px</th><th>眼部 SSIM 舊→新</th><th>眼線重合 F1 舊→新</th><th>線條粗細比 舊→新</th><th>眉眼間拉伸區銳利度（Laplacian 變異數，新／normal；上一版）</th><th>檔案大小 bytes</th></tr>")
         for k, v in stats.items():
             ok = v["iris_dE"] < 8
             parts.append(f"<tr><td>{esc(k)}</td><td class='{'ok' if ok else 'bad'}'>{v['iris_dE']}</td><td>{v['shift_px']}</td>"
-                         f"<td>{v['alpha_diff']}</td>{ident_cells(v)}<td>{v['bytes']:,}</td></tr>")
+                         f"<td>{v['alpha_diff']}</td>{ident_cells(v)}{zone_cell(v)}<td>{v['bytes']:,}</td></tr>")
         parts.append("</table>")
     ref = cfg.get("reference")
     if ref:
