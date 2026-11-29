@@ -20,9 +20,10 @@ async function shot(page, name) {
 async function assertSystemBar(page, screenTestId, label) {
   const bar = page.locator('[data-testid="system-bar"]')
   if ((await bar.count()) !== 1) throw new Error(`${label}: expected exactly one system bar, got ${await bar.count()}`)
-  for (const id of ['sys-status', 'sys-gallery', 'sys-menu']) {
-    if (!(await page.locator(`[data-testid="${id}"]`).isVisible())) throw new Error(`${label}: ${id} missing from the system bar`)
-  }
+  if (!(await page.locator('[data-testid="sys-menu"]').isVisible())) throw new Error(`${label}: sys-menu missing from the system bar`)
+  // The top-right holds only 「選單」; 狀態／圖鑑 live inside the menu.
+  const barButtons = await bar.locator('button').count()
+  if (barButtons !== 1) throw new Error(`${label}: system bar should hold only the menu button, got ${barButtons}`)
   const stray = screenTestId ? await page.locator(`[data-testid="${screenTestId}"] button`, { hasText: /^(狀態|選單|圖鑑)/ }).count() : 0
   if (stray > 0) throw new Error(`${label}: ${stray} system button(s) left inside the screen content`)
 }
@@ -391,7 +392,8 @@ async function main() {
         }
 
         if (!captured.status) {
-          await page.locator('[data-testid="sys-status"]').click()
+          await page.locator('[data-testid="sys-menu"]').click()
+          await page.getByRole('button', { name: '社團狀態' }).click()
           await page.waitForTimeout(150)
           await shot(page, 'status-radar.png')
           await page.getByRole('button', { name: '關閉' }).click()

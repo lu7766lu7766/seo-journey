@@ -8,6 +8,41 @@ import { useUI } from '@/store/ui'
 
 type Say = Extract<Pause, { kind: 'say' }>
 
+/** Script quick controls, sitting on the dialogue box's top edge opposite the nameplate (the top-right corner holds only 「選單」). */
+function DialogueQuickBar() {
+  const auto = useUI((s) => s.auto)
+  const skipping = useUI((s) => s.skipping)
+  const set = useUI((s) => s.set)
+  const setOverlay = useUI((s) => s.setOverlay)
+  const items: { id: string; label: string; key: string; on?: boolean; fn: () => void }[] = [
+    { id: 'sys-auto', label: '自動', key: 'A', on: auto, fn: () => set({ auto: !auto }) },
+    { id: 'sys-skip', label: '快轉', key: 'Ctrl', on: skipping, fn: () => set({ skipping: !skipping }) },
+    { id: 'sys-backlog', label: '紀錄', key: 'L', fn: () => setOverlay('backlog') },
+    { id: 'sys-hide', label: '隱藏', key: 'H', fn: () => set({ hidden: true }) },
+  ]
+  return (
+    <div className="vn-quickbar" role="toolbar" aria-label="劇本操作" data-testid="quickbar" onClick={(e) => e.stopPropagation()}>
+      {items.map((it) => (
+        <button
+          key={it.id}
+          type="button"
+          className="vn-quick-btn"
+          data-testid={it.id}
+          aria-pressed={it.on === undefined ? undefined : it.on}
+          title={`${it.label}（${it.key}）`}
+          onClick={(e) => {
+            e.stopPropagation()
+            it.fn()
+          }}
+        >
+          {it.on !== undefined && <span className="vn-quick-dot" aria-hidden="true" />}
+          {it.label}
+        </button>
+      ))}
+    </div>
+  )
+}
+
 export function DialogueBox({ line }: { line: Say }) {
   const playerName = useGame((s) => s.playerName)
   const textSpeed = useSettings((s) => s.textSpeed)
@@ -65,6 +100,7 @@ export function DialogueBox({ line }: { line: Say }) {
           <span>{name}</span>
         </div>
       )}
+      <DialogueQuickBar />
       <div
         className="vn-box relative min-h-[164px] overflow-hidden rounded-3xl px-10 pb-6 pt-8"
         style={{ borderLeft: `6px solid ${accent}` }}
