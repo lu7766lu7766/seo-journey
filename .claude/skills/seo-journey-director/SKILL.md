@@ -13,16 +13,14 @@ description: seo-journey（《直到你找到我》）的導演工作手冊：�
 
 ## 1. 配工
 
-| 分組 | 角色 | 模型 | 負責 |
-|---|---|---|---|
-| 思考／驗收 | 主力：導演（我） | Opus | 拆任務、寫 brief、巡查、最終驗收、合併、commit/push、回報使用者 |
-| 思考／驗收 | 副手 | Neon：`{providerInstanceId:"antigravity", model:"gemini-pro-orchestrator-neon"}` | 第二意見審查（交叉檢查程式與方案）、實際聆聽音檔、挑候選、看圖審查 |
-| 執行 | 主力 | Sonnet：`{providerInstanceId:"claudeAgent", model:"claude-sonnet-5-5"}` | 程式、管線、腳本、測試、Colab 量產 |
-| 執行 | 副手 | Hydrogen：`{providerInstanceId:"antigravity", model:"gemini-4-hydrogen"}` | 與 Sonnet 並行的獨立實作、SDXL 修圖等美術製作 |
+通用分工（思考／驗收 Opus＋Neon，執行 Sonnet＋Hydrogen）、模型設定、brief 基本格式、退回與收尾、Antigravity 額度查詢，見全域 skill `model-roles`，先載入它。本專案的對應：
 
-- 寫的人不驗收自己的東西：執行組（Sonnet／Hydrogen）的產出由驗收組（Opus／Neon）審。
-- Neon 與 Hydrogen 共用 Antigravity 額度（見 voice.md 第 6 點）。大量委派前先查額度；額度用完時，執行副手的工作改給 Sonnet，Neon 的聽審改由使用者聽。
-- 小改動（幾行、單一檔案）我直接做，不走完整配工。
+| 工作 | 交給 |
+|---|---|
+| 程式、管線、腳本、測試、Colab 量產 | Sonnet（執行主力） |
+| SDXL 修圖等美術製作、與 Sonnet 並行的獨立實作 | Hydrogen（執行副手） |
+| 實際聆聽音檔、挑候選、看圖審查、第二意見 | Neon（驗收副手） |
+| 拆任務、巡查、最終驗收、合併、回報 | Opus（我） |
 
 - 互相獨立的工作同時發出，例如語音給 Sonnet、立繪給 Hydrogen 並行；兩個執行者各用自己的 worktree，不改同一批檔案。但**兩邊都要 GPU 時，Colab 帳號同時只能一台**，見 colab.md。
 - 會改 repo 的委派一律用 `isolation:"worktree"`。只讀的聽審委派用 `shared`，並在 brief 寫明「只寫報告、不改 repo、不開 Colab」。
