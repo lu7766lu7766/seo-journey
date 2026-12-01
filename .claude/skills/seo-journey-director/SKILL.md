@@ -1,11 +1,11 @@
 ---
 name: seo-journey-director
-description: seo-journey（《直到你找到我》）的導演工作手冊：如何配工給 Sonnet／Gemini、每 20 分鐘巡查回報、避免子代理空等、Colab 顯卡協調、驗收審查與退回、配音（先設計標準音色→再複製量產）與立繪表情修圖流程。在這個 repo 開始或接續任何委派工作、Colab 生成、角色語音或立繪素材製作時載入。
+description: seo-journey（《直到你找到我》）的導演工作手冊：如何配工（思考／驗收：Opus＋Neon；執行：Sonnet＋Hydrogen）、每 20 分鐘巡查回報、避免子代理空等、Colab 顯卡協調、驗收審查與退回、配音（先設計標準音色→再複製量產）與立繪表情修圖流程。在這個 repo 開始或接續任何委派工作、Colab 生成、角色語音或立繪素材製作時載入。
 ---
 
 # seo-journey 導演工作手冊
 
-適用：Opus 擔任導演與最終驗收，實作交給委派。回覆使用者一律繁體中文。
+適用：Opus 擔任導演與最終驗收，Neon 當驗收副手；實作交給 Sonnet，Hydrogen 當執行副手。回覆使用者一律繁體中文。
 細節分冊：
 - Colab 使用與顯卡協調 → [references/colab.md](references/colab.md)
 - 角色語音（設計→複製量產）→ [references/voice.md](references/voice.md)
@@ -13,13 +13,18 @@ description: seo-journey（《直到你找到我》）的導演工作手冊：�
 
 ## 1. 配工
 
-| 角色 | 模型 | 負責 |
-|---|---|---|
-| 導演（我） | Opus | 拆任務、寫 brief、巡查、驗收、合併、commit/push、回報使用者 |
-| 實作 | Sonnet：`{providerInstanceId:"claudeAgent", model:"claude-sonnet-5-5"}` | 程式、管線、腳本、測試、Colab 量產 |
-| 聽審／看圖／美術 | Gemini：`{providerInstanceId:"antigravity", model:"gemini-pro-orchestrator-neon"}` | 實際聆聽音檔、挑候選、看圖審查、SDXL 修圖 |
+| 分組 | 角色 | 模型 | 負責 |
+|---|---|---|---|
+| 思考／驗收 | 主力：導演（我） | Opus | 拆任務、寫 brief、巡查、最終驗收、合併、commit/push、回報使用者 |
+| 思考／驗收 | 副手 | Neon：`{providerInstanceId:"antigravity", model:"gemini-pro-orchestrator-neon"}` | 第二意見審查（交叉檢查程式與方案）、實際聆聽音檔、挑候選、看圖審查 |
+| 執行 | 主力 | Sonnet：`{providerInstanceId:"claudeAgent", model:"claude-sonnet-5-5"}` | 程式、管線、腳本、測試、Colab 量產 |
+| 執行 | 副手 | Hydrogen：`{providerInstanceId:"antigravity", model:"gemini-4-hydrogen"}` | 與 Sonnet 並行的獨立實作、SDXL 修圖等美術製作 |
 
-- 互相獨立的工作同時發出，例如語音給 Sonnet、立繪給 Gemini 並行。但**兩邊都要 GPU 時，Colab 帳號同時只能一台**，見 colab.md。
+- 寫的人不驗收自己的東西：執行組（Sonnet／Hydrogen）的產出由驗收組（Opus／Neon）審。
+- Neon 與 Hydrogen 共用 Antigravity 額度（見 voice.md 第 6 點）。大量委派前先查額度；額度用完時，執行副手的工作改給 Sonnet，Neon 的聽審改由使用者聽。
+- 小改動（幾行、單一檔案）我直接做，不走完整配工。
+
+- 互相獨立的工作同時發出，例如語音給 Sonnet、立繪給 Hydrogen 並行；兩個執行者各用自己的 worktree，不改同一批檔案。但**兩邊都要 GPU 時，Colab 帳號同時只能一台**，見 colab.md。
 - 會改 repo 的委派一律用 `isolation:"worktree"`。只讀的聽審委派用 `shared`，並在 brief 寫明「只寫報告、不改 repo、不開 Colab」。
 - 每個 brief 都要能獨立看懂，因為子代理沒有對話歷史。brief 至少包含：
   1. 背景與使用者原話（抱怨了什麼）。
@@ -50,7 +55,7 @@ description: seo-journey（《直到你找到我》）的導演工作手冊：�
 ## 3. 審查模式
 
 - **審查頁一律做成單一 HTML，音檔、圖片全以 base64 內嵌**。使用者的檢視器打不開相對路徑，聽不到、看不到；這是硬性要求。
-- **音檔**：我聽不到，所以由 Gemini 實際聆聽。
+- **音檔**：我聽不到，所以由 Neon 實際聆聽。
   - 報告寫到 `gemini_review.md`，挑選結果存成 `picks.json`（`{"scene/key":"c1"}`）。
   - 數字只當輔助：CER 0 也可能念錯，例如「做 FAQ」被念成「作為 F一Q」時 CER 仍是 0。
 - **圖片**：我自己看。
